@@ -1,0 +1,206 @@
+name: superapp
+description: Trial host that combines the mail and chat forks.
+publish_to: none
+version: 0.0.1+1
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  tmail_ui_user:
+    path: mail
+  twake_chat:
+    path: chat
+  core:
+    path: mail/core
+  dio: any
+  path_provider: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+dependency_overrides:
+  rxdart: 0.28.0
+  intl: 0.20.3
+  enough_platform_widgets:
+    git:
+      url: https://github.com/Enough-Software/enough_platform_widgets.git
+      ref: 1843df56aa78236e4eb3483e3b1a9447855fbd20
+  jmap_dart_client:
+    git:
+      url: https://github.com/linagora/jmap-dart-client.git
+      ref: fd1be98c3e7cf7d13c0d7b59274d264f1b14596f
+  intl_generator:
+    git:
+      url: https://github.com/linagora/intl_generator.git
+      ref: c6d4474add36a5ba5d7cd6d8f4acdd21cc06cb3a
+  flutter_avif_platform_interface:
+    git:
+      url: https://github.com/linagora/flutter_avif.git
+      ref: 4786b54861a7b8b41c93cd6d689e98ddedf22619
+      path: flutter_avif_platform_interface
+  flutter_svg: ^2.0.4
+  freezed_annotation: 3.1.0
+  html: 0.15.4
+  http: 1.6.0
+  keyboard_shortcuts:
+    git:
+      url: https://github.com/zhouzhuo810/keyboard_shortcuts.git
+      ref: e94d4feffc78e24147d7c4cc9d16707b9235c5fc
+  linagora_design_flutter:
+    git:
+      url: https://github.com/linagora/linagora-design-flutter.git
+      ref: 98ac5e7303f9b8efa396d7033d7954abd5e40786
+  linkfy_text:
+    git:
+      url: https://github.com/linagora/linkfy_text.git
+      ref: ba65a4938a31e7475c9f970655ffb64e45b66538
+  matrix_api_lite:
+    git:
+      url: https://github.com/linagora/dart_matrix_api_lite.git
+      ref: 0546d46d2f0fa9278cab29f5d95c02627374c50b
+  matrix_link_text:
+    git:
+      url: https://github.com/linagora/matrix_link_text.git
+      ref: 326f4ef15303bbbd13971912fd84e936b60e521d
+  overflow_view:
+    git:
+      url: https://github.com/linagora/overflow_view.git
+      ref: 4911398a0b738df77e9a9b7c64d8b9bf85f336bd
+  url_launcher_ios: 6.3.1
+  wakelock_plus: 1.3.2
+  meta: 1.19.0
+  riverpod_annotation: ^4.0.2
+  json_annotation: 4.12.0
+  receive_sharing_intent:
+    git:
+      url: https://github.com/linagora/receive_sharing_intent.git
+      ref: 871522932827b5716d7906551cf5000a61106584
+  json_serializable: ^6.11.3
+  build_runner: ^2.15.0
+  app_links: 6.4.1
+  built_collection: 5.1.2
+  byte_converter: 2.0.0
+  connectivity_plus: 7.3.1
+  crypto: 3.0.7
+  cupertino_icons: 1.0.9
+  device_info_plus: 13.2.0
+  dio: 5.11.1
+  equatable: 2.1.0
+  file_picker: 13.1.0
+  firebase_core: 4.15.0
+  flutter_image_compress: 2.5.1
+  flutter_portal: 1.1.4
+  flutter_riverpod: 3.4.3
+  flutter_secure_storage: 9.2.4
+  flutter_slidable: 4.0.0
+  flutter_typeahead: 5.2.0
+  http_parser: 4.1.2
+  image: 4.10.1
+  lottie: 3.6.1
+  mime: 2.0.0
+  package_info_plus: 10.2.1
+  path_provider: 2.1.6
+  permission_handler: 12.0.3
+  pointer_interceptor: 0.10.1+3
+  qr: 3.0.2
+  sentry_flutter: 9.30.1
+  share_plus: 13.3.0
+  shared_preferences: 2.5.5
+  url_launcher: 6.3.2
+  uuid: 4.6.0
+  win32: 6.4.0
+  contacts_service:
+    git:
+      url: https://github.com/linagora/flutter_contacts.git
+      ref: db61bece7ba0b543fdc4af68cfb7c2c958887418
+  enough_html_editor:
+    git:
+      url: https://github.com/linagora/enough_html_editor.git
+      ref: e1302796a79e8689e09de65544f343db2b798dff
+  flutter_appauth_web:
+    git:
+      url: https://github.com/linagora/flutter_appauth_web.git
+      ref: 0952346bf781bd87b93b8c61619f81a264be52db
+  flutter_date_range_picker:
+    git:
+      url: https://github.com/linagora/flutter-date-range-picker.git
+      ref: 860803b73cf48c7a28b3b67d05a13b3a4adbe249
+  html_editor_enhanced:
+    git:
+      url: https://github.com/linagora/html-editor-enhanced.git
+      ref: 9dd5b0964e0444d8a757cd4237e087fbe45a0054
+  rich_text_composer:
+    git:
+      url: https://github.com/linagora/rich-text-composer.git
+      ref: fad6dc0102d07589c1cc6af97f1d8092749d1185
+  sanitize_html:
+    git:
+      url: https://github.com/linagora/dart-neats.git
+      ref: 7e8bd3e8c5f7b5ab21f1ccc7324b41679778afbe
+      path: sanitize_html
+  twake_previewer_flutter:
+    git:
+      url: https://github.com/linagora/twake-previewer-flutter.git
+      ref: 103cfd3695929ad438a91bd601ca12afca6149bf
+  fcm_shared_isolate:
+    git:
+      url: https://github.com/famedly/fcm_shared_isolate.git
+      ref: 958b5d1473d4e055a563275c1786770d627f5176
+  flutter_app_badger:
+    git:
+      url: https://github.com/bitsydarel/flutter_app_badger.git
+      ref: 0cc96b63db11b3a3615d2a798022fd35511fa4ac
+  flutter_emoji_mart:
+    git:
+      url: https://github.com/linagora/emoji_mart.git
+      ref: 379b8cd4dac0543e4c2d454ffcfeaa3ecf113d46
+  flutter_highlight:
+    git:
+      url: https://github.com/linagora/highlight.dart.git
+      ref: 5bc7077ed36c33e4869a16388fcf94272f84c9ea
+      path: flutter_highlight
+  flutter_matrix_html:
+    git:
+      url: https://github.com/linagora/flutter_matrix_html.git
+      ref: 5623e4e912bb45aaa94c987c99ad449dedd2ad52
+  image_gallery_saver:
+    git:
+      url: https://github.com/linagora/image_gallery_saver.git
+      ref: 6485dcb9d98344e2fb96eab50cc78c739922a835
+  inview_notifier_list:
+    git:
+      url: https://github.com/linagora/inview_notifier_list.git
+      ref: ef7d32491a2a934aadcb74f1555bace2af7d56aa
+  native_imaging:
+    git:
+      url: https://github.com/linagora/dart_native_imaging.git
+      ref: c9625f986a5d2be6ea733f24697c5e16b42c6e19
+  social_media_recorder:
+    git:
+      url: https://github.com/linagora/social_media_recorder.git
+      ref: 10be8b29d7243cabba31aa12ae9611844fb8c56a
+  twake_drive_picker:
+    git:
+      url: https://github.com/linagora/twake_drive_picker.git
+      ref: b63e906500a3c103c71ff5091edc941d87336125
+  video_thumbnail:
+    git:
+      url: https://github.com/maRci002/video_thumbnail.git
+      ref: c8bfe325d0575c11a1d14e78e282a3612b93e102
+      path: video_thumbnail
+  video_thumbnail_platform_interface:
+    git:
+      url: https://github.com/maRci002/video_thumbnail.git
+      ref: c8bfe325d0575c11a1d14e78e282a3612b93e102
+      path: video_thumbnail_platform_interface
+  video_thumbnail_web:
+    git:
+      url: https://github.com/maRci002/video_thumbnail.git
+      ref: c8bfe325d0575c11a1d14e78e282a3612b93e102
+      path: video_thumbnail_web
+  sentry_dio: 9.30.1
+  firebase_messaging: any
+  pointycastle: 4.0.0
+  flutter_secure_storage_windows: 2.1.1
+flutter:
+  uses-material-design: true
