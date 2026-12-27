@@ -30,6 +30,7 @@ Future<void> main() async {
   hostSignOut = signOutOfMail;
   hostRecoveryWords = RecoveryKeyStore(_api(), mailLogin);
   hostKeychainGroup = AppConfig.iOSKeychainSharingGroupId;
+  hostChatPass = () => freshChatPass(ChatPassClient(_api()), mailLogin.value);
   final chatAccount = Completer<ChatAccount>();
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
   runApp(
@@ -39,6 +40,12 @@ Future<void> main() async {
       startChat: () => startChat(chatAccount),
     ),
   );
+}
+
+/// What chat shows its server when asked again who is asking.
+Future<String> freshChatPass(ChatPassClient passes, String? mailLogin) async {
+  if (mailLogin == null) throw StateError('signed out');
+  return (await passes.request(mailLogin)).token;
 }
 
 Dio _api() => Dio(

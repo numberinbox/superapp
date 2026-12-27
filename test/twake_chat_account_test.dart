@@ -71,4 +71,16 @@ void main() {
     await account.signOut();
     expect(chat.calls, ['out']);
   });
+
+  group('the pass chat shows when asked again who is asking', () {
+    test('is a fresh one for the current mail login', () async {
+      expect(await freshChatPass(passes, 'Basic login'), 'pass');
+      expect(passes.asked, ['Basic login']);
+    });
+
+    test('is not asked for when signed out', () async {
+      await expectLater(freshChatPass(passes, null), throwsStateError);
+      expect(passes.asked, isEmpty);
+    });
+  });
 }
