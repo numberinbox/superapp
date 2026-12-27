@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:superapp/feature_assets.dart';
+import 'package:superapp/features/recovery_key_store.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
 import 'package:superapp/visible_back.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
   SuperAppBinding();
   // One sign-out: mail signs out, and chat follows it.
   hostSignOut = signOutOfMail;
+  hostRecoveryWords = RecoveryKeyStore(_api(), mailLogin);
   final chatAccount = Completer<ChatAccount>();
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
   runApp(
