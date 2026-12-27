@@ -17,6 +17,13 @@ class FakeChat implements ChatAccount {
   String? userId;
   bool fails = false;
   Completer<void>? hold;
+  late void Function() endSession;
+
+  @override
+  void onSignedOut(void Function() listener) => endSession = () {
+    userId = null;
+    listener();
+  };
 
   @override
   Future<void> signIn(String mailLogin) async {
@@ -102,6 +109,22 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(find.text('chat home').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('chat signed out by itself never shows its sign-in', (
+    tester,
+  ) async {
+    await pump(tester);
+    mail.value = login;
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chat'));
+    await tester.pumpAndSettle();
+
+    chat.fails = true;
+    chat.endSession();
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsNothing);
+    expect(find.text('Try again'), findsOneWidget);
   });
 
   testWidgets('a feature is its own root navigator', (tester) async {

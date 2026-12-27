@@ -18,6 +18,17 @@ void main() {
     expect(manifest, contains('android.permission.READ_CONTACTS'));
   });
 
+  test('may use what chat asks for on newer phones', () {
+    for (final permission in [
+      'READ_MEDIA_IMAGES',
+      'READ_MEDIA_VIDEO',
+      'BLUETOOTH_CONNECT',
+      'USE_FULL_SCREEN_INTENT',
+    ]) {
+      expect(manifest, contains('"android.permission.$permission"'));
+    }
+  });
+
   test('plain-text traffic is a debug-only, local-only setting', () {
     for (final file in [manifest, _read('src/profile/AndroidManifest.xml')]) {
       expect(file, isNot(contains('usesCleartextTraffic')));

@@ -14,6 +14,9 @@ class _FakeHostSignIn extends Fake implements HostSignIn {
       calls.add('in $homeserver $token');
 
   @override
+  void onSignedOut(void Function() listener) => listener();
+
+  @override
   Future<void> signOut() async => calls.add('out');
 }
 
@@ -53,6 +56,12 @@ void main() {
     passes.refused = true;
     await expectLater(account.signIn('Basic login'), throwsStateError);
     expect(chat.calls, isEmpty);
+  });
+
+  test('passes on that chat was signed out', () {
+    var gone = 0;
+    account.onSignedOut(() => gone++);
+    expect(gone, 1);
   });
 
   test('reports the chat account and signs it out', () async {

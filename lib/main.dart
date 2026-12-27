@@ -14,6 +14,7 @@ import 'package:superapp/visible_back.dart';
 import 'package:tmail_ui_user/features/caching/config/hive_cache_config.dart';
 import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_login.dart';
+import 'package:tmail_ui_user/features/numberinbox/mail_sign_out.dart';
 import 'package:tmail_ui_user/main.dart' as mail;
 import 'package:tmail_ui_user/main/main_entry.dart' as mail_entry;
 import 'package:tmail_ui_user/main/utils/app_config.dart';
@@ -24,6 +25,8 @@ import 'package:twake_chat/main.dart' as chat;
 /// Opens the mail fork and the chat fork in one process, with one sign-in.
 Future<void> main() async {
   SuperAppBinding();
+  // One sign-out: mail signs out, and chat follows it.
+  hostSignOut = signOutOfMail;
   final chatAccount = Completer<ChatAccount>();
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
   runApp(
@@ -34,6 +37,14 @@ Future<void> main() async {
     ),
   );
 }
+
+Dio _api() => Dio(
+  BaseOptions(
+    baseUrl: AppConfig.apiBaseUrl,
+    connectTimeout: const Duration(seconds: 15),
+    receiveTimeout: const Duration(seconds: 15),
+  ),
+);
 
 Future<Widget> startMail() async {
   await EnvLoader.loadEnvFile();
@@ -62,17 +73,7 @@ Future<Widget> startChat(Completer<ChatAccount> account) async {
 
 class TwakeChatAccount implements ChatAccount {
   TwakeChatAccount(this._chat, {ChatPassClient? passes})
-    : _passes =
-          passes ??
-          ChatPassClient(
-            Dio(
-              BaseOptions(
-                baseUrl: AppConfig.apiBaseUrl,
-                connectTimeout: const Duration(seconds: 15),
-                receiveTimeout: const Duration(seconds: 15),
-              ),
-            ),
-          );
+    : _passes = passes ?? ChatPassClient(_api());
 
   final HostSignIn _chat;
   final ChatPassClient _passes;
@@ -88,6 +89,9 @@ class TwakeChatAccount implements ChatAccount {
 
   @override
   Future<void> signOut() => _chat.signOut();
+
+  @override
+  void onSignedOut(void Function() listener) => _chat.onSignedOut(listener);
 }
 
 class SuperApp extends StatefulWidget {

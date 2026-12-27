@@ -9,6 +9,9 @@ abstract interface class ChatAccount {
   String? get userId;
   Future<void> signIn(String mailLogin);
   Future<void> signOut();
+
+  /// Calls [listener] when chat is signed out, whoever did it.
+  void onSignedOut(void Function() listener);
 }
 
 enum ChatStatus { signedOut, connecting, ready, failed }
@@ -20,6 +23,7 @@ enum ChatStatus { signedOut, connecting, ready, failed }
 class OneSignIn extends ChangeNotifier {
   OneSignIn({required this.mailLogin, required this.chat}) {
     mailLogin.addListener(_changed);
+    chat.then((account) => account.onSignedOut(_chatEnded)).ignore();
   }
 
   final ValueListenable<String?> mailLogin;
@@ -41,6 +45,11 @@ class OneSignIn extends ChangeNotifier {
   Future<void> get settled => _work;
 
   void retry() => _changed();
+
+  /// The chat server ended the session. Signing in again needs no phone code.
+  void _chatEnded() {
+    if (!_disposed && _status == ChatStatus.ready) _changed();
+  }
 
   void _changed() {
     final change = ++_latest;

@@ -7,6 +7,12 @@
     <!-- Android 13+ gates notification display behind a runtime grant. Without
          this the app receives push but nothing is ever shown. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Chat: photos and videos on Android 13+, Bluetooth headsets in calls on
+         Android 12+, and the incoming call screen. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission
         android:name="android.permission.REQUEST_INSTALL_PACKAGES"
         tools:node="remove" />

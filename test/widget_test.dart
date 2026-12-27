@@ -17,6 +17,16 @@ class FakeChat implements ChatAccount {
   bool fails = false;
   bool signOutFails = false;
   Completer<void>? hold;
+  void Function()? _signedOut;
+
+  @override
+  void onSignedOut(void Function() listener) => _signedOut = listener;
+
+  /// The chat server ends the session.
+  void endSession() {
+    userId = null;
+    _signedOut!();
+  }
 
   @override
   Future<void> signIn(String mailLogin) async {
@@ -32,6 +42,7 @@ class FakeChat implements ChatAccount {
     calls.add('out');
     if (signOutFails) throw StateError('offline');
     userId = null;
+    _signedOut?.call();
   }
 }
 
@@ -91,6 +102,38 @@ void main() {
     await one.settled;
     expect(chat.userId, isNull);
     expect(one.status, ChatStatus.signedOut);
+  });
+
+  test('a chat session ended by the server is opened again', () async {
+    final (one, chat) = start();
+    mail.value = login(a);
+    await one.settled;
+    chat.endSession();
+    expect(one.status, ChatStatus.connecting);
+    await one.settled;
+    expect(chat.calls, ['in $a', 'in $a']);
+    expect(one.status, ChatStatus.ready);
+  });
+
+  test('signing out of mail does not open chat again', () async {
+    final (one, chat) = start();
+    mail.value = login(a);
+    await one.settled;
+    mail.value = null;
+    await one.settled;
+    await pumpEventQueue();
+    expect(chat.calls, ['in $a', 'out']);
+    expect(one.status, ChatStatus.signedOut);
+  });
+
+  test('a session that ends after dispose is left alone', () async {
+    final (one, chat) = start();
+    mail.value = login(a);
+    await one.settled;
+    one.dispose();
+    chat.endSession();
+    await pumpEventQueue();
+    expect(chat.calls, ['in $a']);
   });
 
   test('a failure can be retried', () async {
