@@ -98,6 +98,30 @@ void main() {
     expect(await back(tester), isFalse);
   });
 
+  // Chat's app lock wraps its router in a navigator of its own.
+  testWidgets('a navigator around a router app does not take back from it', (
+    tester,
+  ) async {
+    final pages = _Pages();
+    addTearDown(pages.dispose);
+    await pump(
+      tester,
+      MaterialApp.router(
+        routerDelegate: pages,
+        backButtonDispatcher: RootBackButtonDispatcher(),
+        builder: (_, child) => Navigator(
+          pages: [MaterialPage<void>(child: child!)],
+          onDidRemovePage: (_) {},
+        ),
+      ),
+    );
+    pages.push();
+    await tester.pumpAndSettle();
+    expect(await back(tester), isTrue);
+    expect(find.text('first'), findsOneWidget);
+    expect(await back(tester), isFalse);
+  });
+
   testWidgets('closes an open dialog before the page below it', (tester) async {
     final navigator = GlobalKey<NavigatorState>();
     await pump(

@@ -5,20 +5,23 @@ import 'package:flutter/widgets.dart';
 /// Flutter offers it to every app in the tree in turn, visible or not. Ends
 /// with whether the app had something to close.
 Future<bool> goBackIn(BuildContext root) async {
-  Future<bool> Function()? back;
+  BackButtonDispatcher? router;
+  NavigatorState? navigator;
   void find(Element element) {
-    if (back != null) return;
+    if (router != null) return;
     final widget = element.widget;
     if (widget is Router && widget.backButtonDispatcher != null) {
-      final dispatcher = widget.backButtonDispatcher!;
-      back = () => dispatcher.invokeCallback(Future.value(false));
-    } else if (element is StatefulElement && element.state is NavigatorState) {
-      back = (element.state as NavigatorState).maybePop;
-    } else {
-      element.visitChildren(find);
+      router = widget.backButtonDispatcher;
+      return;
     }
+    if (element is StatefulElement && element.state is NavigatorState) {
+      navigator ??= element.state as NavigatorState;
+    }
+    element.visitChildren(find);
   }
 
   root.visitChildElements(find);
-  return await back?.call() ?? false;
+  // A router answers for the navigators around it, such as chat's app lock.
+  if (router != null) return router!.invokeCallback(Future.value(false));
+  return await navigator?.maybePop() ?? false;
 }
