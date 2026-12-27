@@ -29,6 +29,7 @@ Future<void> main() async {
   // One sign-out: mail signs out, and chat follows it.
   hostSignOut = signOutOfMail;
   hostRecoveryWords = RecoveryKeyStore(_api(), mailLogin);
+  hostKeychainGroup = AppConfig.iOSKeychainSharingGroupId;
   final chatAccount = Completer<ChatAccount>();
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
   runApp(

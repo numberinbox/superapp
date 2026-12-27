@@ -66,5 +66,23 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Play audio and voice messages.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Play audio and voice messages on Bluetooth devices.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take pictures to share, and show yourself in calls.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Suggest your contacts when you write an email or start a chat.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Lock the app for extra security.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>NumberInbox does not use your location. The photo picker it includes requires this message.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record voice messages, and talk in calls.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save photos and videos to your photo library.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pick photos and videos to send.</string>
 </dict>
 </plist>
