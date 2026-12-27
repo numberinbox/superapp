@@ -31,6 +31,18 @@ void main() {
     expect(messages.values.where((text) => text.contains('Twake')), isEmpty);
   });
 
+  // A permission the Podfile does not switch on is refused without asking.
+  test('switches on every permission mail and chat switch on', () {
+    Set<String> on(String app) => RegExp(r"^\s*'(PERMISSION_\w+)=1'", multiLine: true)
+        .allMatches(File('${app}ios/Podfile').readAsStringSync())
+        .map((found) => found[1]!)
+        .toSet();
+    final needed = {...on('mail/'), ...on('chat/')};
+
+    expect(needed, contains('PERMISSION_CONTACTS'));
+    expect(needed.difference(on('')), isEmpty);
+  });
+
   // Without the entitlement iOS refuses every keychain call of both apps.
   test('may use the keychain group mail and chat share', () {
     String read(String path) => File(path).readAsStringSync();
