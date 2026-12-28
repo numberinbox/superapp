@@ -36,6 +36,12 @@ jobs:
             test/mixin \
             test/pages/add_story/add_story_import_test.dart \
             test/pages/call/incoming/incoming_call_host_test.dart \
+            test/numberinbox_chat_brand_test.dart \
+            test/pages/chat/chat_input_row_composer_test.dart \
+            test/pages/chat/chat_input_row_send_btn_test.dart \
+            test/pages/chat/send_media_native_dialog/send_media_native_dialog_test.dart \
+            test/pages/chat_list/chat_list_new_chat_button_test.dart \
+            test/pages/chat_list/chat_list_header_new_chat_capsule_test.dart \
             test/pages/chat_draft/draft_chat_controller_test.dart \
             test/pages/contacts_tab \
             test/pages/homeserver_picker/homeserver_picker_restore_backup_test.dart \

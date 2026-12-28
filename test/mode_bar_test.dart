@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:superapp/mode_bar.dart';
 
 ThemeData theme(Brightness brightness) => ThemeData(
+  fontFamily: 'TabProofInter',
   brightness: brightness,
   scaffoldBackgroundColor: brightness == Brightness.light
       ? const Color(0xFFFFFFFF)
@@ -19,6 +20,17 @@ ThemeData theme(Brightness brightness) => ThemeData(
 );
 
 void main() {
+  setUpAll(() async {
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
+    const fontDirectory = 'packages/linagora_design_flutter/assets/fonts';
+    await (FontLoader('TabProofInter')
+          ..addFont(rootBundle.load('$fontDirectory/TwakeInter-Medium.ttf'))
+          ..addFont(rootBundle.load('$fontDirectory/TwakeInter-Bold.ttf')))
+        .load();
+  });
+
   final selected = <int>[];
   setUp(selected.clear);
 
@@ -44,10 +56,13 @@ void main() {
           child: Directionality(textDirection: direction, child: child!),
         ),
         home: Scaffold(
-          bottomNavigationBar: ModeBar(
-            theme: theme(brightness),
-            selectedIndex: index,
-            onSelected: selected.add,
+          bottomNavigationBar: RepaintBoundary(
+            key: const Key('mode_bar_appearance'),
+            child: ModeBar(
+              theme: theme(brightness),
+              selectedIndex: index,
+              onSelected: selected.add,
+            ),
           ),
         ),
       ),
@@ -73,25 +88,67 @@ void main() {
     });
   }
 
-  testWidgets('has no line, shadow or pill', (tester) async {
+  testWidgets('has no line or bar shadow and shows one selected highlight', (
+    tester,
+  ) async {
     await pump(tester);
     expect(surface(tester).elevation, 0);
-    expect(inBar(find.byType(DecoratedBox)), findsNothing);
     expect(inBar(find.byType(Divider)), findsNothing);
+    expect(inBar(find.byType(DecoratedBox)), findsOneWidget);
   });
 
-  testWidgets('only the colour shows which side is selected', (tester) async {
-    Color iconColor(IconData icon) =>
-        tester.widget<Icon>(inBar(find.byIcon(icon))).color!;
-    Color textColor(String text) =>
-        tester.widget<Text>(inBar(find.text(text))).style!.color!;
+  for (final (brightness, index, accent, tint) in const [
+    (Brightness.light, 0, Color(0xFF0B7A94), Color(0xFFEDF9FB)),
+    (Brightness.light, 1, Color(0xFF932878), Color(0xFFFCE5F5)),
+    (Brightness.dark, 1, Color(0xFFFF9FDA), Color(0xFF522240)),
+  ]) {
+    testWidgets('the selected accent belongs to tab $index in $brightness', (
+      tester,
+    ) async {
+      await pump(tester, brightness: brightness, index: index);
+      final selectedLabel = index == 0 ? 'Mail' : 'Chat';
+      final inactiveLabel = index == 0 ? 'Chat' : 'Mail';
+      final selectedIcon = index == 0
+          ? Icons.mail_outline
+          : Icons.chat_bubble_outline;
+      final highlight = inBar(find.byType(DecoratedBox));
+      expect(highlight, findsOneWidget);
+      final decoration = tester.widget<DecoratedBox>(highlight).decoration;
+      expect(
+        decoration,
+        isA<BoxDecoration>().having((box) => box.color, 'fill', tint),
+      );
+      expect(
+        find.descendant(of: highlight, matching: find.text(selectedLabel)),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<Icon>(inBar(find.byIcon(selectedIcon))).color,
+        accent,
+      );
+      final selectedStyle = tester
+          .widget<Text>(inBar(find.text(selectedLabel)))
+          .style!;
+      final inactiveStyle = tester
+          .widget<Text>(inBar(find.text(inactiveLabel)))
+          .style!;
+      expect(selectedStyle.color, accent);
+      expect(selectedStyle.fontWeight, FontWeight.w700);
+      expect(
+        inactiveStyle.color,
+        theme(brightness).colorScheme.onSurfaceVariant,
+      );
+    });
+  }
 
+  testWidgets('Mail and Chat show their own selected appearance', (
+    tester,
+  ) async {
+    final bar = find.byKey(const Key('mode_bar_appearance'));
+    await pump(tester, index: 0);
+    await expectLater(bar, matchesGoldenFile('goldens/mode_bar_mail.png'));
     await pump(tester, index: 1);
-    final scheme = theme(Brightness.light).colorScheme;
-    expect(iconColor(Icons.chat_bubble_outline), scheme.primary);
-    expect(textColor('Chat'), scheme.primary);
-    expect(iconColor(Icons.mail_outline), scheme.onSurfaceVariant);
-    expect(textColor('Mail'), scheme.onSurfaceVariant);
+    await expectLater(bar, matchesGoldenFile('goldens/mode_bar_chat.png'));
   });
 
   testWidgets('the icon sits beside the label', (tester) async {

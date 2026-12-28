@@ -147,8 +147,7 @@ void main() {
     chatApp.complete(
       FutureBuilder<void>(
         future: Future.delayed(const Duration(milliseconds: 300)),
-        builder: (_, loaded) =>
-            loaded.connectionState == ConnectionState.done
+        builder: (_, loaded) => loaded.connectionState == ConnectionState.done
             ? feature('chat')
             : const SizedBox(),
       ),
@@ -444,12 +443,18 @@ void main() {
       expect(barTheme(tester), chatDark);
     });
 
-    testWidgets('before chat has a theme it uses Mail colours', (tester) async {
+    testWidgets('Chat is magenta before it has a theme', (tester) async {
       await pump(tester);
       mail.value = login;
       await tester.pumpAndSettle();
       await open(tester, 'Chat');
       expect(barTheme(tester).scaffoldBackgroundColor, white);
+      expect(
+        tester.widget<Text>(find.text('Chat')).style!.color,
+        const Color(0xFF932878),
+      );
+      await open(tester, 'Mail');
+      expect(tester.widget<Text>(find.text('Mail')).style!.color, teal);
     });
 
     testWidgets('the cover over chat has the same page colour', (tester) async {

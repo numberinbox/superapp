@@ -1,8 +1,10 @@
+import 'package:core/presentation/resources/numberinbox_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 
-/// Switches between Mail and Chat. It takes the visible app's page colour and
-/// has no line or shadow, so it reads as part of that app.
+/// Switches between Mail and Chat. Each destination owns its selection colour,
+/// and the visible app supplies the background and brightness.
 class ModeBar extends StatelessWidget {
   const ModeBar({
     super.key,
@@ -59,9 +61,31 @@ class ModeBar extends StatelessWidget {
   Widget _destination(BuildContext context, int index) {
     final (:icon, :label) = _destinations[index];
     final selected = index == selectedIndex;
-    final color = selected
-        ? theme.colorScheme.primary
-        : theme.colorScheme.onSurfaceVariant;
+    final (accent, tint) = index == 0
+        ? (NumberInboxPalette.interactiveAccent, const Color(0xFFEDF9FB))
+        : NumberInboxChatBrand.selectedTab(theme.brightness);
+    final color = selected ? accent : theme.colorScheme.onSurfaceVariant;
+    final content = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: (theme.textTheme.labelLarge ?? const TextStyle()).copyWith(
+                color: color,
+                fontWeight: selected ? FontWeight.w700 : null,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
     final position = MaterialLocalizations.of(context)
         .tabLabel(tabIndex: index + 1, tabCount: _destinations.length);
     void select() => onSelected(index);
@@ -76,21 +100,16 @@ class ModeBar extends StatelessWidget {
         onTap: select,
         splashColor: color.withValues(alpha: 0.08),
         highlightColor: color.withValues(alpha: 0.04),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 20, color: color),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: (theme.textTheme.labelLarge ?? const TextStyle())
-                    .copyWith(color: color),
-              ),
-            ),
-          ],
+        child: Center(
+          child: selected
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: tint,
+                    borderRadius: BorderRadius.circular(height / 2),
+                  ),
+                  child: content,
+                )
+              : content,
         ),
       ),
     );
