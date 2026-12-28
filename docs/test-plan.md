@@ -16,7 +16,8 @@ Not covered: voice/video calls and chat notifications while the app is closed (n
 | Mail, chat, superapp | `flutter test`, `flutter analyze` |
 | Chat server | config and image tests (chat production plan, step 1) |
 
-Gaps to close: the superapp has no CI. Mail and chat tests run only on pull requests.
+The superapp's CI (`.github/workflows/ci.yml`) runs its tests, the chat fork's tests for our changes and a debug
+Android build. Gap to close: mail's tests run only on its own pull requests.
 
 ## Round 2: one person, Android emulator
 | # | Do | Expect |

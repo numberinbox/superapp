@@ -1,0 +1,32 @@
+name: Set up the superapp
+description: Installs Flutter and builds the generated code of the mail and chat submodules.
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Flutter
+      id: flutter
+      uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      with:
+        flutter-version: 3.47.9
+        channel: stable
+        cache: true
+        cache-path: ${{ runner.tool_cache }}/flutter
+      # The action downloads the SDK once with no retry; the next step covers a dropped download.
+      continue-on-error: true
+
+    - name: Install the Flutter SDK directly if the action failed
+      if: steps.flutter.outcome == 'failure'
+      shell: bash
+      run: |
+        set -euo pipefail
+        rm -rf "$RUNNER_TOOL_CACHE/flutter"
+        mkdir -p "$RUNNER_TOOL_CACHE"
+        curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors -o /tmp/flutter.tar.xz \
+          https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.9-stable.tar.xz
+        tar -xf /tmp/flutter.tar.xz -C "$RUNNER_TOOL_CACHE"
+        echo "$RUNNER_TOOL_CACHE/flutter/bin" >> "$GITHUB_PATH"
+
+    - name: Generate code
+      shell: bash
+      run: tool/generate.sh

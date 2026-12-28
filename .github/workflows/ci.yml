@@ -1,0 +1,66 @@
+name: CI
+# GitHub's runners only: the repository is public. No secrets and no signing key.
+on:
+  push:
+    branches: [main, ci]  # ci: only until the first merge
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          submodules: true
+      - uses: ./.github/actions/setup
+      - name: Superapp tests
+        run: flutter test
+      - name: Analyze
+        run: dart analyze lib test
+      # The chat fork's tests for what NumberInbox added or changed since it was forked.
+      - name: Chat tests
+        working-directory: chat
+        run: |
+          flutter test \
+            test/embedding \
+            test/data/account/login_sessions_test.dart \
+            test/main_mount_test.dart \
+            test/mixin \
+            test/pages/add_story/add_story_import_test.dart \
+            test/pages/call/incoming/incoming_call_host_test.dart \
+            test/pages/chat_draft/draft_chat_controller_test.dart \
+            test/pages/contacts_tab \
+            test/pages/homeserver_picker/homeserver_picker_restore_backup_test.dart \
+            test/pages/settings_dashboard \
+            test/presentation/mixins/send_files_mixin_test.dart \
+            test/utils/android_call_screen_test.dart \
+            test/utils/client_manager_login_types_test.dart \
+            test/utils/matrix_sdk_extensions/matrix_file_extension_download_desktop_test.dart \
+            test/utils/push_helper_clearing_test.dart \
+            test/widgets/contacts/people_search_sliver_test.dart
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          submodules: true
+      - uses: ./.github/actions/setup
+      - name: Build the app (debug)
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          flutter build apk --debug --target-platform android-arm64
+      - name: Kotlin tests
+        working-directory: android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          ./gradlew -q :app:testDebugUnitTest
