@@ -7,11 +7,61 @@ String _read(String path) => File('android/app/$path').readAsStringSync();
 void main() {
   final manifest = _read('src/main/AndroidManifest.xml');
 
-  test('installs next to the mail app instead of replacing it', () {
+  test('installs as an update to the mail app', () {
+    final id = RegExp(r'applicationId "([^"]+)"');
+
     expect(
-      _read('build.gradle'),
-      contains('applicationId "com.numberinbox.superapptrial"'),
+      id.firstMatch(_read('build.gradle'))![1],
+      id.firstMatch(
+        File('mail/android/app/build.gradle').readAsStringSync(),
+      )![1],
     );
+  });
+
+  test('is newer than every published mail app', () {
+    final version = RegExp(
+      r'^version: ([\d.]+)\+(\d+)$',
+      multiLine: true,
+    ).firstMatch(File('pubspec.yaml').readAsStringSync())!;
+
+    // The last mail app build was 1.0.2 (17).
+    expect(int.parse(version[2]!), greaterThan(17));
+    expect(version[1], '1.1.0');
+  });
+
+  test('release builds are signed with the release key', () {
+    final release = RegExp(r'release \{[^{}]*proguardFiles[^{}]*\}')
+        .firstMatch(_read('build.gradle'))![0]!;
+
+    expect(release, contains('signingConfig signingConfigs.release'));
+    expect(release, isNot(contains('signingConfigs.debug')));
+  });
+
+  test('signing keys cannot be committed', () {
+    final ignored = File('android/.gitignore').readAsLinesSync();
+
+    expect(ignored, containsAll(['key.properties', '*.jks', '*.keystore']));
+  });
+
+  test('is called NumberInbox', () {
+    expect(manifest, contains('android:label="@string/app_name"'));
+  });
+
+  test('uses the mail app Firebase project', () {
+    expect(
+      _read('google-services.json'),
+      File('mail/android/app/google-services.json').readAsStringSync(),
+    );
+    for (final file in [
+      'android/settings.gradle',
+      'android/app/build.gradle',
+    ]) {
+      expect(
+        File(file).readAsStringSync(),
+        contains('com.google.gms.google-services'),
+        reason: file,
+      );
+    }
   });
 
   test('may ask for contacts', () {
@@ -44,5 +94,103 @@ void main() {
 
   test('app data stays out of cloud backups', () {
     expect(manifest, contains('android:allowBackup="false"'));
+  });
+
+  test('one receiver and one service sort mail and chat notifications', () {
+    for (final (plugin, ours, kind) in [
+      ('FlutterFirebaseMessagingReceiver', 'PushReceiver', 'receiver'),
+      ('FlutterFirebaseMessagingService', 'PushService', 'service'),
+    ]) {
+      expect(
+        manifest,
+        matches(
+          RegExp(
+            '<$kind\\s+android:name="io.flutter.plugins.firebase.messaging.$plugin"'
+            '\\s+tools:node="remove"',
+          ),
+        ),
+      );
+      expect(
+        manifest,
+        matches(
+          RegExp('<$kind\\s+android:name="com.linagora.android.tmail.$ours"'),
+        ),
+      );
+    }
+  });
+
+  // Chat asks for its notification token as soon as the app starts, before
+  // mail would have started Firebase from Dart.
+  test('Firebase starts with the app', () {
+    expect(manifest, isNot(contains('FirebaseInitProvider')));
+  });
+
+  // 4.3.10, which mail uses, adds nothing to an app built with Android Gradle
+  // plugin 8: mail never noticed, as it starts Firebase from Dart.
+  test('the Firebase settings reach the built app', () {
+    final version = RegExp(r'google-services" version "(\d+)\.(\d+)')
+        .firstMatch(File('android/settings.gradle').readAsStringSync())!;
+
+    expect([
+      int.parse(version[1]!),
+      int.parse(version[2]!),
+    ], orderedEquals([4, 4]));
+  });
+
+  test('has the icon chat shows its notifications with', () {
+    expect(
+      _read('src/main/res/values/notification_icons.xml'),
+      contains(
+        '<drawable name="notifications_icon">@drawable/notification_icon</drawable>',
+      ),
+    );
+  });
+
+  test('has the ringtone and the decline button of calls', () {
+    for (final file in ['call_ring.m4a']) {
+      expect(
+        File('android/app/src/main/res/raw/$file').readAsBytesSync(),
+        File('chat/android/app/src/main/res/raw/$file').readAsBytesSync(),
+      );
+    }
+    expect(_read('src/main/res/raw/keep.xml'), contains('@raw/call_ring'));
+    expect(
+      manifest,
+      contains(
+        'com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver',
+      ),
+    );
+  });
+
+  test('answers what chat asks of the call screen', () {
+    final activity = File(
+      'android/app/src/main/kotlin/com/linagora/android/tmail/CallScreen.kt',
+    ).readAsStringSync();
+
+    for (final name in [
+      'app.twake.android.chat/call_screen',
+      '"showWhenLocked"',
+      '"unlock"',
+      '"canUseFullScreenIntent"',
+    ]) {
+      expect(activity, contains(name));
+    }
+  });
+
+  // As in chat: a call wakes the screen, and only the call itself then shows
+  // over the lock screen.
+  test('a call can wake the screen without showing the app over the lock', () {
+    final activity = RegExp(
+      r'<activity\s+android:name="com\.linagora\.android\.tmail\.MainActivity"[^>]*>',
+    ).firstMatch(manifest)![0]!;
+
+    expect(activity, contains('android:turnScreenOn="true"'));
+    expect(activity, contains('android:showOnLockScreen="false"'));
+    expect(
+      File(
+        'android/app/src/main/kotlin/com/linagora/android/tmail/MainActivity.kt',
+      ).readAsStringSync(),
+      contains('CallScreen.showWhenLocked(this, false)'),
+    );
   });
 }

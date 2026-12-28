@@ -300,6 +300,7 @@ DEPENDENCIES:
   - receive_sharing_intent (from `.symlinks/plugins/receive_sharing_intent/ios`)
   - record_ios (from `.symlinks/plugins/record_ios/ios`)
   - sensors_plus (from `.symlinks/plugins/sensors_plus/ios`)
+  - Sentry/HybridSDK (= 8.58.4)
   - sentry_flutter (from `.symlinks/plugins/sentry_flutter/ios`)
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
@@ -556,6 +557,6 @@ SPEC CHECKSUMS:
   wakelock_plus: e29112ab3ef0b318e58cfa5c32326458be66b556
   WebRTC-SDK: 71bce2be85c3082d24bbfd1a9930ea07d0c494c1
 
-PODFILE CHECKSUM: 96f92f7984227cc93ef56b280f6d8813c1a13175
+PODFILE CHECKSUM: 7466b66c66d75cf838dd745db723956d16918dab
 
 COCOAPODS: 1.17.0

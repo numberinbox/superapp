@@ -31,9 +31,19 @@ target 'Runner' do
   use_frameworks!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  target 'TeamMailShareExtension' do
+    inherit! :search_paths
+  end
+
   target 'RunnerTests' do
     inherit! :search_paths
   end
+end
+
+target 'TwakeMailNSE' do
+  use_frameworks!
+  # The version sentry_flutter asks for, see Podfile.lock.
+  pod 'Sentry/HybridSDK', '8.58.4'
 end
 
 post_install do |installer|

@@ -6,10 +6,13 @@ import 'package:core/utils/config/env_loader.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/features/recovery_key_store.dart';
 import 'package:superapp/mode_bar.dart';
+import 'package:superapp/notification_taps.dart';
 import 'package:superapp/one_sign_in.dart';
 import 'package:superapp/visible_back.dart';
 import 'package:tmail_ui_user/features/caching/config/hive_cache_config.dart';
@@ -19,13 +22,25 @@ import 'package:tmail_ui_user/features/numberinbox/mail_sign_out.dart';
 import 'package:tmail_ui_user/main.dart' as mail;
 import 'package:tmail_ui_user/main/main_entry.dart' as mail_entry;
 import 'package:tmail_ui_user/main/utils/app_config.dart';
+import 'package:twake_chat/config/app_config.dart' as chat_config;
+import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
 import 'package:twake_chat/main.dart' as chat;
+import 'package:twake_chat/utils/android_call_screen.dart';
 
 /// Opens the mail fork and the chat fork in one process, with one sign-in.
 Future<void> main() async {
   SuperAppBinding();
+  useOurPushGateway();
+  final openTab = ValueNotifier<int?>(null);
+  if (Platform.isAndroid) {
+    // The library sets itself up on first use: ours goes on top of that.
+    FlutterLocalNotificationsPlugin();
+    FlutterLocalNotificationsPlatform.instance = SharedNotifications(
+      (isChat) => openTab.value = isChat ? 1 : 0,
+    );
+  }
   // One sign-out: mail signs out, and chat follows it.
   hostSignOut = signOutOfMail;
   hostRecoveryWords = RecoveryKeyStore(_api(), mailLogin);
@@ -33,13 +48,77 @@ Future<void> main() async {
   hostChatPass = () => freshChatPass(ChatPassClient(_api()), mailLogin.value);
   final chatAccount = Completer<ChatAccount>();
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
-  runApp(
-    SuperApp(
-      oneSignIn: oneSignIn,
-      startMail: startMail,
-      startChat: () => startChat(chatAccount),
-    ),
+  await openApps(
+    startMail: startMail,
+    startChat: () => startChat(chatAccount),
+    show: (mail, chat) {
+      runApp(
+        SuperApp(
+          oneSignIn: oneSignIn,
+          startMail: mail,
+          startChat: chat,
+          openTab: openTab,
+        ),
+      );
+      if (Platform.isAndroid) unawaited(openLaunchTab(openTab));
+    },
+    // Android starts the app for a chat notification, with no screen.
+    waitForScreen: Platform.isAndroid,
   );
+}
+
+/// A notification that opened the app is not reported as a tap.
+Future<void> openLaunchTab(ValueNotifier<int?> openTab) async {
+  final launch = await FlutterLocalNotificationsPlugin()
+      .getNotificationAppLaunchDetails();
+  if (launch?.didNotificationLaunchApp != true) return;
+  openTab.value = isChatNotification(launch?.notificationResponse?.payload)
+      ? 1
+      : 0;
+}
+
+/// Starts mail, then chat, and [show]s them once there is a screen. Without one
+/// chat only serves the notification that started the app.
+Future<void> openApps({
+  required Future<Widget> Function() startMail,
+  required Future<Widget> Function() startChat,
+  required void Function(
+    Future<Widget> Function() mail,
+    Future<Widget> Function() chat,
+  )
+  show,
+  required bool waitForScreen,
+}) async {
+  final mail = startMail()..ignore();
+  final chat = mail.then<void>((_) {}, onError: (_) {}).then((_) => startChat())
+    ..ignore();
+  if (waitForScreen) await _untilShown();
+  show(() => mail, () => chat);
+}
+
+Future<void> _untilShown() async {
+  if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.detached) {
+    return;
+  }
+  final shown = Completer<void>();
+  final listener = AppLifecycleListener(
+    onStateChange: (state) {
+      if (state != AppLifecycleState.detached && !shown.isCompleted) {
+        shown.complete();
+      }
+    },
+  );
+  await shown.future;
+  listener.dispose();
+}
+
+/// Chat registers for notifications with our gateway, which holds our keys,
+/// and never with the one built into the fork.
+void useOurPushGateway({
+  String url = const String.fromEnvironment('PUSH_NOTIFICATIONS_GATEWAY_URL'),
+}) {
+  chat_config.AppConfig.pushNotificationsGatewayUrl = url;
+  chat_config.AppConfig.pushNotificationsAppId = 'com.numberinbox.app';
 }
 
 /// What chat shows its server when asked again who is asking.
@@ -110,11 +189,15 @@ class SuperApp extends StatefulWidget {
     required this.oneSignIn,
     required this.startMail,
     required this.startChat,
+    this.openTab,
   });
 
   final OneSignIn oneSignIn;
   final Future<Widget> Function() startMail;
   final Future<Widget> Function() startChat;
+
+  /// The tab a tapped notification asks for.
+  final ValueNotifier<int?>? openTab;
 
   @override
   State<SuperApp> createState() => _SuperAppState();
@@ -135,6 +218,40 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     // Before the observers of both apps, which are further down the tree.
     WidgetsBinding.instance.addObserver(this);
     widget.oneSignIn.addListener(_startInMailNextTime);
+    widget.openTab?.addListener(_openRequestedTab);
+    _openRequestedTab();
+    hostCallRinging.addListener(_openCall);
+    AndroidCallScreen.isOverLock.addListener(_openCall);
+    _chat.whenComplete(() => Timer.run(_drawWhileStopped)).ignore();
+  }
+
+  /// A ringing call opens the app behind the lock screen, where Android stops
+  /// drawing at once. Chat is drawn anyway, or its call screen never shows.
+  /// Its first screen takes several frames, so this goes on for a few seconds,
+  /// and ends as soon as Android draws the app again.
+  Future<void> _drawWhileStopped() async {
+    final binding = WidgetsBinding.instance;
+    for (var frame = 0; frame < 50; frame++) {
+      if (!mounted || binding.framesEnabled) return;
+      binding.scheduleWarmUpFrame();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+
+  bool get _isOverLock => AndroidCallScreen.isOverLock.value;
+
+  /// A call shows inside chat: bring chat up. Over the lock screen nothing
+  /// else of the app may be reached.
+  void _openCall() => setState(() {
+    if (hostCallRinging.value || _isOverLock) _tab = 1;
+  });
+
+  void _openRequestedTab() {
+    final tab = widget.openTab?.value;
+    if (tab == null) return;
+    // Taken: the next tap asks again, for the same tab too.
+    widget.openTab!.value = null;
+    setState(() => _tab = tab);
   }
 
   void _startInMailNextTime() {
@@ -144,12 +261,20 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     widget.oneSignIn.removeListener(_startInMailNextTime);
+    widget.openTab?.removeListener(_openRequestedTab);
+    hostCallRinging.removeListener(_openCall);
+    AndroidCallScreen.isOverLock.removeListener(_openCall);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
   Future<bool> didPopRoute() async {
+    if (_isOverLock) {
+      final call = _chatKey.currentContext;
+      if (call != null) await goBackIn(call);
+      return true;
+    }
     final inChat = widget.oneSignIn.signedIn && _tab == 1;
     final app = (inChat ? _chatKey : _mailKey).currentContext;
     if (app != null && await goBackIn(app)) return true;
@@ -173,7 +298,11 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
         builder: (context, _) {
           // Signed out there is only the phone-number screen.
           final signedIn = widget.oneSignIn.signedIn;
-          final tab = signedIn ? _tab : 0;
+          final tab = _isOverLock
+              ? 1
+              : signedIn
+              ? _tab
+              : 0;
           // What is drawn around the apps looks like the one on screen. Mail
           // is always light.
           final theme =
@@ -212,7 +341,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
                 ),
               ],
             ),
-            bottomNavigationBar: signedIn
+            bottomNavigationBar: signedIn && !_isOverLock
                 ? ModeBar(
                     theme: theme,
                     selectedIndex: tab,

@@ -1,7 +1,7 @@
 name: superapp
 description: Trial host that combines the mail and chat forks.
 publish_to: none
-version: 0.0.1+1
+version: 1.1.0+18
 environment:
   sdk: '>=3.13.0 <4.0.0'
 dependencies:
@@ -15,6 +15,8 @@ dependencies:
     path: mail/core
   dio: any
   path_provider: any
+  flutter_local_notifications: 17.2.2
+  flutter_local_notifications_platform_interface: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

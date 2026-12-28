@@ -68,7 +68,7 @@ After the chat production plan is deployed, on real phones (one Android, one iPh
 - Mail notification while the app is closed, showing as NumberInbox.
 - A photo is in the R2 bucket. The daily backup includes the chat database.
 - Alerts arrive when the chat server is stopped on purpose.
-- If the superapp replaces the current app: update over it with a signed-in user and check that mail survives. This needs the same app ID and signing key; the trial build uses `com.numberinbox.superapptrial`.
+- The superapp replaces the mail app (`com.numberinbox.app`): update over the released mail app with a signed-in user and check that mail survives, on real phones and from each store.
 
 ## Ready to launch when
 - Rounds 1 to 5 pass, and every open problem is fixed or accepted by the owner.

@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:twake_chat/embedding/host_call.dart';
+import 'package:twake_chat/utils/android_call_screen.dart';
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
@@ -57,6 +59,7 @@ void main() {
     WidgetTester tester, {
     Future<Widget> Function()? startMail,
     Future<Widget> Function()? startChat,
+    ValueNotifier<int?>? openTab,
   }) async {
     mail = ValueNotifier(null);
     chat = FakeChat();
@@ -65,10 +68,129 @@ void main() {
         oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
         startMail: startMail ?? () async => feature('mail'),
         startChat: startChat ?? () async => feature('chat'),
+        openTab: openTab,
       ),
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('a call that rings while mail is open brings up chat', (
+    tester,
+  ) async {
+    await pump(tester);
+    mail.value = login;
+    await tester.pumpAndSettle();
+    expect(find.text('mail home').hitTestable(), findsOneWidget);
+
+    hostCallRinging.value = true;
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+    hostCallRinging.value = false;
+  });
+
+  testWidgets('mail cannot be reached over the lock screen', (tester) async {
+    await pump(tester);
+    mail.value = login;
+    await tester.pumpAndSettle();
+
+    AndroidCallScreen.isOverLock.value = true;
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+    expect(find.byType(ModeBar), findsNothing);
+
+    // Back stays on the call: no way to mail, and the app is not closed.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+    expect(find.text('mail home').hitTestable(), findsNothing);
+
+    AndroidCallScreen.isOverLock.value = false;
+    await tester.pumpAndSettle();
+    expect(find.byType(ModeBar), findsOneWidget);
+  });
+
+  // A ringing call opens the app behind the lock screen, where Android stops
+  // drawing at once. Chat must still be built, or its call screen never shows.
+  testWidgets('chat that arrives after drawing stopped is still built', (
+    tester,
+  ) async {
+    final chatApp = Completer<Widget>();
+    mail = ValueNotifier(null);
+    chat = FakeChat();
+    await tester.pumpWidget(
+      SuperApp(
+        oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
+        startMail: () async => feature('mail'),
+        startChat: () => chatApp.future,
+      ),
+    );
+    await tester.pump();
+    addTearDown(
+      () => tester.binding.handleAppLifecycleStateChanged(
+        AppLifecycleState.resumed,
+      ),
+    );
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+
+    // The frame asked for before it stopped.
+    await tester.pump();
+    expect(tester.binding.hasScheduledFrame, isFalse);
+
+    // Like chat's own first screen, which loads its translations between
+    // frames.
+    chatApp.complete(
+      FutureBuilder<void>(
+        future: Future.delayed(const Duration(milliseconds: 300)),
+        builder: (_, loaded) =>
+            loaded.connectionState == ConnectionState.done
+            ? feature('chat')
+            : const SizedBox(),
+      ),
+    );
+    for (var i = 0; i < 80; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.text('chat home', skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('a tapped notification opens its tab', (tester) async {
+    final openTab = ValueNotifier<int?>(null);
+    await pump(tester, openTab: openTab);
+    mail.value = login;
+    await tester.pumpAndSettle();
+
+    openTab.value = 1;
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+
+    // Again after the person moved away: the same tab is a new request.
+    await tester.tap(find.text('Mail'));
+    await tester.pumpAndSettle();
+    openTab.value = 1;
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+
+    openTab.value = 0;
+    await tester.pumpAndSettle();
+    expect(find.text('mail home').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('a notification that opened the app shows its tab', (
+    tester,
+  ) async {
+    await pump(tester, openTab: ValueNotifier(1));
+    mail.value = login;
+    await tester.pumpAndSettle();
+
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+  });
 
   testWidgets('signed out there is only mail, with no tabs', (tester) async {
     await pump(tester);

@@ -1,5 +1,6 @@
 package com.linagora.android.tmail
 
+import android.content.Context
 import android.os.Build
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -19,6 +20,8 @@ class MainActivity: FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         removeSplashWithoutFade()
         super.onCreate(savedInstanceState)
+        // Only the ringing call shows over the lock screen, never mail or chats.
+        CallScreen.showWhenLocked(this, false)
     }
 
     override fun onCreate(savedInstanceState: Bundle?, persistentState: PersistableBundle?) {
@@ -39,10 +42,22 @@ class MainActivity: FlutterFragmentActivity() {
         }
     }
 
+    override fun provideFlutterEngine(context: Context): FlutterEngine = AppEngine.get(context)
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isFinishing) AppEngine.end()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         GeneratedPluginRegistrant.registerWith(flutterEngine)
 
         NotificationGroup().register(flutterEngine, applicationContext)
         AndroidSelectionHandles(this).register(flutterEngine)
+        CallScreen.register(flutterEngine, this)
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        CallScreen.unregister(flutterEngine)
     }
 }

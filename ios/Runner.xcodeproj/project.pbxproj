@@ -7,26 +7,102 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00AEB8885629EDDFB0B2687D /* ResolvedSharingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2920DD23E7817E291E0057 /* ResolvedSharingSession.swift */; };
+		034B62774C41824F30134B3C /* AuthenticationInterceptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A20335A3654A4EBA95AA976 /* AuthenticationInterceptor.swift */; };
+		045A7A325F3B366BBE3F5240 /* TokenOidc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EEC4C7CC9707D1B491D1297 /* TokenOidc.swift */; };
+		0549BF3AE0155A811BED4ABE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9FB2B731A3C24BAB0B1D4031 /* PrivacyInfo.xcprivacy */; };
+		05A1F32FBA15A9FE123DED08 /* KeychainSharingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53E4C0018BA122F5EAE45A7A /* KeychainSharingSession.swift */; };
+		080B27168EC9ABC6D36914E7 /* JmapResponseObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FB8878B60BCE9B4F48507A /* JmapResponseObject.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		15DA4017EE1E47E3EDCFDDC6 /* Pods_TwakeMailNSE.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2BBF0E6C37EB374725C75F38 /* Pods_TwakeMailNSE.framework */; };
+		176AA5CF8FB2B78F627395D8 /* TeamMailShareExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 19ED723167990E3B84EC5A33 /* TeamMailShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		180FC90A63B6A32062D697DF /* NumberInboxPushPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4871B778F9BC8043BD0176 /* NumberInboxPushPayload.swift */; };
+		19280CE44A0068C0AB15DA1E /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A0CF455D32925FBF9983DB41 /* Main.storyboard */; };
+		1CC5F71F0AFA3D3A1D7126EA /* DateExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 479BEE6096B9CD0C1E0E2D75 /* DateExtensions.swift */; };
+		1D4202BF75E0E8E5BB9BB000 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = CB38C8B076BEBEC972320963 /* GoogleService-Info.plist */; };
+		228341388F85CEC9C7F7DB8D /* TypeName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76873424698909B1564D624F /* TypeName.swift */; };
+		24D1E3FF798CC424F9632BC4 /* CoreUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B38A765B686B474CE777041 /* CoreUtils.swift */; };
+		28BA524FB63500A17626229A /* JmapRequestObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A3B371020A7E2E8B7387A6D /* JmapRequestObject.swift */; };
+		28EE1ED818D08C69446CF144 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F92DAC9A62C7EE40A9511 /* StringExtensions.swift */; };
+		2B794F391CCCEBC35A2EA2A9 /* KeyChainControllerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B79622EFB90717B77B9A44 /* KeyChainControllerDelegate.swift */; };
+		2EE6C8C07F435DA8763BF98A /* EmailChangesProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE57A5663E045BAD945E15B8 /* EmailChangesProgress.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		38F29963A3EBA3D9E40B3686 /* SentryConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BA3BED344DA7198AA3B216 /* SentryConfig.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		3B46F1DB6883281650F9B8FC /* Email.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CB602B7B8C37E91523DF1BA /* Email.swift */; };
+		3C2320DCB114FB75DA4870BE /* JmapRequestGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81C017B0D31B37838704C87 /* JmapRequestGenerator.swift */; };
+		3FB7ECD768B9933855CDFDF9 /* TwakeMailNSE.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = ABA007555C1B85CE23E876FA /* TwakeMailNSE.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		41A2F93667F9C7C727D03CC1 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F4F029785162342E0E6A03B /* Pods_Runner.framework */; };
-		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
-		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
+		432162565AF2A0B6DF490646 /* TokenRefreshManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3122A4602AC446D8BD764E9D /* TokenRefreshManager.swift */; };
+		4D467DF0A554465821D1A101 /* AuthenticationType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0170F39C4C3E35B2EB341D02 /* AuthenticationType.swift */; };
+		4FF7476BAA1C8C79CCA87E62 /* NetworkExceptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7A8A34610B367BA1C07571B /* NetworkExceptions.swift */; };
+		58842559A95A2D2FCDC3DFA5 /* InfoPlistReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 212132F1A6C4DE408A9F7B3E /* InfoPlistReader.swift */; };
+		5C6F0A7BA6F4BC048F05D6B5 /* JmapRequestObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A3B371020A7E2E8B7387A6D /* JmapRequestObject.swift */; };
+		5D5681A6B2C10DD8FAE50F9E /* PayloadParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57A417A72A5835531C102F2 /* PayloadParser.swift */; };
+		6BB98CCA65C16812F6709276 /* EmailSorting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C1869016FA9D636FFEB04D5 /* EmailSorting.swift */; };
+		6DD61C25FBEB754899B87CA2 /* JmapClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECD6DF7ACD4640D824607C8 /* JmapClient.swift */; };
+		6EC79369CB49B20FACE5D867 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = FEEB3B8929953B8120A0802F /* PrivacyInfo.xcprivacy */; };
+		6F2C7AC14E18F8A9CA614E44 /* AuthenticationCredential.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F28D91E65420435701E28D0 /* AuthenticationCredential.swift */; };
+		6F40605B4B32AB5D48E74DFC /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 9BC1CF139B52ACFB64BCCC7C /* Alamofire */; };
+		70FB14D846F4801E3695BC97 /* Pods_TeamMailShareExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBFA68292A707AAC597ADA91 /* Pods_TeamMailShareExtension.framework */; };
+		732F802C73B5291EE52B4D25 /* SentryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D29B202BBBAE64D60553122D /* SentryManager.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
-		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
-		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
-		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		7C499C385D22B94EBC77A085 /* EmailAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48801885103216596C85D6B5 /* EmailAddress.swift */; };
+		7D08C9FDA8CAE8C1197174D3 /* DateExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 479BEE6096B9CD0C1E0E2D75 /* DateExtensions.swift */; };
+		7F7959A1497876B891E22B53 /* JmapConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC05CEB0DAC70A63BEB981A /* JmapConstants.swift */; };
+		8B4223717211791A6E0518B6 /* JmapResponseObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FB8878B60BCE9B4F48507A /* JmapResponseObject.swift */; };
+		8BF6C3AB4DE08735A19570D4 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 82E5B53CE9002E46D050A390 /* Localizable.strings */; };
+		8F184C3E6A5B8341664B5B54 /* TwakeLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4906DAE070368C82746BB0 /* TwakeLogger.swift */; };
+		92F548DEADCAFC40CD7F278A /* MultiAccountEmailFetchBatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F3A345C1FD27DD372F3099 /* MultiAccountEmailFetchBatch.swift */; };
+		9864B3A62101FAD997203E59 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A5FCDD9BF5244695A7394381 /* LaunchScreen.storyboard */; };
+		9BFEC986F148A67BD5143776 /* JmapExceptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459A04037C4AF45212480327 /* JmapExceptions.swift */; };
+		9F82D49564F7B0D5A45D19A4 /* TokenResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37215BED248EB5C82EAD60E2 /* TokenResponse.swift */; };
+		A048DBD506B28F8F76B9EB11 /* BundleExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9DFCEC821266D9D1BE49058 /* BundleExtension.swift */; };
+		A20044C0A14EC4E2CBCDC394 /* JmapRequestGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81C017B0D31B37838704C87 /* JmapRequestGenerator.swift */; };
+		A564D38330BE434659DFD793 /* KeychainController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC7DDCCE8EA8095854C4A72 /* KeychainController.swift */; };
+		A5B95E94E1AE70079CF769F4 /* CoreUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B38A765B686B474CE777041 /* CoreUtils.swift */; };
+		B15920DF0D46FAB309DC36C4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7858AF00BE0D913150281003 /* Assets.xcassets */; };
+		B54DF592FA9612AA6FF611F4 /* AlamofireService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1862DE4B4ADB6D9373A742 /* AlamofireService.swift */; };
+		BB4EEF5FC7793E77D5F12AE5 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C36F83A1F29C85548654580 /* ShareViewController.swift */; };
+		C3191D1A23FBAB4E53E9E141 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36A3C56CE201DA43A03209EB /* SceneDelegate.swift */; };
+		C4564854075EA31A7846AB08 /* AuthenticationSSO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C44328E22296C056CA5B162 /* AuthenticationSSO.swift */; };
+		C848A54B7D19CA0A6870A4C1 /* AuthenticationSSO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C44328E22296C056CA5B162 /* AuthenticationSSO.swift */; };
+		CC2900E4EB2CFA2A2DC36FFA /* TwakeLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4906DAE070368C82746BB0 /* TwakeLogger.swift */; };
+		D052CABFD24C587E2CC5A9F4 /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 773246D42DDC1122E30831F5 /* MainInterface.storyboard */; };
 		D2AA293B736E03E0D5CD106F /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B4E41774D03582742A2B414 /* Pods_RunnerTests.framework */; };
+		D62973D92C527D6149FBA4A7 /* AuthenticationType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0170F39C4C3E35B2EB341D02 /* AuthenticationType.swift */; };
+		DCB78D4EBAF4D323E96C9128 /* Authentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC5234BAF87913E22A47131 /* Authentication.swift */; };
+		DF0D862B69CC7DF2861BE2BD /* JmapConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BC05CEB0DAC70A63BEB981A /* JmapConstants.swift */; };
+		E51190D22F98E21C02B7542F /* Authentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC5234BAF87913E22A47131 /* Authentication.swift */; };
+		EBDD79E15447983C129DC807 /* KeychainAccess in Frameworks */ = {isa = PBXBuildFile; productRef = 6AC77620FCD676853E7BDF35 /* KeychainAccess */; };
+		F2FE385A1C7F9EC281B6364D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AA7B1EE94C98E9C96420B0 /* AppDelegate.swift */; };
+		F3F85EB25AFDC69CE078E748 /* NumberInboxPushPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4871B778F9BC8043BD0176 /* NumberInboxPushPayload.swift */; };
+		FB58BBC0582FAAB60282D49A /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3F92DAC9A62C7EE40A9511 /* StringExtensions.swift */; };
+		FD42C8D7132F45BB00D77ECD /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4212C4C1238D689B58B600F6 /* Localizable.strings */; };
+		FE5A6261C016D2AC3B373FDA /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C27A79EA4391AE55A781DAD /* NotificationService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		295FEE2FFF7D5F23B7FFCDBF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 27247223E308EA252B10B24E;
+			remoteInfo = TeamMailShareExtension;
+		};
 		331C8085294A63A400263BE5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
+		};
+		C9B900F39BF368E02D8B1608 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B90C4E621A618CBF065E719D;
+			remoteInfo = TwakeMailNSE;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -41,37 +117,127 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FDA685A0CEAC55F5EFDA0074 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3FB7ECD768B9933855CDFDF9 /* TwakeMailNSE.appex in Embed App Extensions */,
+				176AA5CF8FB2B78F627395D8 /* TeamMailShareExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0170F39C4C3E35B2EB341D02 /* AuthenticationType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthenticationType.swift; path = ../mail/ios/TwakeCore/Network/Model/AuthenticationType.swift; sourceTree = SOURCE_ROOT; };
+		124E4E46AC17A85820025EAF /* vi */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = vi; path = ../mail/ios/Runner/vi.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		13901E3834E6092DC898B691 /* Pods-TwakeMailNSE.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TwakeMailNSE.release.xcconfig"; path = "Target Support Files/Pods-TwakeMailNSE/Pods-TwakeMailNSE.release.xcconfig"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		15FB8878B60BCE9B4F48507A /* JmapResponseObject.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JmapResponseObject.swift; path = ../mail/ios/TwakeCore/Jmap/Model/Response/JmapResponseObject.swift; sourceTree = SOURCE_ROOT; };
+		19ED723167990E3B84EC5A33 /* TeamMailShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TeamMailShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B2920DD23E7817E291E0057 /* ResolvedSharingSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ResolvedSharingSession.swift; path = ../mail/ios/TwakeMailNSE/Model/ResolvedSharingSession.swift; sourceTree = SOURCE_ROOT; };
+		1BC05CEB0DAC70A63BEB981A /* JmapConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JmapConstants.swift; path = ../mail/ios/TwakeCore/Jmap/Utils/JmapConstants.swift; sourceTree = SOURCE_ROOT; };
+		1C27A79EA4391AE55A781DAD /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NotificationService.swift; path = ../mail/ios/TwakeMailNSE/NotificationService.swift; sourceTree = SOURCE_ROOT; };
+		1E8D7075DCF104551957E461 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = ../mail/ios/Runner/fr.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		212132F1A6C4DE408A9F7B3E /* InfoPlistReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InfoPlistReader.swift; path = ../mail/ios/TwakeMailNSE/Utils/InfoPlistReader.swift; sourceTree = SOURCE_ROOT; };
+		26CF8031B0F8CDD5CD8D3162 /* Pods-TeamMailShareExtension.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TeamMailShareExtension.profile.xcconfig"; path = "Target Support Files/Pods-TeamMailShareExtension/Pods-TeamMailShareExtension.profile.xcconfig"; sourceTree = "<group>"; };
+		2A20335A3654A4EBA95AA976 /* AuthenticationInterceptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthenticationInterceptor.swift; path = ../mail/ios/TwakeCore/Network/Interceptor/AuthenticationInterceptor.swift; sourceTree = SOURCE_ROOT; };
+		2BBF0E6C37EB374725C75F38 /* Pods_TwakeMailNSE.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TwakeMailNSE.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3122A4602AC446D8BD764E9D /* TokenRefreshManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TokenRefreshManager.swift; path = ../mail/ios/TwakeCore/Network/TokenRefreshManager.swift; sourceTree = SOURCE_ROOT; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		341D656AA685E107B0F71991 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = ../mail/ios/Runner/en.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		36A3C56CE201DA43A03209EB /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = ../mail/ios/Runner/SceneDelegate.swift; sourceTree = SOURCE_ROOT; };
+		37215BED248EB5C82EAD60E2 /* TokenResponse.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TokenResponse.swift; path = ../mail/ios/TwakeCore/Network/Model/TokenResponse.swift; sourceTree = SOURCE_ROOT; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		3C44328E22296C056CA5B162 /* AuthenticationSSO.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthenticationSSO.swift; path = ../mail/ios/TwakeCore/Network/Model/AuthenticationSSO.swift; sourceTree = SOURCE_ROOT; };
+		4369FC2F241054F5311CB79B /* Pods-TeamMailShareExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TeamMailShareExtension.debug.xcconfig"; path = "Target Support Files/Pods-TeamMailShareExtension/Pods-TeamMailShareExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		443C0E914203B086D9CEE114 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
+		459A04037C4AF45212480327 /* JmapExceptions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JmapExceptions.swift; path = ../mail/ios/TwakeCore/Exceptions/JmapExceptions.swift; sourceTree = SOURCE_ROOT; };
+		479BEE6096B9CD0C1E0E2D75 /* DateExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DateExtensions.swift; path = ../mail/ios/TwakeCore/Extensions/DateExtensions.swift; sourceTree = SOURCE_ROOT; };
+		48801885103216596C85D6B5 /* EmailAddress.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EmailAddress.swift; path = ../mail/ios/TwakeCore/Jmap/Model/Email/EmailAddress.swift; sourceTree = SOURCE_ROOT; };
+		4BEF394D9E765B98963C9BFD /* Pods-TwakeMailNSE.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TwakeMailNSE.profile.xcconfig"; path = "Target Support Files/Pods-TwakeMailNSE/Pods-TwakeMailNSE.profile.xcconfig"; sourceTree = "<group>"; };
+		4C1869016FA9D636FFEB04D5 /* EmailSorting.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EmailSorting.swift; path = ../mail/ios/TwakeCore/Jmap/EmailSorting.swift; sourceTree = SOURCE_ROOT; };
+		51658621464590FD1A8759E2 /* Pods-TwakeMailNSE.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TwakeMailNSE.debug.xcconfig"; path = "Target Support Files/Pods-TwakeMailNSE/Pods-TwakeMailNSE.debug.xcconfig"; sourceTree = "<group>"; };
+		53E4C0018BA122F5EAE45A7A /* KeychainSharingSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeychainSharingSession.swift; path = ../mail/ios/TwakeMailNSE/Model/KeychainSharingSession.swift; sourceTree = SOURCE_ROOT; };
 		55BDC35AB2AF22CFB748B394 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		5A3F92DAC9A62C7EE40A9511 /* StringExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = StringExtensions.swift; path = ../mail/ios/TwakeCore/Extensions/StringExtensions.swift; sourceTree = SOURCE_ROOT; };
+		5CB602B7B8C37E91523DF1BA /* Email.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Email.swift; path = ../mail/ios/TwakeCore/Jmap/Model/Email/Email.swift; sourceTree = SOURCE_ROOT; };
+		5EC5234BAF87913E22A47131 /* Authentication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Authentication.swift; path = ../mail/ios/TwakeCore/Network/Model/Authentication.swift; sourceTree = SOURCE_ROOT; };
 		691127543495D344928F5073 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		6A0868B9E83BF484AEDC0240 /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ../mail/ios/Runner/ru.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		6F28D91E65420435701E28D0 /* AuthenticationCredential.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthenticationCredential.swift; path = ../mail/ios/TwakeCore/Network/Model/AuthenticationCredential.swift; sourceTree = SOURCE_ROOT; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
-		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		76873424698909B1564D624F /* TypeName.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TypeName.swift; path = ../mail/ios/TwakeMailNSE/Model/TypeName.swift; sourceTree = SOURCE_ROOT; };
+		7858AF00BE0D913150281003 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = ../mail/ios/Runner/Assets.xcassets; sourceTree = SOURCE_ROOT; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		7C36F83A1F29C85548654580 /* ShareViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ShareViewController.swift; path = ../mail/ios/TeamMailShareExtension/ShareViewController.swift; sourceTree = SOURCE_ROOT; };
+		7EEC4C7CC9707D1B491D1297 /* TokenOidc.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TokenOidc.swift; path = ../mail/ios/TwakeCore/Network/Model/TokenOidc.swift; sourceTree = SOURCE_ROOT; };
+		7FFC21306153016A37FA76B8 /* vi */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = vi; path = ../mail/ios/Runner/vi.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		83F3A345C1FD27DD372F3099 /* MultiAccountEmailFetchBatch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MultiAccountEmailFetchBatch.swift; path = ../mail/ios/TwakeMailNSE/Utils/MultiAccountEmailFetchBatch.swift; sourceTree = SOURCE_ROOT; };
+		8A1862DE4B4ADB6D9373A742 /* AlamofireService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AlamofireService.swift; path = ../mail/ios/TwakeCore/Network/AlamofireService.swift; sourceTree = SOURCE_ROOT; };
+		8A3B371020A7E2E8B7387A6D /* JmapRequestObject.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JmapRequestObject.swift; path = ../mail/ios/TwakeCore/Jmap/Model/Request/JmapRequestObject.swift; sourceTree = SOURCE_ROOT; };
+		8B38A765B686B474CE777041 /* CoreUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CoreUtils.swift; path = ../mail/ios/TwakeCore/Utils/CoreUtils.swift; sourceTree = SOURCE_ROOT; };
 		8B4E41774D03582742A2B414 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F4F029785162342E0E6A03B /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		94E4D65947644C3899EB7D0D /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
 		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
 		97C146EE1CF9000F007C117D /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		97C146FB1CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9FB2B731A3C24BAB0B1D4031 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = ../mail/ios/Runner/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		9FC7DDCCE8EA8095854C4A72 /* KeychainController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeychainController.swift; path = ../mail/ios/TwakeMailNSE/Keychain/KeychainController.swift; sourceTree = SOURCE_ROOT; };
+		A901FAA02C851CB4EC4A9A2D /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ../mail/ios/Runner/ru.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A9DFCEC821266D9D1BE49058 /* BundleExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BundleExtension.swift; path = ../mail/ios/TwakeMailNSE/Utils/BundleExtension.swift; sourceTree = SOURCE_ROOT; };
+		ABA007555C1B85CE23E876FA /* TwakeMailNSE.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TwakeMailNSE.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1BA3BED344DA7198AA3B216 /* SentryConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SentryConfig.swift; path = ../mail/ios/TwakeMailNSE/Model/SentryConfig.swift; sourceTree = SOURCE_ROOT; };
+		B2DBC7DB843DA85017EA8848 /* Base */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = Base; path = ../mail/ios/Runner/Base.lproj/Main.storyboard; sourceTree = SOURCE_ROOT; };
+		BBB4950C7FBDD040D6F52656 /* Base */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = Base; path = ../mail/ios/Runner/Base.lproj/LaunchScreen.storyboard; sourceTree = SOURCE_ROOT; };
+		C7A8A34610B367BA1C07571B /* NetworkExceptions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NetworkExceptions.swift; path = ../mail/ios/TwakeCore/Exceptions/NetworkExceptions.swift; sourceTree = SOURCE_ROOT; };
+		CB38C8B076BEBEC972320963 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../mail/ios/Runner/GoogleService-Info.plist"; sourceTree = SOURCE_ROOT; };
+		CBFA68292A707AAC597ADA91 /* Pods_TeamMailShareExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TeamMailShareExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD4906DAE070368C82746BB0 /* TwakeLogger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TwakeLogger.swift; path = ../mail/ios/TwakeCore/Logger/TwakeLogger.swift; sourceTree = SOURCE_ROOT; };
+		D29B202BBBAE64D60553122D /* SentryManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SentryManager.swift; path = ../mail/ios/TwakeMailNSE/Utils/SentryManager.swift; sourceTree = SOURCE_ROOT; };
+		D5B79622EFB90717B77B9A44 /* KeyChainControllerDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeyChainControllerDelegate.swift; path = ../mail/ios/TwakeMailNSE/Keychain/KeyChainControllerDelegate.swift; sourceTree = SOURCE_ROOT; };
+		DE57A5663E045BAD945E15B8 /* EmailChangesProgress.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EmailChangesProgress.swift; path = ../mail/ios/TwakeCore/Jmap/EmailChangesProgress.swift; sourceTree = SOURCE_ROOT; };
+		E1AA7B1EE94C98E9C96420B0 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ../mail/ios/Runner/AppDelegate.swift; sourceTree = SOURCE_ROOT; };
+		E57A417A72A5835531C102F2 /* PayloadParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PayloadParser.swift; path = ../mail/ios/TwakeMailNSE/Utils/PayloadParser.swift; sourceTree = SOURCE_ROOT; };
+		E5FBEE88646770F2582EAE84 /* Base */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = Base; path = ../mail/ios/TeamMailShareExtension/Base.lproj/MainInterface.storyboard; sourceTree = SOURCE_ROOT; };
 		E930D32F90295F68D005097C /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
+		EC4F9ACF9F65C8E5A59AD20D /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = ../mail/ios/Runner/fr.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		EECD6DF7ACD4640D824607C8 /* JmapClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JmapClient.swift; path = ../mail/ios/TwakeCore/Jmap/JmapClient.swift; sourceTree = SOURCE_ROOT; };
+		F1D2B64C8012632D66209106 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = ../mail/ios/Runner/en.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		F53CBC65D40410C03B03D832 /* Pods-TeamMailShareExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TeamMailShareExtension.release.xcconfig"; path = "Target Support Files/Pods-TeamMailShareExtension/Pods-TeamMailShareExtension.release.xcconfig"; sourceTree = "<group>"; };
+		F81C017B0D31B37838704C87 /* JmapRequestGenerator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = JmapRequestGenerator.swift; path = ../mail/ios/TwakeCore/Jmap/Utils/JmapRequestGenerator.swift; sourceTree = SOURCE_ROOT; };
 		FD02AD75884325909BBBC9E1 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		FEEB3B8929953B8120A0802F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = ../mail/ios/TwakeMailNSE/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		FF4871B778F9BC8043BD0176 /* NumberInboxPushPayload.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NumberInboxPushPayload.swift; path = ../mail/ios/TwakeCore/Jmap/Model/NumberInboxPushPayload.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		4FB38E953FD003DF1BA0CCC5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EBDD79E15447983C129DC807 /* KeychainAccess in Frameworks */,
+				6F40605B4B32AB5D48E74DFC /* Alamofire in Frameworks */,
+				15DA4017EE1E47E3EDCFDDC6 /* Pods_TwakeMailNSE.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		900A155133DA3CA45A697F5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70FB14D846F4801E3695BC97 /* Pods_TeamMailShareExtension.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97C146EB1CF9000F007C117D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -109,6 +275,12 @@
 				FD02AD75884325909BBBC9E1 /* Pods-RunnerTests.debug.xcconfig */,
 				443C0E914203B086D9CEE114 /* Pods-RunnerTests.release.xcconfig */,
 				E930D32F90295F68D005097C /* Pods-RunnerTests.profile.xcconfig */,
+				4369FC2F241054F5311CB79B /* Pods-TeamMailShareExtension.debug.xcconfig */,
+				F53CBC65D40410C03B03D832 /* Pods-TeamMailShareExtension.release.xcconfig */,
+				26CF8031B0F8CDD5CD8D3162 /* Pods-TeamMailShareExtension.profile.xcconfig */,
+				51658621464590FD1A8759E2 /* Pods-TwakeMailNSE.debug.xcconfig */,
+				13901E3834E6092DC898B691 /* Pods-TwakeMailNSE.release.xcconfig */,
+				4BEF394D9E765B98963C9BFD /* Pods-TwakeMailNSE.profile.xcconfig */,
 			);
 			name = Pods;
 			path = Pods;
@@ -135,6 +307,7 @@
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				96EF9CBA2BC3E6A79ECA171A /* Pods */,
 				9F19BCBB14C77B5B2ECC9CFD /* Frameworks */,
+				F9999373E33B5CBCA5B01AF9 /* Mail */,
 			);
 			sourceTree = "<group>";
 		};
@@ -143,6 +316,8 @@
 			children = (
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
+				ABA007555C1B85CE23E876FA /* TwakeMailNSE.appex */,
+				19ED723167990E3B84EC5A33 /* TeamMailShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -150,14 +325,9 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
-				97C146FA1CF9000F007C117D /* Main.storyboard */,
-				97C146FD1CF9000F007C117D /* Assets.xcassets */,
-				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
 				97C147021CF9000F007C117D /* Info.plist */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
-				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
-				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
 			path = Runner;
@@ -168,13 +338,89 @@
 			children = (
 				8F4F029785162342E0E6A03B /* Pods_Runner.framework */,
 				8B4E41774D03582742A2B414 /* Pods_RunnerTests.framework */,
+				CBFA68292A707AAC597ADA91 /* Pods_TeamMailShareExtension.framework */,
+				2BBF0E6C37EB374725C75F38 /* Pods_TwakeMailNSE.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F9999373E33B5CBCA5B01AF9 /* Mail */ = {
+			isa = PBXGroup;
+			children = (
+				FF4871B778F9BC8043BD0176 /* NumberInboxPushPayload.swift */,
+				15FB8878B60BCE9B4F48507A /* JmapResponseObject.swift */,
+				F81C017B0D31B37838704C87 /* JmapRequestGenerator.swift */,
+				8A3B371020A7E2E8B7387A6D /* JmapRequestObject.swift */,
+				5A3F92DAC9A62C7EE40A9511 /* StringExtensions.swift */,
+				E1AA7B1EE94C98E9C96420B0 /* AppDelegate.swift */,
+				479BEE6096B9CD0C1E0E2D75 /* DateExtensions.swift */,
+				8B38A765B686B474CE777041 /* CoreUtils.swift */,
+				3C44328E22296C056CA5B162 /* AuthenticationSSO.swift */,
+				0170F39C4C3E35B2EB341D02 /* AuthenticationType.swift */,
+				36A3C56CE201DA43A03209EB /* SceneDelegate.swift */,
+				CD4906DAE070368C82746BB0 /* TwakeLogger.swift */,
+				1BC05CEB0DAC70A63BEB981A /* JmapConstants.swift */,
+				5EC5234BAF87913E22A47131 /* Authentication.swift */,
+				9FB2B731A3C24BAB0B1D4031 /* PrivacyInfo.xcprivacy */,
+				4212C4C1238D689B58B600F6 /* Localizable.strings */,
+				A5FCDD9BF5244695A7394381 /* LaunchScreen.storyboard */,
+				7858AF00BE0D913150281003 /* Assets.xcassets */,
+				A0CF455D32925FBF9983DB41 /* Main.storyboard */,
+				CB38C8B076BEBEC972320963 /* GoogleService-Info.plist */,
+				C7A8A34610B367BA1C07571B /* NetworkExceptions.swift */,
+				B1BA3BED344DA7198AA3B216 /* SentryConfig.swift */,
+				6F28D91E65420435701E28D0 /* AuthenticationCredential.swift */,
+				1C27A79EA4391AE55A781DAD /* NotificationService.swift */,
+				1B2920DD23E7817E291E0057 /* ResolvedSharingSession.swift */,
+				83F3A345C1FD27DD372F3099 /* MultiAccountEmailFetchBatch.swift */,
+				7EEC4C7CC9707D1B491D1297 /* TokenOidc.swift */,
+				2A20335A3654A4EBA95AA976 /* AuthenticationInterceptor.swift */,
+				212132F1A6C4DE408A9F7B3E /* InfoPlistReader.swift */,
+				8A1862DE4B4ADB6D9373A742 /* AlamofireService.swift */,
+				459A04037C4AF45212480327 /* JmapExceptions.swift */,
+				D29B202BBBAE64D60553122D /* SentryManager.swift */,
+				5CB602B7B8C37E91523DF1BA /* Email.swift */,
+				E57A417A72A5835531C102F2 /* PayloadParser.swift */,
+				37215BED248EB5C82EAD60E2 /* TokenResponse.swift */,
+				76873424698909B1564D624F /* TypeName.swift */,
+				53E4C0018BA122F5EAE45A7A /* KeychainSharingSession.swift */,
+				EECD6DF7ACD4640D824607C8 /* JmapClient.swift */,
+				4C1869016FA9D636FFEB04D5 /* EmailSorting.swift */,
+				DE57A5663E045BAD945E15B8 /* EmailChangesProgress.swift */,
+				A9DFCEC821266D9D1BE49058 /* BundleExtension.swift */,
+				48801885103216596C85D6B5 /* EmailAddress.swift */,
+				3122A4602AC446D8BD764E9D /* TokenRefreshManager.swift */,
+				9FC7DDCCE8EA8095854C4A72 /* KeychainController.swift */,
+				D5B79622EFB90717B77B9A44 /* KeyChainControllerDelegate.swift */,
+				FEEB3B8929953B8120A0802F /* PrivacyInfo.xcprivacy */,
+				82E5B53CE9002E46D050A390 /* Localizable.strings */,
+				7C36F83A1F29C85548654580 /* ShareViewController.swift */,
+				773246D42DDC1122E30831F5 /* MainInterface.storyboard */,
+			);
+			name = Mail;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		27247223E308EA252B10B24E /* TeamMailShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 46562E5FFB7051F9442C63DB /* Build configuration list for PBXNativeTarget "TeamMailShareExtension" */;
+			buildPhases = (
+				364EC897886D9E0050708229 /* [CP] Check Pods Manifest.lock */,
+				3BCE978AA9CA61FF8B90857C /* Sources */,
+				900A155133DA3CA45A697F5E /* Frameworks */,
+				4F93E88C000AFCF43F9CF319 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TeamMailShareExtension;
+			productName = TeamMailShareExtension;
+			productReference = 19ED723167990E3B84EC5A33 /* TeamMailShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		331C8080294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */;
@@ -204,6 +450,7 @@
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				FDA685A0CEAC55F5EFDA0074 /* Embed App Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				B7774D7597963DBB1ED0637E /* [CP] Embed Pods Frameworks */,
 				97F7F20C5147BA0684ABF2EA /* [CP] Copy Pods Resources */,
@@ -211,6 +458,8 @@
 			buildRules = (
 			);
 			dependencies = (
+				C0B65C1F5F76CD50D61D47CF /* PBXTargetDependency */,
+				907AFEB79D67C1C4E01EE654 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -219,6 +468,28 @@
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B90C4E621A618CBF065E719D /* TwakeMailNSE */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700C62320B212D4FE5A7BFD9 /* Build configuration list for PBXNativeTarget "TwakeMailNSE" */;
+			buildPhases = (
+				0257BD2F633AE23ED5409579 /* [CP] Check Pods Manifest.lock */,
+				EAF8732C1DFB79269097D8DA /* Sources */,
+				4FB38E953FD003DF1BA0CCC5 /* Frameworks */,
+				EE25F718277994E6758772FE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TwakeMailNSE;
+			packageProductDependencies = (
+				6AC77620FCD676853E7BDF35 /* KeychainAccess */,
+				9BC1CF139B52ACFB64BCCC7C /* Alamofire */,
+			);
+			productName = TwakeMailNSE;
+			productReference = ABA007555C1B85CE23E876FA /* TwakeMailNSE.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -247,10 +518,15 @@
 			knownRegions = (
 				en,
 				Base,
+				vi,
+				fr,
+				ru,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
 				781AD8BC2B33823900A9FFBB /* XCLocalSwiftPackageReference "FlutterGeneratedPluginSwiftPackage" */,
+				5FD3044726AE7BCEFA141667 /* XCRemoteSwiftPackageReference "KeychainAccess" */,
+				1C2D36FB9A2CF69DB0349266 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
@@ -258,6 +534,8 @@
 			targets = (
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
+				B90C4E621A618CBF065E719D /* TwakeMailNSE */,
+				27247223E308EA252B10B24E /* TeamMailShareExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -270,20 +548,84 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4F93E88C000AFCF43F9CF319 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D052CABFD24C587E2CC5A9F4 /* MainInterface.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97C146EC1CF9000F007C117D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
-				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
-				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				0549BF3AE0155A811BED4ABE /* PrivacyInfo.xcprivacy in Resources */,
+				FD42C8D7132F45BB00D77ECD /* Localizable.strings in Resources */,
+				9864B3A62101FAD997203E59 /* LaunchScreen.storyboard in Resources */,
+				B15920DF0D46FAB309DC36C4 /* Assets.xcassets in Resources */,
+				19280CE44A0068C0AB15DA1E /* Main.storyboard in Resources */,
+				1D4202BF75E0E8E5BB9BB000 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE25F718277994E6758772FE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EC79369CB49B20FACE5D867 /* PrivacyInfo.xcprivacy in Resources */,
+				8BF6C3AB4DE08735A19570D4 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		0257BD2F633AE23ED5409579 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TwakeMailNSE-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		364EC897886D9E0050708229 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TeamMailShareExtension-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		3B06AD1E1E4923F5004D2608 /* Thin Binary */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -404,13 +746,77 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3BCE978AA9CA61FF8B90857C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB4EEF5FC7793E77D5F12AE5 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97C146EA1CF9000F007C117D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
-				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
+				F3F85EB25AFDC69CE078E748 /* NumberInboxPushPayload.swift in Sources */,
+				8B4223717211791A6E0518B6 /* JmapResponseObject.swift in Sources */,
+				3C2320DCB114FB75DA4870BE /* JmapRequestGenerator.swift in Sources */,
+				5C6F0A7BA6F4BC048F05D6B5 /* JmapRequestObject.swift in Sources */,
+				FB58BBC0582FAAB60282D49A /* StringExtensions.swift in Sources */,
+				F2FE385A1C7F9EC281B6364D /* AppDelegate.swift in Sources */,
+				7D08C9FDA8CAE8C1197174D3 /* DateExtensions.swift in Sources */,
+				A5B95E94E1AE70079CF769F4 /* CoreUtils.swift in Sources */,
+				C4564854075EA31A7846AB08 /* AuthenticationSSO.swift in Sources */,
+				D62973D92C527D6149FBA4A7 /* AuthenticationType.swift in Sources */,
+				C3191D1A23FBAB4E53E9E141 /* SceneDelegate.swift in Sources */,
+				CC2900E4EB2CFA2A2DC36FFA /* TwakeLogger.swift in Sources */,
+				DF0D862B69CC7DF2861BE2BD /* JmapConstants.swift in Sources */,
+				DCB78D4EBAF4D323E96C9128 /* Authentication.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAF8732C1DFB79269097D8DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				180FC90A63B6A32062D697DF /* NumberInboxPushPayload.swift in Sources */,
+				4FF7476BAA1C8C79CCA87E62 /* NetworkExceptions.swift in Sources */,
+				7F7959A1497876B891E22B53 /* JmapConstants.swift in Sources */,
+				38F29963A3EBA3D9E40B3686 /* SentryConfig.swift in Sources */,
+				6F2C7AC14E18F8A9CA614E44 /* AuthenticationCredential.swift in Sources */,
+				FE5A6261C016D2AC3B373FDA /* NotificationService.swift in Sources */,
+				00AEB8885629EDDFB0B2687D /* ResolvedSharingSession.swift in Sources */,
+				92F548DEADCAFC40CD7F278A /* MultiAccountEmailFetchBatch.swift in Sources */,
+				24D1E3FF798CC424F9632BC4 /* CoreUtils.swift in Sources */,
+				045A7A325F3B366BBE3F5240 /* TokenOidc.swift in Sources */,
+				A20044C0A14EC4E2CBCDC394 /* JmapRequestGenerator.swift in Sources */,
+				1CC5F71F0AFA3D3A1D7126EA /* DateExtensions.swift in Sources */,
+				034B62774C41824F30134B3C /* AuthenticationInterceptor.swift in Sources */,
+				58842559A95A2D2FCDC3DFA5 /* InfoPlistReader.swift in Sources */,
+				B54DF592FA9612AA6FF611F4 /* AlamofireService.swift in Sources */,
+				9BFEC986F148A67BD5143776 /* JmapExceptions.swift in Sources */,
+				4D467DF0A554465821D1A101 /* AuthenticationType.swift in Sources */,
+				732F802C73B5291EE52B4D25 /* SentryManager.swift in Sources */,
+				3B46F1DB6883281650F9B8FC /* Email.swift in Sources */,
+				5D5681A6B2C10DD8FAE50F9E /* PayloadParser.swift in Sources */,
+				9F82D49564F7B0D5A45D19A4 /* TokenResponse.swift in Sources */,
+				C848A54B7D19CA0A6870A4C1 /* AuthenticationSSO.swift in Sources */,
+				28EE1ED818D08C69446CF144 /* StringExtensions.swift in Sources */,
+				080B27168EC9ABC6D36914E7 /* JmapResponseObject.swift in Sources */,
+				228341388F85CEC9C7F7DB8D /* TypeName.swift in Sources */,
+				05A1F32FBA15A9FE123DED08 /* KeychainSharingSession.swift in Sources */,
+				6DD61C25FBEB754899B87CA2 /* JmapClient.swift in Sources */,
+				6BB98CCA65C16812F6709276 /* EmailSorting.swift in Sources */,
+				2EE6C8C07F435DA8763BF98A /* EmailChangesProgress.swift in Sources */,
+				A048DBD506B28F8F76B9EB11 /* BundleExtension.swift in Sources */,
+				7C499C385D22B94EBC77A085 /* EmailAddress.swift in Sources */,
+				8F184C3E6A5B8341664B5B54 /* TwakeLogger.swift in Sources */,
+				432162565AF2A0B6DF490646 /* TokenRefreshManager.swift in Sources */,
+				A564D38330BE434659DFD793 /* KeychainController.swift in Sources */,
+				28BA524FB63500A17626229A /* JmapRequestObject.swift in Sources */,
+				2B794F391CCCEBC35A2EA2A9 /* KeyChainControllerDelegate.swift in Sources */,
+				E51190D22F98E21C02B7542F /* Authentication.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,21 +828,63 @@
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
 		};
+		907AFEB79D67C1C4E01EE654 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TeamMailShareExtension;
+			target = 27247223E308EA252B10B24E /* TeamMailShareExtension */;
+			targetProxy = 295FEE2FFF7D5F23B7FFCDBF /* PBXContainerItemProxy */;
+		};
+		C0B65C1F5F76CD50D61D47CF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TwakeMailNSE;
+			target = B90C4E621A618CBF065E719D /* TwakeMailNSE */;
+			targetProxy = C9B900F39BF368E02D8B1608 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		97C146FA1CF9000F007C117D /* Main.storyboard */ = {
+		4212C4C1238D689B58B600F6 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
-				97C146FB1CF9000F007C117D /* Base */,
+				341D656AA685E107B0F71991 /* en */,
+				7FFC21306153016A37FA76B8 /* vi */,
+				1E8D7075DCF104551957E461 /* fr */,
+				A901FAA02C851CB4EC4A9A2D /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		773246D42DDC1122E30831F5 /* MainInterface.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				E5FBEE88646770F2582EAE84 /* Base */,
+			);
+			name = MainInterface.storyboard;
+			sourceTree = "<group>";
+		};
+		82E5B53CE9002E46D050A390 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F1D2B64C8012632D66209106 /* en */,
+				124E4E46AC17A85820025EAF /* vi */,
+				EC4F9ACF9F65C8E5A59AD20D /* fr */,
+				6A0868B9E83BF484AEDC0240 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		A0CF455D32925FBF9983DB41 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B2DBC7DB843DA85017EA8848 /* Base */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
 		};
-		97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */ = {
+		A5FCDD9BF5244695A7394381 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
-				97C147001CF9000F007C117D /* Base */,
+				BBB4950C7FBDD040D6F52656 /* Base */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
@@ -446,6 +894,7 @@
 /* Begin XCBuildConfiguration section */
 		249021D3217E4FDB00AE95B9 /* Profile */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -501,18 +950,19 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				DEVELOPMENT_TEAM = 893Z7TDVDA;
-				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.superapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -529,7 +979,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.superapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -547,7 +997,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.superapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
@@ -563,15 +1013,102 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.superapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
 			name = Profile;
 		};
+		71A59A16DBCE910E6A817F69 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 13901E3834E6092DC898B691 /* Pods-TwakeMailNSE.release.xcconfig */;
+			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = ../mail/ios/TwakeMailNSE/TwakeMailNSE.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 893Z7TDVDA;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../mail/ios/TwakeMailNSE/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "NumberInbox Notifications";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.TwakeMailNSE;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8F63DB07FE9E6554A78DBEFD /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4BEF394D9E765B98963C9BFD /* Pods-TwakeMailNSE.profile.xcconfig */;
+			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = ../mail/ios/TwakeMailNSE/TwakeMailNSE.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 893Z7TDVDA;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../mail/ios/TwakeMailNSE/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "NumberInbox Notifications";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.TwakeMailNSE;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
 		97C147031CF9000F007C117D /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -630,6 +1167,7 @@
 		};
 		97C147041CF9000F007C117D /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -687,18 +1225,19 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
 			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				DEVELOPMENT_TEAM = 893Z7TDVDA;
-				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.superapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -711,24 +1250,197 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				DEVELOPMENT_TEAM = 893Z7TDVDA;
-				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.superapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
+		};
+		C3D92A97F993D87C98920784 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F53CBC65D40410C03B03D832 /* Pods-TeamMailShareExtension.release.xcconfig */;
+			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = ../mail/ios/TeamMailShareExtension/TeamMailShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 893Z7TDVDA;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../mail/ios/TeamMailShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "NumberInbox Share";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.NumberInboxShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D0E2C188E825041BC74E70DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4369FC2F241054F5311CB79B /* Pods-TeamMailShareExtension.debug.xcconfig */;
+			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = ../mail/ios/TeamMailShareExtension/TeamMailShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 893Z7TDVDA;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../mail/ios/TeamMailShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "NumberInbox Share";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.NumberInboxShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E3BB9D1D21E403D287A36304 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 26CF8031B0F8CDD5CD8D3162 /* Pods-TeamMailShareExtension.profile.xcconfig */;
+			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = ../mail/ios/TeamMailShareExtension/TeamMailShareExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 893Z7TDVDA;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../mail/ios/TeamMailShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "NumberInbox Share";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.NumberInboxShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
+		F1FCC19C083975CFBD41C6F2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 51658621464590FD1A8759E2 /* Pods-TwakeMailNSE.debug.xcconfig */;
+			buildSettings = {
+				APP_GROUP_ID = group.com.numberinbox.app;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = AppIcon;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = ../mail/ios/TwakeMailNSE/TwakeMailNSE.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = 893Z7TDVDA;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 893Z7TDVDA;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../mail/ios/TwakeMailNSE/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "NumberInbox Notifications";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.numberinbox.app.TwakeMailNSE;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -739,6 +1451,26 @@
 				331C8088294A63A400263BE5 /* Debug */,
 				331C8089294A63A400263BE5 /* Release */,
 				331C808A294A63A400263BE5 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		46562E5FFB7051F9442C63DB /* Build configuration list for PBXNativeTarget "TeamMailShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0E2C188E825041BC74E70DE /* Debug */,
+				C3D92A97F993D87C98920784 /* Release */,
+				E3BB9D1D21E403D287A36304 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700C62320B212D4FE5A7BFD9 /* Build configuration list for PBXNativeTarget "TwakeMailNSE" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1FCC19C083975CFBD41C6F2 /* Debug */,
+				71A59A16DBCE910E6A817F69 /* Release */,
+				8F63DB07FE9E6554A78DBEFD /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -772,10 +1504,39 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		1C2D36FB9A2CF69DB0349266 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.8.1;
+			};
+		};
+		5FD3044726AE7BCEFA141667 /* XCRemoteSwiftPackageReference "KeychainAccess" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kishikawakatsumi/KeychainAccess.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		6AC77620FCD676853E7BDF35 /* KeychainAccess */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5FD3044726AE7BCEFA141667 /* XCRemoteSwiftPackageReference "KeychainAccess" */;
+			productName = KeychainAccess;
+		};
 		78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlutterGeneratedPluginSwiftPackage;
+		};
+		9BC1CF139B52ACFB64BCCC7C /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1C2D36FB9A2CF69DB0349266 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
