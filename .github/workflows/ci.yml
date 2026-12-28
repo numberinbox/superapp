@@ -2,7 +2,7 @@ name: CI
 # GitHub's runners only: the repository is public. No secrets and no signing key.
 on:
   push:
-    branches: [main, ci]  # ci: only until the first merge
+    branches: [main]
   pull_request:
 
 permissions:
