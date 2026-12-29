@@ -2142,6 +2142,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.16"
+  kalender:
+    dependency: "direct main"
+    description:
+      name: kalender
+      sha256: "5a7525f05a93cae542e6a0a03285ca5fb41dd9a494b81a3861cec6acf7391d1a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.34.0"
   keyboard_shortcuts:
     dependency: "direct overridden"
     description:
@@ -2199,6 +2207,14 @@ packages:
       url: "https://github.com/linagora/linagora-design-flutter.git"
     source: git
     version: "0.4.5"
+  linked_pageview:
+    dependency: transitive
+    description:
+      name: linked_pageview
+      sha256: "795972b7d7c9b8cdf133c0328956ce32f068ebfdff7bb2012068df8fcd8a1664"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.5"
   linkfy_text:
     dependency: "direct overridden"
     description:
@@ -3269,6 +3285,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.1"
+  scrollable_positioned_list:
+    dependency: transitive
+    description:
+      name: scrollable_positioned_list
+      sha256: "1b54d5f1329a1e263269abc9e2543d90806131aa14fe7c6062a8054d57249287"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.8"
   sdp_transform:
     dependency: transitive
     description:
@@ -3715,13 +3739,13 @@ packages:
     source: hosted
     version: "3.7.1"
   timezone:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: timezone
-      sha256: "2236ec079a174ce07434e89fcd3fcda430025eb7692244139a9cf54fdcf1fc7d"
+      sha256: "9f4e5a1a0e4fef7dd3424842c0575db01bfb7a11730e8d55753fcd5c5c98767b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.4"
+    version: "0.11.2"
   tmail_ui_user:
     dependency: "direct main"
     description:

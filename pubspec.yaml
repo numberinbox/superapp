@@ -17,10 +17,14 @@ dependencies:
   path_provider: any
   flutter_local_notifications: 17.2.2
   flutter_local_notifications_platform_interface: any
+  # Calendar screens. 0.35 needs material_ui, which the mail and chat forks do not use.
+  kalender: 0.34.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
 dependency_overrides:
+  # kalender needs 0.11; notifications 17.2.2 asks for 0.9, which it only uses to schedule, and we never do.
+  timezone: ^0.11.0
   rxdart: 0.28.0
   intl: 0.20.3
   enough_platform_widgets:
