@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -149,7 +151,8 @@ void main() {
     await expectLater(bar, matchesGoldenFile('goldens/mode_bar_mail.png'));
     await pump(tester, index: 1);
     await expectLater(bar, matchesGoldenFile('goldens/mode_bar_chat.png'));
-  });
+    // Drawn on a Mac: Linux smooths text differently.
+  }, skip: !Platform.isMacOS);
 
   testWidgets('the icon sits beside the label', (tester) async {
     await pump(tester);
