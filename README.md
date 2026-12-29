@@ -18,3 +18,7 @@ tool/generate.sh
 
 Tag a commit on `main` `vX.Y.Z` (the version in `pubspec.yaml`), then run Store
 release in numberinbox/mobile-ci. It runs `android/fastlane` and `ios/fastlane`.
+
+## License
+
+AGPL-3.0, see [LICENSE](LICENSE).
