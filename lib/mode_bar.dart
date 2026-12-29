@@ -75,13 +75,17 @@ class ModeBar extends StatelessWidget {
           Icon(icon, size: 20, color: color),
           const SizedBox(width: 8),
           Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: (theme.textTheme.labelLarge ?? const TextStyle()).copyWith(
-                color: color,
-                fontWeight: selected ? FontWeight.w700 : null,
+            // Smaller rather than cut off.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: (theme.textTheme.labelLarge ?? const TextStyle())
+                    .copyWith(
+                      color: color,
+                      fontWeight: selected ? FontWeight.w700 : null,
+                    ),
               ),
             ),
           ),

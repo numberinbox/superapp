@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:superapp/mode_bar.dart';
@@ -195,6 +196,26 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(tester.getSize(bar).height, 48);
   });
+
+  for (final width in [320.0, 360.0]) {
+    testWidgets('no label is cut off, ${width.toInt()} wide', (tester) async {
+      for (var index = 0; index < 3; index++) {
+        await pump(tester, textScale: 3.5, width: width, index: index);
+        for (final (tab, label) in ['Mail', 'Chat', 'Calendar'].indexed) {
+          final text = inBar(find.text(label));
+          expect(
+            tester.renderObject<RenderParagraph>(text).didExceedMaxLines,
+            isFalse,
+            reason: '$label with tab $index selected',
+          );
+          final drawn = tester.getRect(text);
+          expect(drawn.left, greaterThanOrEqualTo(width / 3 * tab));
+          expect(drawn.right, lessThanOrEqualTo(width / 3 * (tab + 1)));
+        }
+        expect(tester.getSize(bar).height, 48);
+      }
+    });
+  }
 
   testWidgets('right-to-left puts Mail on the right', (tester) async {
     await pump(tester, direction: TextDirection.rtl);

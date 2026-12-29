@@ -165,6 +165,25 @@ void main() {
     expect(find.text('chat home', skipOffstage: false), findsOneWidget);
   });
 
+  testWidgets('a tapped notification leaves Calendar for its tab', (
+    tester,
+  ) async {
+    final openTab = ValueNotifier<int?>(null);
+    await pump(tester, openTab: openTab);
+    mail.value = login;
+    await tester.pumpAndSettle();
+
+    for (final (tab, home) in [(0, 'mail home'), (1, 'chat home')]) {
+      await tester.tap(find.text('Calendar').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Upcoming').hitTestable(), findsOneWidget);
+
+      openTab.value = tab;
+      await tester.pumpAndSettle();
+      expect(find.text(home).hitTestable(), findsOneWidget);
+    }
+  });
+
   testWidgets('a tapped notification opens its tab', (tester) async {
     final openTab = ValueNotifier<int?>(null);
     await pump(tester, openTab: openTab);
@@ -457,7 +476,7 @@ void main() {
         tester.widget<ModeBar>(find.byType(ModeBar)).theme;
 
     Future<void> open(WidgetTester tester, String tab) async {
-      await tester.tap(find.text(tab));
+      await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }
 
@@ -474,6 +493,27 @@ void main() {
 
       await open(tester, 'Mail');
       expect(barTheme(tester).scaffoldBackgroundColor, white);
+    });
+
+    testWidgets('Calendar is light like Mail while chat is dark', (
+      tester,
+    ) async {
+      await pump(tester);
+      hostTheme.value = chatDark;
+      mail.value = login;
+      await tester.pumpAndSettle();
+      await open(tester, 'Chat');
+      expect(barTheme(tester), chatDark);
+
+      await open(tester, 'Calendar');
+      expect(barTheme(tester).scaffoldBackgroundColor, white);
+      expect(
+        Theme.of(tester.element(find.text('Upcoming'))).brightness,
+        Brightness.light,
+      );
+
+      await open(tester, 'Chat');
+      expect(barTheme(tester), chatDark);
     });
 
     testWidgets('it follows chat changing to dark at once', (tester) async {
