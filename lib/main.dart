@@ -11,6 +11,8 @@ import 'package:flutter_local_notifications_platform_interface/flutter_local_not
 import 'package:path_provider/path_provider.dart';
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/feature_assets.dart';
+import 'package:superapp/suite_brand.dart';
+import 'package:tmail_ui_user/features/numberinbox/entry_branding.dart';
 import 'package:superapp/features/recovery_key_store.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/notification_taps.dart';
@@ -154,8 +156,13 @@ Future<Widget> startMail() async {
       databasePath: '${directory.path}/mail',
     );
   }
-  await mail_entry.runTmailPreload();
-  return const mail.TMailApp();
+  await mail_entry.runTmailPreload(splashMarkAsset: SuiteBrand.markAsset);
+  return const EntryBranding(
+    markAsset: SuiteBrand.markAsset,
+    wordmarkAsset: SuiteBrand.wordmarkAsset,
+    actionGradient: SuiteBrand.actionGradient,
+    child: mail.TMailApp(),
+  );
 }
 
 Future<Widget> startChat(Completer<ChatAccount> account) async {
