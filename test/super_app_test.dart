@@ -11,6 +11,8 @@ import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
 
+import 'fake_calendar.dart';
+
 final login =
     'Basic ${base64Encode(utf8.encode('+12125550123@numberinbox.test:app-password'))}';
 
@@ -54,6 +56,7 @@ Widget feature(String name) => MaterialApp(
 void main() {
   late ValueNotifier<String?> mail;
   late FakeChat chat;
+  late FakeCalendar calendar;
 
   Future<void> pump(
     WidgetTester tester, {
@@ -63,11 +66,13 @@ void main() {
   }) async {
     mail = ValueNotifier(null);
     chat = FakeChat();
+    calendar = FakeCalendar();
     await tester.pumpWidget(
       SuperApp(
         oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
         startMail: startMail ?? () async => feature('mail'),
         startChat: startChat ?? () async => feature('chat'),
+        calendar: calendar,
         openTab: openTab,
       ),
     );
@@ -122,6 +127,7 @@ void main() {
         oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
         startMail: () async => feature('mail'),
         startChat: () => chatApp.future,
+        calendar: FakeCalendar(),
       ),
     );
     await tester.pump();
@@ -335,6 +341,7 @@ void main() {
       SuperApp(
         oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
         startMail: () => mailStarted.future,
+        calendar: FakeCalendar(),
         startChat: () async {
           chatStarts++;
           return feature('chat');
@@ -380,6 +387,45 @@ void main() {
     await tester.tap(find.text('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('chat details').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('back in Calendar closes its page, then goes to Mail', (
+    tester,
+  ) async {
+    await pump(tester);
+    mail.value = login;
+    await tester.pumpAndSettle();
+    expect(calendar.logins, isEmpty);
+    await tester.tap(find.text('Calendar').hitTestable().last);
+    await tester.pumpAndSettle();
+    expect(calendar.logins, [login]);
+    await tester.tap(find.byTooltip('New event'));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('New event'), findsNothing);
+    expect(find.byTooltip('New event').hitTestable(), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('mail home').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('a calendar that cannot load leaves mail and chat usable', (
+    tester,
+  ) async {
+    await pump(tester);
+    calendar.fails = true;
+    mail.value = login;
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Calendar'));
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't load your calendar."), findsOneWidget);
+    await tester.tap(find.text('Chat'));
+    await tester.pumpAndSettle();
+    expect(find.text('chat home').hitTestable(), findsOneWidget);
+    await tester.tap(find.text('Mail'));
+    await tester.pumpAndSettle();
+    expect(find.text('mail home').hitTestable(), findsOneWidget);
   });
 
   testWidgets('the next sign-in starts in Mail', (tester) async {

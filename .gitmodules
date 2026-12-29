@@ -8,3 +8,8 @@
 	url = https://github.com/numberinbox/twake-on-matrix.git
 	branch = superapp/one-sign-in
 	shallow = true
+[submodule "calendar"]
+	path = calendar
+	url = https://github.com/numberinbox/calendar.git
+	branch = main
+	shallow = true

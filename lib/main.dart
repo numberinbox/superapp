@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/features/recovery_key_store.dart';
 import 'package:superapp/mode_bar.dart';
@@ -16,6 +17,7 @@ import 'package:superapp/notification_taps.dart';
 import 'package:superapp/one_sign_in.dart';
 import 'package:superapp/visible_back.dart';
 import 'package:tmail_ui_user/features/caching/config/hive_cache_config.dart';
+import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_login.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_sign_out.dart';
@@ -61,6 +63,7 @@ Future<void> main() async {
           oneSignIn: oneSignIn,
           startMail: mail,
           startChat: chat,
+          calendar: CalendarClient(Dio()),
           openTab: openTab,
         ),
       );
@@ -196,12 +199,14 @@ class SuperApp extends StatefulWidget {
     required this.oneSignIn,
     required this.startMail,
     required this.startChat,
+    required this.calendar,
     this.openTab,
   });
 
   final OneSignIn oneSignIn;
   final Future<Widget> Function() startMail;
   final Future<Widget> Function() startChat;
+  final CalendarClient calendar;
 
   /// The tab a tapped notification asks for.
   final ValueNotifier<int?>? openTab;
@@ -214,6 +219,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   int _tab = 0;
   final _mailKey = GlobalKey();
   final _chatKey = GlobalKey();
+  final _calendarKey = GlobalKey();
   late final Future<Widget> _mail = widget.startMail();
   late final Future<Widget> _chat = _mail
       .then<void>((_) {}, onError: (_) {})
@@ -282,10 +288,10 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
       if (call != null) await goBackIn(call);
       return true;
     }
-    final inChat = widget.oneSignIn.signedIn && _tab == 1;
-    final app = (inChat ? _chatKey : _mailKey).currentContext;
+    final tab = widget.oneSignIn.signedIn ? _tab : 0;
+    final app = [_mailKey, _chatKey, _calendarKey][tab].currentContext;
     if (app != null && await goBackIn(app)) return true;
-    if (inChat) {
+    if (tab != 0) {
       if (mounted) setState(() => _tab = 0);
     } else {
       await SystemNavigator.pop();
@@ -345,6 +351,12 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
                         ),
                       ),
                   ],
+                ),
+                CalendarTab(
+                  key: _calendarKey,
+                  client: widget.calendar,
+                  login: widget.oneSignIn.mailLogin,
+                  visible: tab == 2,
                 ),
               ],
             ),
