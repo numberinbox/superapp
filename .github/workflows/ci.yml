@@ -25,6 +25,12 @@ jobs:
         run: flutter test
       - name: Analyze
         run: dart analyze lib test
+      # Some chat tests load its encryption library, which chat ships built for macOS only.
+      - name: Build chat's encryption library
+        run: |
+          cd "${PUB_CACHE:-$HOME/.pub-cache}"/hosted/pub.dev/flutter_vodozemac-*/rust
+          cargo build --locked
+          cp target/debug/libvodozemac_bindings_dart.so "$GITHUB_WORKSPACE/chat/vodozemac/debug/"
       # The chat fork's tests for what NumberInbox added or changed since it was forked.
       - name: Chat tests
         working-directory: chat
