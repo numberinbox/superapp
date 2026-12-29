@@ -56,6 +56,11 @@ class MailCalendarStore implements app.CalendarStore {
           end: entry.end,
           allDay: entry.allDay,
           repeats: entry.repeats,
+          seriesId: entry.seriesId,
+          mine: entry.mine,
+          answer: entry.answer,
+          hasGuests: entry.hasGuests,
+          cancelled: entry.cancelled,
         ),
     ];
   });
@@ -77,6 +82,30 @@ class MailCalendarStore implements app.CalendarStore {
       notes: notes,
     ),
   );
+
+  @override
+  Future<void> update(
+    String seriesId, {
+    String? title,
+    String? notes,
+    ({DateTime start, DateTime end, bool allDay})? times,
+  }) => _reported(
+    () => _client.update(
+      _authorization,
+      seriesId,
+      title: title,
+      notes: notes,
+      times: times,
+    ),
+  );
+
+  @override
+  Future<void> delete(String seriesId) =>
+      _reported(() => _client.delete(_authorization, seriesId));
+
+  @override
+  Future<void> answer(String seriesId, String status) =>
+      _reported(() => _client.respond(_authorization, seriesId, status));
 
   static Future<T> _reported<T>(Future<T> Function() call) async {
     try {

@@ -59,4 +59,52 @@ void main() {
       throwsA(isA<CalendarFailure>()),
     );
   });
+
+  test('changes reach the server under the same login', () async {
+    final server = FakeCalendar();
+    final store = MailCalendarStore(server, 'Basic first');
+    final times = (start: start, end: end, allDay: false);
+    await store.update('base', title: 'Dinner', notes: '', times: times);
+    await store.delete('base');
+    await store.answer('base', 'declined');
+    expect(server.updates, [('Basic first', 'base', 'Dinner', '', times)]);
+    expect(server.deleted, [('Basic first', 'base')]);
+    expect(server.responses, [('Basic first', 'base', 'declined')]);
+  });
+
+  test('what can be done with an event comes through', () async {
+    final server = FakeCalendar();
+    server.entries.add(
+      entry(
+        'Sync',
+        start,
+        end,
+        seriesId: 'base',
+        mine: true,
+        answer: 'tentative',
+        hasGuests: true,
+        cancelled: true,
+      ),
+    );
+    final kept = (await MailCalendarStore(
+      server,
+      'Basic first',
+    ).events(from: start, to: end)).single;
+    expect(
+      (kept.seriesId, kept.mine, kept.answer, kept.hasGuests, kept.cancelled),
+      ('base', true, 'tentative', true, true),
+    );
+  });
+
+  test('a refused change is one the calendar app can show', () async {
+    final server = FakeCalendar()..fails = true;
+    final store = MailCalendarStore(server, 'Basic first');
+    for (final change in [
+      () => store.update('e', title: 'x'),
+      () => store.delete('e'),
+      () => store.answer('e', 'declined'),
+    ]) {
+      await expectLater(change(), throwsA(isA<CalendarFailure>()));
+    }
+  });
 }
