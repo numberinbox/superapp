@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart'
+    show CalendarFailure;
+import 'package:superapp/calendar_tab.dart';
+
+import 'fake_calendar.dart';
+
+void main() {
+  final start = DateTime.now().toUtc().add(const Duration(days: 1));
+  final end = start.add(const Duration(minutes: 5));
+
+  testWidgets('the next login sees nothing of the last one', (tester) async {
+    final server = FakeCalendar();
+    final login = ValueNotifier<String?>('Basic first');
+    server.entries.add(entry('Lunch', start, end, location: 'Cafe'));
+    await tester.pumpWidget(
+      CalendarTab(client: server, login: login, visible: true),
+    );
+    await tester.pumpAndSettle();
+    expect(server.logins, ['Basic first']);
+    await tester.tap(find.text('Lunch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cafe'), findsOneWidget);
+    login.value = null;
+    await tester.pumpAndSettle();
+    expect(find.text('Cafe'), findsNothing);
+    server.entries.clear();
+    login.value = 'Basic second';
+    await tester.pumpAndSettle();
+    expect(find.text('Lunch'), findsNothing);
+    expect(find.text('Cafe'), findsNothing);
+    expect(server.logins.last, 'Basic second');
+  });
+
+  test('events reach the server and come back whole', () async {
+    final server = FakeCalendar();
+    final store = MailCalendarStore(server, 'Basic first');
+    await store.add(
+      title: 'Off',
+      start: start,
+      end: end,
+      allDay: true,
+      notes: 'rest',
+    );
+    final kept = (await store.events(from: start, to: end)).single;
+    expect(
+      (kept.title, kept.start, kept.end, kept.allDay, kept.notes),
+      ('Off', start, end, true, 'rest'),
+    );
+    expect(server.ranges.single, (start, end));
+  });
+
+  test('a server failure is one the calendar app can show', () async {
+    final server = FakeCalendar()..fails = true;
+    final store = MailCalendarStore(server, 'Basic first');
+    await expectLater(
+      store.events(from: start, to: end),
+      throwsA(isA<CalendarFailure>()),
+    );
+  });
+}

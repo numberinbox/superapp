@@ -13,12 +13,12 @@ dependencies:
     path: chat
   core:
     path: mail/core
+  numberinbox_calendar:
+    path: calendar
   dio: any
   path_provider: any
   flutter_local_notifications: 17.2.2
   flutter_local_notifications_platform_interface: any
-  # Calendar screens. 0.35 needs material_ui, which the mail and chat forks do not use.
-  kalender: 0.34.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
