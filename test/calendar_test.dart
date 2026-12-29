@@ -103,6 +103,7 @@ void main() {
     await tester.tap(find.text('Month'));
     await tester.pumpAndSettle();
     expect(find.text('January 2027'), findsOneWidget);
+    expect(find.text('Wed'), findsOneWidget);
     expect(find.text('Lunch'), findsOneWidget);
     await tester.tap(find.byTooltip('Next month'));
     await tester.pumpAndSettle();

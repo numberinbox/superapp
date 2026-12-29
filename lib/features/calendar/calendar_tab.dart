@@ -313,6 +313,22 @@ class _CalendarPageState extends State<_CalendarPage> {
               allowEventCreation: false,
             ),
             callbacks: KalenderCallbacks(onEventTapped: _open),
+            components: KalenderComponents(
+              monthComponents: MonthComponents(
+                headerComponents: MonthHeaderComponents(
+                  // Full day names wrap on a phone.
+                  weekDayHeaderStringBuilder: (context, date) => const [
+                    'Mon',
+                    'Tue',
+                    'Wed',
+                    'Thu',
+                    'Fri',
+                    'Sat',
+                    'Sun',
+                  ][date.weekday - 1],
+                ),
+              ),
+            ),
             views: [
               MonthViewParts(
                 body: MonthBody(
