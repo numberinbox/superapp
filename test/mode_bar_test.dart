@@ -143,14 +143,14 @@ void main() {
     });
   }
 
-  testWidgets('Mail and Chat show their own selected appearance', (
-    tester,
-  ) async {
+  testWidgets('each tab shows its own selected appearance', (tester) async {
     final bar = find.byKey(const Key('mode_bar_appearance'));
     await pump(tester, index: 0);
     await expectLater(bar, matchesGoldenFile('goldens/mode_bar_mail.png'));
     await pump(tester, index: 1);
     await expectLater(bar, matchesGoldenFile('goldens/mode_bar_chat.png'));
+    await pump(tester, index: 2);
+    await expectLater(bar, matchesGoldenFile('goldens/mode_bar_calendar.png'));
     // Drawn on a Mac: Linux smooths text differently.
   }, skip: !Platform.isMacOS);
 
@@ -162,25 +162,29 @@ void main() {
     expect(icon.dx, lessThan(label.dx));
   });
 
-  testWidgets('a tap anywhere in a half selects it', (tester) async {
+  testWidgets('a tap anywhere in a third selects it', (tester) async {
     await pump(tester);
     final area = tester.getRect(bar);
     await tester.tapAt(area.topRight + const Offset(-2, 2));
     await tester.tapAt(area.bottomLeft + const Offset(2, -2));
-    expect(selected, [1, 0]);
+    expect(selected, [2, 0]);
   });
 
-  testWidgets('screen readers hear two tabs, one selected', (tester) async {
+  testWidgets('screen readers hear three tabs, one selected', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(tester);
-    final mail = tester.getSemantics(find.bySemanticsLabel('Mail\nTab 1 of 2'));
+    final mail = tester.getSemantics(find.bySemanticsLabel('Mail\nTab 1 of 3'));
     expect(
       mail,
       isSemantics(isButton: true, isSelected: true, hasTapAction: true),
     );
     expect(mail.rect.height, 48);
     expect(
-      tester.getSemantics(find.bySemanticsLabel('Chat\nTab 2 of 2')),
+      tester.getSemantics(find.bySemanticsLabel('Chat\nTab 2 of 3')),
+      isSemantics(isButton: true, isSelected: false, hasTapAction: true),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Calendar\nTab 3 of 3')),
       isSemantics(isButton: true, isSelected: false, hasTapAction: true),
     );
     handle.dispose();
