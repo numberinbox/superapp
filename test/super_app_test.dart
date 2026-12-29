@@ -579,6 +579,25 @@ void main() {
       expect(cover(), chatDark.scaffoldBackgroundColor);
     });
 
+    testWidgets('the status bar is readable over the dark cover', (
+      tester,
+    ) async {
+      await pump(tester);
+      chat.fails = true;
+      hostTheme.value = chatDark;
+      mail.value = login;
+      await tester.pumpAndSettle();
+      // The cover is under the status bar.
+      tester.view.padding = const FakeViewPadding(top: 72);
+      addTearDown(tester.view.reset);
+      await open(tester, 'Chat');
+
+      expect(
+        SystemChrome.latestStyle?.statusBarIconBrightness,
+        Brightness.light,
+      );
+    });
+
     testWidgets('the next sign-in starts with Mail colours', (tester) async {
       await pump(tester);
       hostTheme.value = chatDark;

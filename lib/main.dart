@@ -400,26 +400,32 @@ class ChatConnecting extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => BlockSemantics(
-    child: ColoredBox(
-      color: Theme.of(context).scaffoldBackgroundColor,
-      child: Center(
-        child: status == ChatStatus.failed
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text("Chat couldn't connect."),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: onRetry,
-                    child: const Text('Try again'),
-                  ),
-                ],
-              )
-            : status == ChatStatus.connecting
-            ? const CircularProgressIndicator()
-            // Hidden: nothing may animate in the background.
-            : null,
+  // No app bar here to say what colour the status bar's icons are.
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: Theme.of(context).brightness == Brightness.dark
+        ? SystemUiOverlayStyle.light
+        : SystemUiOverlayStyle.dark,
+    child: BlockSemantics(
+      child: ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Center(
+          child: status == ChatStatus.failed
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text("Chat couldn't connect."),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: onRetry,
+                      child: const Text('Try again'),
+                    ),
+                  ],
+                )
+              : status == ChatStatus.connecting
+              ? const CircularProgressIndicator()
+              // Hidden: nothing may animate in the background.
+              : null,
+        ),
       ),
     ),
   );
