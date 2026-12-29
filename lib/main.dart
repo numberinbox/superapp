@@ -27,6 +27,7 @@ import 'package:tmail_ui_user/features/push_notification/presentation/config/fcm
 import 'package:tmail_ui_user/main.dart' as mail;
 import 'package:tmail_ui_user/main/main_entry.dart' as mail_entry;
 import 'package:tmail_ui_user/main/utils/app_config.dart';
+import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
 import 'package:twake_chat/config/app_config.dart' as chat_config;
 import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
@@ -39,7 +40,7 @@ Future<void> main() async {
   SuperAppBinding();
   useOurPushGateway();
   final openTab = ValueNotifier<int?>(null);
-  hostChatOpened = () => openTab.value = 1;
+  followTaps(openTab);
   // Chat asks Firebase for its token, maybe before mail has signed in.
   if (Platform.isIOS) await FcmConfiguration.initialize();
   if (Platform.isAndroid) {
@@ -74,6 +75,13 @@ Future<void> main() async {
     // Android starts the app for a chat notification, with no screen.
     waitForScreen: Platform.isAndroid,
   );
+}
+
+/// A tapped notification is opened by its own app: each says which to show.
+/// Android's local ones are told apart where they are shared.
+void followTaps(ValueNotifier<int?> openTab) {
+  hostMailOpened = () => openTab.value = 0;
+  hostChatOpened = () => openTab.value = 1;
 }
 
 /// A notification that opened the app is not reported as a tap.

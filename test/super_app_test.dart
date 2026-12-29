@@ -9,6 +9,8 @@ import 'package:twake_chat/utils/android_call_screen.dart';
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
+import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
 
 import 'fake_calendar.dart';
@@ -182,6 +184,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(home).hitTestable(), findsOneWidget);
     }
+  });
+
+  test('a tapped notification of either app asks for its tab', () {
+    final openTab = ValueNotifier<int?>(null);
+    followTaps(openTab);
+    addTearDown(() => hostMailOpened = hostChatOpened = null);
+
+    hostMailOpened!();
+    expect(openTab.value, 0);
+    hostChatOpened!();
+    expect(openTab.value, 1);
   });
 
   testWidgets('a tapped notification opens its tab', (tester) async {
