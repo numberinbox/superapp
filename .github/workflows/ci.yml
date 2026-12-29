@@ -34,6 +34,7 @@ jobs:
             test/data/account/login_sessions_test.dart \
             test/main_mount_test.dart \
             test/mixin \
+            test/numberinbox_brand_test.dart \
             test/pages/add_story/add_story_import_test.dart \
             test/pages/call/incoming/incoming_call_host_test.dart \
             test/numberinbox_chat_brand_test.dart \
@@ -49,6 +50,8 @@ jobs:
             test/presentation/mixins/send_files_mixin_test.dart \
             test/utils/android_call_screen_test.dart \
             test/utils/client_manager_login_types_test.dart \
+            test/utils/ios_push_test.dart \
+            test/utils/ios_thread_notification_tap_test.dart \
             test/utils/matrix_sdk_extensions/matrix_file_extension_download_desktop_test.dart \
             test/utils/push_helper_clearing_test.dart \
             test/widgets/contacts/people_search_sliver_test.dart

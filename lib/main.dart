@@ -19,6 +19,7 @@ import 'package:tmail_ui_user/features/caching/config/hive_cache_config.dart';
 import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_login.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_sign_out.dart';
+import 'package:tmail_ui_user/features/push_notification/presentation/config/fcm_configuration.dart';
 import 'package:tmail_ui_user/main.dart' as mail;
 import 'package:tmail_ui_user/main/main_entry.dart' as mail_entry;
 import 'package:tmail_ui_user/main/utils/app_config.dart';
@@ -34,6 +35,9 @@ Future<void> main() async {
   SuperAppBinding();
   useOurPushGateway();
   final openTab = ValueNotifier<int?>(null);
+  hostChatOpened = () => openTab.value = 1;
+  // Chat asks Firebase for its token, maybe before mail has signed in.
+  if (Platform.isIOS) await FcmConfiguration.initialize();
   if (Platform.isAndroid) {
     // The library sets itself up on first use: ours goes on top of that.
     FlutterLocalNotificationsPlugin();
@@ -116,9 +120,12 @@ Future<void> _untilShown() async {
 /// and never with the one built into the fork.
 void useOurPushGateway({
   String url = const String.fromEnvironment('PUSH_NOTIFICATIONS_GATEWAY_URL'),
+  bool? isIOS,
 }) {
   chat_config.AppConfig.pushNotificationsGatewayUrl = url;
-  chat_config.AppConfig.pushNotificationsAppId = 'com.numberinbox.app';
+  chat_config.AppConfig.pushNotificationsAppId = isIOS ?? Platform.isIOS
+      ? 'com.numberinbox.app.ios'
+      : 'com.numberinbox.app';
 }
 
 /// What chat shows its server when asked again who is asking.

@@ -13,3 +13,8 @@ Then build their generated code, with Flutter 3.47.9 on the PATH:
 ```bash
 tool/generate.sh
 ```
+
+## Store release
+
+Tag a commit on `main` `vX.Y.Z` (the version in `pubspec.yaml`), then run Store
+release in numberinbox/mobile-ci. It runs `android/fastlane` and `ios/fastlane`.
