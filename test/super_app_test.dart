@@ -9,6 +9,8 @@ import 'package:twake_chat/utils/android_call_screen.dart';
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
+import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
 
 import 'fake_calendar.dart';
@@ -163,6 +165,36 @@ void main() {
     }
 
     expect(find.text('chat home', skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('a tapped notification leaves Calendar for its tab', (
+    tester,
+  ) async {
+    final openTab = ValueNotifier<int?>(null);
+    await pump(tester, openTab: openTab);
+    mail.value = login;
+    await tester.pumpAndSettle();
+
+    for (final (tab, home) in [(0, 'mail home'), (1, 'chat home')]) {
+      await tester.tap(find.text('Calendar').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Upcoming').hitTestable(), findsOneWidget);
+
+      openTab.value = tab;
+      await tester.pumpAndSettle();
+      expect(find.text(home).hitTestable(), findsOneWidget);
+    }
+  });
+
+  test('a tapped notification of either app asks for its tab', () {
+    final openTab = ValueNotifier<int?>(null);
+    followTaps(openTab);
+    addTearDown(() => hostMailOpened = hostChatOpened = null);
+
+    hostMailOpened!();
+    expect(openTab.value, 0);
+    hostChatOpened!();
+    expect(openTab.value, 1);
   });
 
   testWidgets('a tapped notification opens its tab', (tester) async {
@@ -457,7 +489,7 @@ void main() {
         tester.widget<ModeBar>(find.byType(ModeBar)).theme;
 
     Future<void> open(WidgetTester tester, String tab) async {
-      await tester.tap(find.text(tab));
+      await tester.tap(find.text(tab).last);
       await tester.pumpAndSettle();
     }
 
@@ -474,6 +506,27 @@ void main() {
 
       await open(tester, 'Mail');
       expect(barTheme(tester).scaffoldBackgroundColor, white);
+    });
+
+    testWidgets('Calendar is light like Mail while chat is dark', (
+      tester,
+    ) async {
+      await pump(tester);
+      hostTheme.value = chatDark;
+      mail.value = login;
+      await tester.pumpAndSettle();
+      await open(tester, 'Chat');
+      expect(barTheme(tester), chatDark);
+
+      await open(tester, 'Calendar');
+      expect(barTheme(tester).scaffoldBackgroundColor, white);
+      expect(
+        Theme.of(tester.element(find.text('Upcoming'))).brightness,
+        Brightness.light,
+      );
+
+      await open(tester, 'Chat');
+      expect(barTheme(tester), chatDark);
     });
 
     testWidgets('it follows chat changing to dark at once', (tester) async {
@@ -524,6 +577,25 @@ void main() {
       hostTheme.value = chatDark;
       await tester.pump();
       expect(cover(), chatDark.scaffoldBackgroundColor);
+    });
+
+    testWidgets('the status bar is readable over the dark cover', (
+      tester,
+    ) async {
+      await pump(tester);
+      chat.fails = true;
+      hostTheme.value = chatDark;
+      mail.value = login;
+      await tester.pumpAndSettle();
+      // The cover is under the status bar.
+      tester.view.padding = const FakeViewPadding(top: 72);
+      addTearDown(tester.view.reset);
+      await open(tester, 'Chat');
+
+      expect(
+        SystemChrome.latestStyle?.statusBarIconBrightness,
+        Brightness.light,
+      );
     });
 
     testWidgets('the next sign-in starts with Mail colours', (tester) async {
