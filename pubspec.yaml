@@ -21,6 +21,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  patrol: 4.5.0
+  patrol_finders: 3.2.0
 dependency_overrides:
   # kalender needs 0.11; notifications 17.2.2 asks for 0.9. Calendar reminders schedule with it in UTC only.
   timezone: ^0.11.0
@@ -213,3 +215,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/suite_brand/
+
+patrol:
+  test_directory: integration_test
+  app_name: NumberInbox
+  android:
+    package_name: com.numberinbox.app

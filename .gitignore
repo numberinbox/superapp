@@ -49,3 +49,6 @@ app.*.map.json
 
 # Gradle writes its reports here.
 /android/build/
+
+# Written by patrol for each run.
+integration_test/test_bundle.dart

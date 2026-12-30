@@ -38,6 +38,11 @@ import 'package:twake_chat/utils/android_call_screen.dart';
 /// Opens the mail fork and the chat fork in one process, with one sign-in.
 Future<void> main() async {
   SuperAppBinding();
+  await startSuperApp();
+}
+
+/// Everything but the binding, which a device test brings itself.
+Future<void> startSuperApp() async {
   useOurPushGateway();
   final openTab = ValueNotifier<int?>(null);
   followTaps(openTab);
