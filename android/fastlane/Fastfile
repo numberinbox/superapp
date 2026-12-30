@@ -3,29 +3,42 @@ require "tmpdir"
 opt_out_usage
 default_platform(:android)
 
+BUNDLE = File.expand_path("../../build/app/outputs/bundle/release/app-release.aab", __dir__)
+
+# Signs a jar or bundle with the upload key named in key.properties.
+def sign(jar)
+  keys = File.readlines(File.expand_path("../key.properties", __dir__), chomp: true)
+    .map { |line| line.split("=", 2) }.select { |pair| pair.size == 2 }
+    .to_h { |name, value| [name.strip, value.lstrip] }
+  ENV["STORE_PASSWORD"] = keys.fetch("storePassword")
+  ENV["KEY_PASSWORD"] = keys.fetch("keyPassword")
+  # storeFile is relative to app/.
+  store = File.expand_path(keys.fetch("storeFile"), File.expand_path("../app", __dir__))
+  sh("jarsigner", "-keystore", store,
+     "-storepass:env", "STORE_PASSWORD", "-keypass:env", "KEY_PASSWORD",
+     jar, keys.fetch("keyAlias"), log: false)
+  # jarsigner exits 0 for an unsigned jar, so read what it says.
+  result = sh("jarsigner", "-verify", jar, log: false)
+  UI.user_error!("#{File.basename(jar)} is not signed") unless result.include?("jar verified")
+end
+
 platform :android do
-  # Tries the upload key and the Play login, so a bad one fails before the build.
+  # Tries the upload key and the Play login, so a bad one fails before the upload.
   lane :check do
-    keys = File.readlines(File.expand_path("../key.properties", __dir__), chomp: true)
-      .map { |line| line.split("=", 2) }.select { |pair| pair.size == 2 }
-      .to_h { |name, value| [name.strip, value.lstrip] }
-    ENV["STORE_PASSWORD"] = keys.fetch("storePassword")
-    ENV["KEY_PASSWORD"] = keys.fetch("keyPassword")
     # Only signing something tries both passwords: keytool ignores a wrong key
-    # password here. storeFile is relative to app/.
-    store = File.expand_path(keys.fetch("storeFile"), File.expand_path("../app", __dir__))
+    # password here.
     Dir.mktmpdir do |dir|
       File.write(File.join(dir, "probe"), "probe")
       jar = File.join(dir, "probe.jar")
       sh("jar", "--create", "--file", jar, "-C", dir, "probe", log: false)
-      sh("jarsigner", "-keystore", store,
-         "-storepass:env", "STORE_PASSWORD", "-keypass:env", "KEY_PASSWORD",
-         jar, keys.fetch("keyAlias"), log: false)
+      sign(jar)
     end
+    sign(BUNDLE) if File.exist?(BUNDLE)
     google_play_track_version_codes(track: "alpha", json_key_data: ENV["PLAY_STORE_CONFIG_JSON"])
   end
 
-  lane :release do
+  # Builds the unsigned bundle. Run by .github/workflows/android-release.yml.
+  lane :build do
     root = File.expand_path("../..", __dir__)
     defines = %w[SERVER_URL JMAP_BASE_URL API_BASE_URL PUSH_NOTIFICATIONS_GATEWAY_URL].map do |name|
       value = ENV.fetch(name)
@@ -33,17 +46,6 @@ platform :android do
       "--dart-define=#{name}=#{value}"
     end
     version = File.read(File.join(root, "pubspec.yaml"))[/^version:\s+([^+\s]+)/, 1]
-    track = "alpha"
-    # Version codes are unique per app, not per track, so the next code must
-    # clear every track. A track with no release is reported as an error.
-    latest = %w[internal alpha beta production].flat_map do |name|
-      begin
-        google_play_track_version_codes(track: name, json_key_data: ENV["PLAY_STORE_CONFIG_JSON"])
-      rescue FastlaneCore::Interface::FastlaneError => error
-        UI.important("No version codes on the #{name} track (#{error.class}); counting 0")
-        []
-      end
-    end.map(&:to_i).max || 0
 
     # Left to the build, two plugins install the same target at once and fail.
     sh("rustup", "target", "add", "--toolchain", "stable", "aarch64-linux-android", "armv7-linux-androideabi", "x86_64-linux-android")
@@ -51,12 +53,17 @@ platform :android do
       sh("flutter", "build", "appbundle", "--release",
          "--obfuscate", "--split-debug-info=build/app/outputs/symbols",
          *defines, "--dart-define=SENTRY_RELEASE=#{version}",
-         "--build-name=#{version}", "--build-number=#{latest + 1}")
+         "--build-name=#{version}", "--build-number=#{ENV.fetch("BUILD_NUMBER")}")
     end
+  end
+
+  # Signs the bundle built above and uploads it.
+  lane :release do
+    sign(BUNDLE)
     upload_to_play_store(
       json_key_data: ENV["PLAY_STORE_CONFIG_JSON"],
-      track: track,
-      aab: File.join(root, "build/app/outputs/bundle/release/app-release.aab"),
+      track: "alpha",
+      aab: BUNDLE,
     )
   end
 end

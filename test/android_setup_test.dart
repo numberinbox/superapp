@@ -37,6 +37,16 @@ void main() {
     expect(release, isNot(contains('signingConfigs.debug')));
   });
 
+  test('a build without the key is left unsigned', () {
+    expect(
+      _read('build.gradle'),
+      contains(
+        'signingConfig signingConfigs.release.storeFile ? '
+        'signingConfigs.release : null',
+      ),
+    );
+  });
+
   test('signing keys cannot be committed', () {
     final ignored = File('android/.gitignore').readAsLinesSync();
 

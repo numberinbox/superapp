@@ -92,7 +92,8 @@ android {
     }
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // Without key.properties the bundle is left unsigned, to be signed where the key is.
+            signingConfig signingConfigs.release.storeFile ? signingConfigs.release : null
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
