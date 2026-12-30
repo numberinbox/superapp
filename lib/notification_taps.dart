@@ -15,10 +15,23 @@ bool isChatNotification(String? payload) {
   }
 }
 
+/// Mail and chat also ask which notification started the app, and would take a
+/// reminder for one of theirs: only [launchWithReminders] reports those.
+abstract interface class ReminderLaunches {
+  Future<NotificationAppLaunchDetails?> launchWithReminders();
+}
+
+NotificationAppLaunchDetails? _withoutReminder(
+  NotificationAppLaunchDetails? launch,
+) => reminderEventId(launch?.notificationResponse?.payload) == null
+    ? launch
+    : const NotificationAppLaunchDetails(false);
+
 /// Mail and chat share the notification library, which keeps one tap handler:
 /// whichever set up last would get the other's taps. This keeps both, and takes
 /// the calendar's reminders for itself.
-class SharedNotifications extends AndroidFlutterLocalNotificationsPlugin {
+class SharedNotifications extends AndroidFlutterLocalNotificationsPlugin
+    implements ReminderLaunches {
   SharedNotifications(this._onTap, {required this.onReminder});
 
   /// Told the event of a tapped reminder.
@@ -29,6 +42,15 @@ class SharedNotifications extends AndroidFlutterLocalNotificationsPlugin {
 
   DidReceiveNotificationResponseCallback? _mail;
   DidReceiveNotificationResponseCallback? _chat;
+
+  @override
+  Future<NotificationAppLaunchDetails?>
+  getNotificationAppLaunchDetails() async =>
+      _withoutReminder(await launchWithReminders());
+
+  @override
+  Future<NotificationAppLaunchDetails?> launchWithReminders() =>
+      super.getNotificationAppLaunchDetails();
 
   @override
   Future<bool> initialize(
@@ -62,10 +84,20 @@ class SharedNotifications extends AndroidFlutterLocalNotificationsPlugin {
 }
 
 /// The iPhone side of the same: only reminders are taken, the rest go on.
-class SharedIosNotifications extends IOSFlutterLocalNotificationsPlugin {
+class SharedIosNotifications extends IOSFlutterLocalNotificationsPlugin
+    implements ReminderLaunches {
   SharedIosNotifications(this._onReminder);
 
   final void Function(String eventId) _onReminder;
+
+  @override
+  Future<NotificationAppLaunchDetails?>
+  getNotificationAppLaunchDetails() async =>
+      _withoutReminder(await launchWithReminders());
+
+  @override
+  Future<NotificationAppLaunchDetails?> launchWithReminders() =>
+      super.getNotificationAppLaunchDetails();
 
   @override
   Future<bool?> initialize(

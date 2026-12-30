@@ -105,8 +105,11 @@ Future<void> openLaunchTab(
   ValueNotifier<String?> openEvent, {
   required bool localTabs,
 }) async {
-  final launch = await FlutterLocalNotificationsPlugin()
-      .getNotificationAppLaunchDetails();
+  final platform = FlutterLocalNotificationsPlatform.instance;
+  final launch = platform is ReminderLaunches
+      ? await (platform as ReminderLaunches).launchWithReminders()
+      : await FlutterLocalNotificationsPlugin()
+            .getNotificationAppLaunchDetails();
   if (launch?.didNotificationLaunchApp != true) return;
   final payload = launch?.notificationResponse?.payload;
   if (reminderEventId(payload) case final event?) {

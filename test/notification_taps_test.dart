@@ -75,9 +75,7 @@ void main() {
   });
 
   test('on iPhone too', () async {
-    final ios = SharedIosNotifications(
-      (event) => reached.add('event $event'),
-    );
+    final ios = SharedIosNotifications((event) => reached.add('event $event'));
     await ios.initialize(
       const DarwinInitializationSettings(),
       onDidReceiveNotificationResponse: (_) => reached.add('mail'),
@@ -87,6 +85,33 @@ void main() {
     await tap(mail);
 
     expect(reached, ['event e1', 'mail']);
+  });
+
+  test('mail and chat do not see that a reminder started the app', () async {
+    var payload = jsonEncode({'calendar_event': 'e1'});
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      _channel,
+      (_) async => {
+        'notificationLaunchedApp': true,
+        'notificationResponse': {
+          'notificationId': 1,
+          'notificationResponseType': 0,
+          'payload': payload,
+        },
+      },
+    );
+    final ios = SharedIosNotifications((_) {});
+
+    for (final ReminderLaunches shared in [notifications, ios]) {
+      final asked = await (shared as dynamic).getNotificationAppLaunchDetails();
+      expect(asked.didNotificationLaunchApp, isFalse);
+      final ours = await shared.launchWithReminders();
+      expect(ours?.notificationResponse?.payload, payload);
+    }
+
+    payload = chat;
+    final theirs = await notifications.getNotificationAppLaunchDetails();
+    expect(theirs?.didNotificationLaunchApp, isTrue);
   });
 
   test('a generic mail notification is mail', () {
