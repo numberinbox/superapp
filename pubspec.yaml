@@ -22,7 +22,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 dependency_overrides:
-  # kalender needs 0.11; notifications 17.2.2 asks for 0.9, which it only uses to schedule, and we never do.
+  # kalender needs 0.11; notifications 17.2.2 asks for 0.9. Calendar reminders schedule with it in UTC only.
   timezone: ^0.11.0
   rxdart: 0.28.0
   intl: 0.20.3

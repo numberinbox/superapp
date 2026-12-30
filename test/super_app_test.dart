@@ -6,9 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/utils/android_call_screen.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart'
+    show ReminderKeeper;
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
+import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
@@ -65,6 +68,8 @@ void main() {
     Future<Widget> Function()? startMail,
     Future<Widget> Function()? startChat,
     ValueNotifier<int?>? openTab,
+    ValueNotifier<String?>? openEvent,
+    ReminderKeeper? reminders,
   }) async {
     mail = ValueNotifier(null);
     chat = FakeChat();
@@ -76,6 +81,8 @@ void main() {
         startChat: startChat ?? () async => feature('chat'),
         calendar: calendar,
         openTab: openTab,
+        openEvent: openEvent,
+        reminders: reminders,
       ),
     );
     await tester.pumpAndSettle();
@@ -227,6 +234,70 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('chat home').hitTestable(), findsOneWidget);
+  });
+
+  /// An event two hours from now that reminds ten minutes before.
+  CalendarEntry soon() {
+    final start = DateTime.now().toUtc().add(const Duration(hours: 2));
+    return entry(
+      'Lunch',
+      start,
+      start.add(const Duration(hours: 1)),
+      location: 'Cafe',
+      reminder: const Duration(minutes: -10),
+    );
+  }
+
+  testWidgets('reminders follow the sign-in, without opening Calendar', (
+    tester,
+  ) async {
+    final device = FakeReminders();
+    await pump(tester, reminders: ReminderKeeper(device));
+    calendar.entries.add(soon());
+    mail.value = login;
+    await tester.pumpAndSettle();
+    expect(device.scheduled.values.map((r) => r.title), ['Lunch']);
+
+    mail.value = null;
+    await tester.pumpAndSettle();
+    expect(device.scheduled, isEmpty);
+  });
+
+  testWidgets('leaving and coming back schedules them again', (tester) async {
+    final device = FakeReminders();
+    await pump(tester, reminders: ReminderKeeper(device));
+    mail.value = login;
+    await tester.pumpAndSettle();
+    expect(device.scheduled, isEmpty);
+
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      // Answered in Mail, or made elsewhere, since the last look.
+      calendar.entries.add(soon());
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    expect(device.scheduled, hasLength(1));
+
+    device.scheduled.clear();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(device.scheduled, hasLength(1));
+  });
+
+  testWidgets('a tapped reminder opens its event in Calendar', (tester) async {
+    final openEvent = ValueNotifier<String?>(null);
+    await pump(tester, openEvent: openEvent);
+    calendar.entries.add(soon());
+    mail.value = login;
+    await tester.pumpAndSettle();
+
+    openEvent.value = 'Lunch';
+    await tester.pumpAndSettle();
+    expect(find.text('Cafe').hitTestable(), findsOneWidget);
   });
 
   testWidgets('signed out there is only mail, with no tabs', (tester) async {

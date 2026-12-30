@@ -38,6 +38,7 @@ void main() {
     reached = [];
     notifications = SharedNotifications(
       (isChat) => reached.add(isChat ? 'chat tab' : 'mail tab'),
+      onReminder: (event) => reached.add('event $event'),
     );
     binding.defaultBinaryMessenger.setMockMethodCallHandler(
       _channel,
@@ -62,6 +63,30 @@ void main() {
     await tap(chat);
 
     expect(reached, ['chat tab']);
+  });
+
+  test('a tapped reminder goes to the calendar, not to mail or chat', () async {
+    await initialize('notification_icon', 'mail');
+    await initialize('notifications_icon', 'chat');
+
+    await tap(jsonEncode({'calendar_event': 'e1'}));
+
+    expect(reached, ['event e1']);
+  });
+
+  test('on iPhone too', () async {
+    final ios = SharedIosNotifications(
+      (event) => reached.add('event $event'),
+    );
+    await ios.initialize(
+      const DarwinInitializationSettings(),
+      onDidReceiveNotificationResponse: (_) => reached.add('mail'),
+    );
+
+    await tap(jsonEncode({'calendar_event': 'e1'}));
+    await tap(mail);
+
+    expect(reached, ['event e1', 'mail']);
   });
 
   test('a generic mail notification is mail', () {

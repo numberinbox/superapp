@@ -1,4 +1,24 @@
+import 'package:numberinbox_calendar/numberinbox_calendar.dart'
+    show PlannedReminder, ReminderDevice;
 import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
+
+/// Scheduled notifications in memory.
+class FakeReminders implements ReminderDevice {
+  final scheduled = <int, PlannedReminder>{};
+
+  @override
+  Future<List<int>> pending() async => [...scheduled.keys];
+
+  @override
+  Future<void> cancel(int id) async => scheduled.remove(id);
+
+  @override
+  Future<void> schedule(PlannedReminder reminder) async =>
+      scheduled[reminder.id] = reminder;
+
+  @override
+  Future<void> askForExactTiming() async {}
+}
 
 /// A calendar server in memory.
 class FakeCalendar implements CalendarClient {

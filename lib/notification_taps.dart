@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart'
+    show reminderEventId;
 
 /// Whether a notification is chat's: its data names the room.
 bool isChatNotification(String? payload) {
@@ -14,9 +16,13 @@ bool isChatNotification(String? payload) {
 }
 
 /// Mail and chat share the notification library, which keeps one tap handler:
-/// whichever set up last would get the other's taps. This keeps both.
+/// whichever set up last would get the other's taps. This keeps both, and takes
+/// the calendar's reminders for itself.
 class SharedNotifications extends AndroidFlutterLocalNotificationsPlugin {
-  SharedNotifications(this._onTap);
+  SharedNotifications(this._onTap, {required this.onReminder});
+
+  /// Told the event of a tapped reminder.
+  final void Function(String eventId) onReminder;
 
   /// Told whose notification was tapped, even before that app listens.
   final void Function(bool isChat) _onTap;
@@ -46,8 +52,36 @@ class SharedNotifications extends AndroidFlutterLocalNotificationsPlugin {
   }
 
   void _tapped(NotificationResponse response) {
+    if (reminderEventId(response.payload) case final event?) {
+      return onReminder(event);
+    }
     final isChat = isChatNotification(response.payload);
     _onTap(isChat);
     (isChat ? _chat : _mail)?.call(response);
   }
+}
+
+/// The iPhone side of the same: only reminders are taken, the rest go on.
+class SharedIosNotifications extends IOSFlutterLocalNotificationsPlugin {
+  SharedIosNotifications(this._onReminder);
+
+  final void Function(String eventId) _onReminder;
+
+  @override
+  Future<bool?> initialize(
+    DarwinInitializationSettings initializationSettings, {
+    DidReceiveNotificationResponseCallback? onDidReceiveNotificationResponse,
+    DidReceiveBackgroundNotificationResponseCallback?
+    onDidReceiveBackgroundNotificationResponse,
+  }) => super.initialize(
+    initializationSettings,
+    onDidReceiveNotificationResponse: (response) {
+      if (reminderEventId(response.payload) case final event?) {
+        return _onReminder(event);
+      }
+      onDidReceiveNotificationResponse?.call(response);
+    },
+    onDidReceiveBackgroundNotificationResponse:
+        onDidReceiveBackgroundNotificationResponse,
+  );
 }

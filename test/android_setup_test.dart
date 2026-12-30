@@ -43,6 +43,21 @@ void main() {
     expect(ignored, containsAll(['key.properties', '*.jks', '*.keystore']));
   });
 
+  test('can ring a reminder on time, also after a restart', () {
+    for (final entry in [
+      'android.permission.SCHEDULE_EXACT_ALARM',
+      'android.permission.RECEIVE_BOOT_COMPLETED',
+      'com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver',
+      'com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver',
+      'android.intent.action.BOOT_COMPLETED',
+      'android.intent.action.MY_PACKAGE_REPLACED',
+    ]) {
+      expect(manifest, contains(entry));
+    }
+    // Google Play allows it only to alarm clocks and calendars.
+    expect(manifest, isNot(contains('USE_EXACT_ALARM')));
+  });
+
   test('is called NumberInbox', () {
     expect(manifest, contains('android:label="@string/app_name"'));
   });

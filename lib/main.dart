@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart'
+    show PluginReminderDevice, ReminderKeeper, reminderEventId;
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/suite_brand.dart';
@@ -39,6 +41,7 @@ Future<void> main() async {
   useOurPushGateway();
   final openTab = ValueNotifier<int?>(null);
   followTaps(openTab);
+  final openEvent = ValueNotifier<String?>(null);
   // Chat asks Firebase for its token, maybe before mail has signed in.
   if (Platform.isIOS) await FcmConfiguration.initialize();
   if (Platform.isAndroid) {
@@ -46,6 +49,13 @@ Future<void> main() async {
     FlutterLocalNotificationsPlugin();
     FlutterLocalNotificationsPlatform.instance = SharedNotifications(
       (isChat) => openTab.value = isChat ? 1 : 0,
+      onReminder: (event) => openEvent.value = event,
+    );
+  }
+  if (Platform.isIOS) {
+    FlutterLocalNotificationsPlugin();
+    FlutterLocalNotificationsPlatform.instance = SharedIosNotifications(
+      (event) => openEvent.value = event,
     );
   }
   // One sign-out: mail signs out, and chat follows it.
@@ -66,9 +76,15 @@ Future<void> main() async {
           startChat: chat,
           calendar: CalendarClient(Dio()),
           openTab: openTab,
+          openEvent: openEvent,
+          reminders: ReminderKeeper(
+            PluginReminderDevice(icon: 'notification_icon'),
+          ),
         ),
       );
-      if (Platform.isAndroid) unawaited(openLaunchTab(openTab));
+      unawaited(
+        openLaunchTab(openTab, openEvent, localTabs: Platform.isAndroid),
+      );
     },
     // Android starts the app for a chat notification, with no screen.
     waitForScreen: Platform.isAndroid,
@@ -83,13 +99,21 @@ void followTaps(ValueNotifier<int?> openTab) {
 }
 
 /// A notification that opened the app is not reported as a tap.
-Future<void> openLaunchTab(ValueNotifier<int?> openTab) async {
+/// Mail's and chat's own, told by [localTabs], are local ones on Android only.
+Future<void> openLaunchTab(
+  ValueNotifier<int?> openTab,
+  ValueNotifier<String?> openEvent, {
+  required bool localTabs,
+}) async {
   final launch = await FlutterLocalNotificationsPlugin()
       .getNotificationAppLaunchDetails();
   if (launch?.didNotificationLaunchApp != true) return;
-  openTab.value = isChatNotification(launch?.notificationResponse?.payload)
-      ? 1
-      : 0;
+  final payload = launch?.notificationResponse?.payload;
+  if (reminderEventId(payload) case final event?) {
+    openEvent.value = event;
+  } else if (localTabs) {
+    openTab.value = isChatNotification(payload) ? 1 : 0;
+  }
 }
 
 /// Starts mail, then chat, and [show]s them once there is a screen. Without one
@@ -207,6 +231,8 @@ class SuperApp extends StatefulWidget {
     required this.startChat,
     required this.calendar,
     this.openTab,
+    this.openEvent,
+    this.reminders,
   });
 
   final OneSignIn oneSignIn;
@@ -216,6 +242,10 @@ class SuperApp extends StatefulWidget {
 
   /// The tab a tapped notification asks for.
   final ValueNotifier<int?>? openTab;
+
+  /// The event of a tapped reminder, shown in Calendar.
+  final ValueNotifier<String?>? openEvent;
+  final ReminderKeeper? reminders;
 
   @override
   State<SuperApp> createState() => _SuperAppState();
@@ -228,6 +258,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   final _calendarKey = GlobalKey();
   late final Future<Widget> _mail = widget.startMail();
   late final Future<Widget> _chat = widget.startChat();
+  String? _login;
 
   @override
   void initState() {
@@ -237,6 +268,10 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     widget.oneSignIn.addListener(_startInMailNextTime);
     widget.openTab?.addListener(_openRequestedTab);
     _openRequestedTab();
+    widget.openEvent?.addListener(_openReminder);
+    _openReminder();
+    widget.oneSignIn.mailLogin.addListener(_loginChanged);
+    _loginChanged();
     hostCallRinging.addListener(_openCall);
     AndroidCallScreen.isOverLock.addListener(_openCall);
     _chat.whenComplete(() => Timer.run(_drawWhileStopped)).ignore();
@@ -271,6 +306,37 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     setState(() => _tab = tab);
   }
 
+  void _openReminder() {
+    if (widget.openEvent?.value != null) setState(() => _tab = 2);
+  }
+
+  /// Schedules reminders for whoever is signed in, and removes them after.
+  void _loginChanged() {
+    final before = _login;
+    _login = widget.oneSignIn.mailLogin.value;
+    if (_login == null) {
+      if (before != null) widget.reminders?.clear();
+    } else {
+      _remind();
+    }
+  }
+
+  void _remind() {
+    final login = _login;
+    if (login == null) return;
+    widget.reminders?.refresh(MailCalendarStore(widget.calendar, login));
+  }
+
+  /// On the way out, for what was answered in Mail, and on the way back, for
+  /// what changed elsewhere.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.resumed) {
+      _remind();
+    }
+  }
+
   void _startInMailNextTime() {
     if (!widget.oneSignIn.signedIn) _tab = 0;
   }
@@ -279,6 +345,8 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   void dispose() {
     widget.oneSignIn.removeListener(_startInMailNextTime);
     widget.openTab?.removeListener(_openRequestedTab);
+    widget.openEvent?.removeListener(_openReminder);
+    widget.oneSignIn.mailLogin.removeListener(_loginChanged);
     hostCallRinging.removeListener(_openCall);
     AndroidCallScreen.isOverLock.removeListener(_openCall);
     WidgetsBinding.instance.removeObserver(this);
@@ -361,6 +429,8 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
                   client: widget.calendar,
                   login: widget.oneSignIn.mailLogin,
                   visible: tab == 2,
+                  reminders: widget.reminders,
+                  openEvent: widget.openEvent,
                 ),
               ],
             ),

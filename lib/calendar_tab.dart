@@ -12,11 +12,17 @@ class CalendarTab extends StatelessWidget {
     required this.client,
     required this.login,
     required this.visible,
+    this.reminders,
+    this.openEvent,
   });
 
   final CalendarClient client;
   final ValueListenable<String?> login;
   final bool visible;
+  final app.ReminderKeeper? reminders;
+
+  /// The event of a tapped reminder.
+  final ValueNotifier<String?>? openEvent;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
@@ -28,6 +34,8 @@ class CalendarTab extends StatelessWidget {
             store: MailCalendarStore(client, authorization),
             theme: ThemeUtils.buildAppTheme(context),
             visible: visible,
+            reminders: reminders,
+            openEvent: openEvent,
           ),
   );
 }
