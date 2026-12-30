@@ -104,16 +104,20 @@ void main() {
     (Brightness.light, 0, Color(0xFF0B7A94), Color(0xFFEDF9FB)),
     (Brightness.light, 1, Color(0xFF932878), Color(0xFFFCE5F5)),
     (Brightness.dark, 1, Color(0xFFFF9FDA), Color(0xFF522240)),
+    (Brightness.light, 2, Color(0xFFA4570A), Color(0xFFFFF3DA)),
+    (Brightness.dark, 2, Color(0xFFFFC369), Color(0xFF4C2F09)),
   ]) {
     testWidgets('the selected accent belongs to tab $index in $brightness', (
       tester,
     ) async {
       await pump(tester, brightness: brightness, index: index);
-      final selectedLabel = index == 0 ? 'Mail' : 'Chat';
+      final selectedLabel = ['Mail', 'Chat', 'Calendar'][index];
       final inactiveLabel = index == 0 ? 'Chat' : 'Mail';
-      final selectedIcon = index == 0
-          ? Icons.mail_outline
-          : Icons.chat_bubble_outline;
+      final selectedIcon = [
+        Icons.mail_outline,
+        Icons.chat_bubble_outline,
+        Icons.calendar_today_outlined,
+      ][index];
       final highlight = inBar(find.byType(DecoratedBox));
       expect(highlight, findsOneWidget);
       final decoration = tester.widget<DecoratedBox>(highlight).decoration;

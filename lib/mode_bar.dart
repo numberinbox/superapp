@@ -1,6 +1,7 @@
 import 'package:core/presentation/resources/numberinbox_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart';
 import 'package:twake_chat/config/numberinbox_chat_brand.dart';
 
 /// Switches between Mail, Chat and Calendar. Each destination owns its selection colour,
@@ -62,10 +63,11 @@ class ModeBar extends StatelessWidget {
   Widget _destination(BuildContext context, int index) {
     final (:icon, :label) = _destinations[index];
     final selected = index == selectedIndex;
-    // Calendar is part of the mail account, and looks like it.
-    final (accent, tint) = index == 1
-        ? NumberInboxChatBrand.selectedTab(theme.brightness)
-        : (NumberInboxPalette.interactiveAccent, const Color(0xFFEDF9FB));
+    final (accent, tint) = switch (index) {
+      1 => NumberInboxChatBrand.selectedTab(theme.brightness),
+      2 => NumberInboxCalendarBrand.selectedTab(theme.brightness),
+      _ => (NumberInboxPalette.interactiveAccent, const Color(0xFFEDF9FB)),
+    };
     final color = selected ? accent : theme.colorScheme.onSurfaceVariant;
     final content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
