@@ -364,29 +364,6 @@ void main() {
     expect(find.textContaining('Chat failed to start'), findsOneWidget);
   });
 
-  testWidgets('chat starts only after mail has started', (tester) async {
-    final mailStarted = Completer<Widget>();
-    var chatStarts = 0;
-    mail = ValueNotifier(null);
-    chat = FakeChat();
-    await tester.pumpWidget(
-      SuperApp(
-        oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
-        startMail: () => mailStarted.future,
-        calendar: FakeCalendar(),
-        startChat: () async {
-          chatStarts++;
-          return feature('chat');
-        },
-      ),
-    );
-    await tester.pump();
-    expect(chatStarts, 0);
-    mailStarted.complete(feature('mail'));
-    await tester.pumpAndSettle();
-    expect(chatStarts, 1);
-  });
-
   testWidgets('a spinner shows only while chat is connecting', (tester) async {
     await pump(tester);
     // Off stage too: a hidden animation would keep the phone awake.

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:superapp/main.dart';
@@ -33,6 +35,28 @@ void main() {
     await tester.pump();
     expect(done, ['mail', 'chat', 'shown']);
   });
+
+  for (final fails in [false, true]) {
+    test('chat starts once mail has ${fails ? 'failed' : 'started'}', () async {
+      final mail = Completer<Widget>();
+      var chatStarts = 0;
+      openApps(
+        startMail: () => mail.future,
+        startChat: () async {
+          chatStarts++;
+          return const SizedBox();
+        },
+        show: (_, _) {},
+        waitForScreen: false,
+      );
+      await pumpEventQueue();
+      expect(chatStarts, 0);
+
+      fails ? mail.completeError('broke') : mail.complete(const SizedBox());
+      await pumpEventQueue();
+      expect(chatStarts, 1);
+    });
+  }
 
   testWidgets('a person opening the app sees it at once', (tester) async {
     await open(tester, AppLifecycleState.resumed);

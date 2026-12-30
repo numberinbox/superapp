@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/suite_brand.dart';
@@ -18,7 +17,6 @@ import 'package:superapp/mode_bar.dart';
 import 'package:superapp/notification_taps.dart';
 import 'package:superapp/one_sign_in.dart';
 import 'package:superapp/visible_back.dart';
-import 'package:tmail_ui_user/features/caching/config/hive_cache_config.dart';
 import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_login.dart';
@@ -157,13 +155,6 @@ Dio _api() => Dio(
 
 Future<Widget> startMail() async {
   await EnvLoader.loadEnvFile();
-  if (Platform.isLinux) {
-    // Trial only: the mail fork picks a database path on Android and iOS alone.
-    final directory = await getApplicationSupportDirectory();
-    await HiveCacheConfig.instance.initializeDatabase(
-      databasePath: '${directory.path}/mail',
-    );
-  }
   await mail_entry.runTmailPreload(splashMarkAsset: SuiteBrand.markAsset);
   return const EntryBranding(
     markAsset: SuiteBrand.markAsset,
@@ -236,9 +227,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   final _chatKey = GlobalKey();
   final _calendarKey = GlobalKey();
   late final Future<Widget> _mail = widget.startMail();
-  late final Future<Widget> _chat = _mail
-      .then<void>((_) {}, onError: (_) {})
-      .then((_) => widget.startChat());
+  late final Future<Widget> _chat = widget.startChat();
 
   @override
   void initState() {
