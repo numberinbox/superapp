@@ -61,6 +61,7 @@ class MailCalendarStore implements app.CalendarStore {
           answer: entry.answer,
           hasGuests: entry.hasGuests,
           cancelled: entry.cancelled,
+          reminder: entry.reminder,
         ),
     ];
   });
@@ -72,6 +73,7 @@ class MailCalendarStore implements app.CalendarStore {
     required DateTime end,
     required bool allDay,
     required String notes,
+    required Duration? reminder,
   }) => _reported(
     () => _client.add(
       _authorization,
@@ -80,6 +82,7 @@ class MailCalendarStore implements app.CalendarStore {
       end: end,
       allDay: allDay,
       notes: notes,
+      reminder: reminder,
     ),
   );
 
@@ -89,6 +92,7 @@ class MailCalendarStore implements app.CalendarStore {
     String? title,
     String? notes,
     ({DateTime start, DateTime end, bool allDay})? times,
+    ({Duration? offset})? reminder,
   }) => _reported(
     () => _client.update(
       _authorization,
@@ -96,6 +100,7 @@ class MailCalendarStore implements app.CalendarStore {
       title: title,
       notes: notes,
       times: times,
+      reminder: reminder,
     ),
   );
 

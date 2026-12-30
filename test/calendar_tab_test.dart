@@ -42,6 +42,7 @@ void main() {
       end: end,
       allDay: true,
       notes: 'rest',
+      reminder: const Duration(hours: 9),
     );
     final kept = (await store.events(from: start, to: end)).single;
     expect(
@@ -49,6 +50,7 @@ void main() {
       ('Off', start, end, true, 'rest'),
     );
     expect(server.ranges.single, (start, end));
+    expect(kept.reminder, const Duration(hours: 9));
   });
 
   test('a server failure is one the calendar app can show', () async {
@@ -65,9 +67,14 @@ void main() {
     final store = MailCalendarStore(server, 'Basic first');
     final times = (start: start, end: end, allDay: false);
     await store.update('base', title: 'Dinner', notes: '', times: times);
+    await store.update('base', reminder: (offset: null));
     await store.delete('base');
     await store.answer('base', 'declined');
-    expect(server.updates, [('Basic first', 'base', 'Dinner', '', times)]);
+    expect(server.updates, [
+      ('Basic first', 'base', 'Dinner', '', times),
+      ('Basic first', 'base', null, null, null),
+    ]);
+    expect(server.reminders, [('base', null)]);
     expect(server.deleted, [('Basic first', 'base')]);
     expect(server.responses, [('Basic first', 'base', 'declined')]);
   });
