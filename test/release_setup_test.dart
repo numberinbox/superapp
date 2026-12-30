@@ -46,6 +46,35 @@ void main() {
     });
   }
 
+  test('the signing and store logins can be tried without a build', () {
+    for (final (platform, needed) in [
+      (
+        'android',
+        ['jarsigner', '-keypass:env', 'google_play_track_version_codes'],
+      ),
+      (
+        'ios',
+        [
+          'sync_code_signing',
+          'readonly: true',
+          'latest_testflight_build_number',
+        ],
+      ),
+    ]) {
+      final lane = _read('$platform/fastlane/Fastfile');
+      final start = lane.indexOf('lane :check');
+      expect(start, isNot(-1), reason: platform);
+      final check = lane.substring(start, lane.indexOf('\n  end', start));
+
+      for (final call in needed) {
+        expect(check, contains(call), reason: platform);
+      }
+      for (final call in ['flutter', 'build_app', 'upload_to']) {
+        expect(check, isNot(contains(call)), reason: platform);
+      }
+    }
+  });
+
   test('Rust targets are installed before the build needs them', () {
     // Left to the build, two plugins install the same one at once and fail.
     const targets = {

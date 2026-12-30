@@ -208,4 +208,21 @@ void main() {
       contains('CallScreen.showWhenLocked(this, false)'),
     );
   });
+
+  // Some Rust libraries publish signed builds: fetching them spares minutes.
+  test('takes prebuilt Rust libraries where their authors publish them', () {
+    expect(
+      File('cargokit_options.yaml').readAsStringSync(),
+      contains('use_precompiled_binaries: true'),
+    );
+  });
+
+  // `git submodule update --remote` follows these.
+  test('follows the main branch of each fork', () {
+    final branches = RegExp(r'branch = (\S+)')
+        .allMatches(File('.gitmodules').readAsStringSync())
+        .map((match) => match[1]);
+
+    expect(branches, ['main', 'main', 'main']);
+  });
 }

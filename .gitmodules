@@ -1,12 +1,12 @@
 [submodule "mail"]
 	path = mail
 	url = https://github.com/numberinbox/mobile-app.git
-	branch = superapp/one-sign-in
+	branch = main
 	shallow = true
 [submodule "chat"]
 	path = chat
 	url = https://github.com/numberinbox/twake-on-matrix.git
-	branch = superapp/one-sign-in
+	branch = main
 	shallow = true
 [submodule "calendar"]
 	path = calendar

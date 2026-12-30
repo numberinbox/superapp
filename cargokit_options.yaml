@@ -1,0 +1,3 @@
+# Take the signed prebuilt Rust libraries where a plugin's authors publish them,
+# instead of compiling them in every build. Others still compile.
+use_precompiled_binaries: true

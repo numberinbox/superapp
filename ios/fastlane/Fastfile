@@ -7,6 +7,18 @@ setup_ci if ENV['CI']
 APPLE_TEAM_ID = "893Z7TDVDA"
 
 platform :ios do
+  # Tries the certificate and the App Store Connect key, so a bad one fails
+  # before the build.
+  lane :check do
+    app_store_connect_api_key(
+      key_id: ENV["APPLE_KEY_ID"],
+      issuer_id: ENV["APPLE_ISSUER_ID"],
+      key_content: ENV["APPLE_KEY_CONTENT"]
+    )
+    sync_code_signing(type: "appstore", readonly: true, git_private_key: ENV["APPLE_CERTIFICATES_SSH_KEY"])
+    latest_testflight_build_number
+  end
+
   lane :release do
     root = File.expand_path("../..", __dir__)
     defines = %w[SERVER_URL JMAP_BASE_URL API_BASE_URL PUSH_NOTIFICATIONS_GATEWAY_URL].map do |name|

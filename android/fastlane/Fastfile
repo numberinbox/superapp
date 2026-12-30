@@ -1,8 +1,30 @@
 # Started by the store release in numberinbox/mobile-ci.
+require "tmpdir"
 opt_out_usage
 default_platform(:android)
 
 platform :android do
+  # Tries the upload key and the Play login, so a bad one fails before the build.
+  lane :check do
+    keys = File.readlines(File.expand_path("../key.properties", __dir__), chomp: true)
+      .map { |line| line.split("=", 2) }.select { |pair| pair.size == 2 }
+      .to_h { |name, value| [name.strip, value.lstrip] }
+    ENV["STORE_PASSWORD"] = keys.fetch("storePassword")
+    ENV["KEY_PASSWORD"] = keys.fetch("keyPassword")
+    # Only signing something tries both passwords: keytool ignores a wrong key
+    # password here. storeFile is relative to app/.
+    store = File.expand_path(keys.fetch("storeFile"), File.expand_path("../app", __dir__))
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "probe"), "probe")
+      jar = File.join(dir, "probe.jar")
+      sh("jar", "--create", "--file", jar, "-C", dir, "probe", log: false)
+      sh("jarsigner", "-keystore", store,
+         "-storepass:env", "STORE_PASSWORD", "-keypass:env", "KEY_PASSWORD",
+         jar, keys.fetch("keyAlias"), log: false)
+    end
+    google_play_track_version_codes(track: "alpha", json_key_data: ENV["PLAY_STORE_CONFIG_JSON"])
+  end
+
   lane :release do
     root = File.expand_path("../..", __dir__)
     defines = %w[SERVER_URL JMAP_BASE_URL API_BASE_URL PUSH_NOTIFICATIONS_GATEWAY_URL].map do |name|
