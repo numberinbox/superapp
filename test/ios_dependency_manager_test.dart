@@ -8,7 +8,22 @@ void main() {
   test('iPhone builds use CocoaPods', () {
     expect(
       File('pubspec.yaml').readAsStringSync(),
-      contains('\nflutter:\n  config:\n    enable-swift-package-manager: false\n'),
+      contains(
+        '\nflutter:\n  config:\n    enable-swift-package-manager: false\n',
+      ),
+    );
+  });
+
+  // The release runs under Bundler, which only knows fastlane: the runner's
+  // CocoaPods fails to load there.
+  test('the release runs CocoaPods outside Bundler', () {
+    expect(
+      File('ios/fastlane/Fastfile').readAsStringSync(),
+      matches(
+        RegExp(
+          r'Bundler\.with_unbundled_env do\s+sh\("flutter", "build", "ios"',
+        ),
+      ),
     );
   });
 }

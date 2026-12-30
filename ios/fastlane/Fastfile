@@ -47,9 +47,12 @@ platform :ios do
     # Left to the build, two plugins install the same target at once and fail.
     sh("rustup", "target", "add", "--toolchain", "stable", "aarch64-apple-ios")
     Dir.chdir(root) do
-      sh("flutter", "build", "ios", "--config-only", "--release",
-         *defines, "--dart-define=SENTRY_RELEASE=#{version}",
-         "--build-name=#{version}", "--build-number=#{number}")
+      # This runs pod install, and Bundler's gems do not include CocoaPods.
+      Bundler.with_unbundled_env do
+        sh("flutter", "build", "ios", "--config-only", "--release",
+           *defines, "--dart-define=SENTRY_RELEASE=#{version}",
+           "--build-name=#{version}", "--build-number=#{number}")
+      end
     end
     build_app(
       scheme: "Runner",
