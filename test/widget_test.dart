@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:superapp/main.dart';
 import 'package:superapp/one_sign_in.dart';
+import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
+import 'package:twake_chat/embedding/host_sign_in.dart';
 
 String login(String number) =>
     'Basic ${base64Encode(utf8.encode('$number@numberinbox.test:app-password'))}';
@@ -44,6 +48,47 @@ class FakeChat implements ChatAccount {
     userId = null;
     _signedOut?.call();
   }
+}
+
+class _ChatFork extends Fake implements HostSignIn {
+  @override
+  String? userId;
+
+  @override
+  void onSignedOut(void Function() listener) {}
+
+  @override
+  Future<void> signIn({required Uri homeserver, required String token}) async =>
+      userId = '@+12125550123:numberinbox.test';
+}
+
+/// The API: answers with [status], or not at all when null.
+class _Api extends Interceptor {
+  int? status;
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) =>
+      switch (status) {
+        200 => handler.resolve(
+          Response(
+            requestOptions: options,
+            data: {'homeserverUrl': 'https://chat.test', 'token': 'pass'},
+          ),
+        ),
+        final status? => handler.reject(
+          DioException.badResponse(
+            statusCode: status,
+            requestOptions: options,
+            response: Response(requestOptions: options, statusCode: status),
+          ),
+        ),
+        null => handler.reject(
+          DioException.connectionError(
+            requestOptions: options,
+            reason: 'refused',
+          ),
+        ),
+      };
 }
 
 void main() {
@@ -264,6 +309,43 @@ void main() {
     await one.settled;
     expect(lines, ['OneSignIn: chat sign-in failed: StateError']);
   });
+
+  for (final (problem, status) in [
+    ('a refused chat pass', 401),
+    ('an API that is down', null),
+  ]) {
+    test('$problem fails chat only, and can be retried', () async {
+      final lines = <String>[];
+      final original = debugPrint;
+      debugPrint = (message, {wrapWidth}) => lines.add(message ?? '');
+      addTearDown(() => debugPrint = original);
+      final api = _Api()..status = status;
+      final fork = _ChatFork();
+      final mail = ValueNotifier<String?>(null);
+      final one = OneSignIn(
+        mailLogin: mail,
+        chat: Future.value(
+          TwakeChatAccount(
+            fork,
+            passes: ChatPassClient(Dio()..interceptors.add(api)),
+          ),
+        ),
+      );
+
+      mail.value = login(a);
+      await one.settled;
+      expect(one.status, ChatStatus.failed);
+      expect(one.signedIn, isTrue);
+      expect(fork.userId, isNull);
+      // The error holds the request, with the login in it.
+      expect(lines, ['OneSignIn: chat sign-in failed: DioException']);
+
+      api.status = 200;
+      one.retry();
+      await one.settled;
+      expect(one.status, ChatStatus.ready);
+    });
+  }
 
   group('phoneNumberOf', () {
     test('reads the number of the mailbox login', () {

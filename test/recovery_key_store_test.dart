@@ -9,6 +9,7 @@ class _Server implements HttpClientAdapter {
   final requests = <RequestOptions>[];
   int status = 204;
   String body = '';
+  bool down = false;
 
   @override
   Future<ResponseBody> fetch(
@@ -17,6 +18,12 @@ class _Server implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options);
+    if (down) {
+      throw DioException.connectionError(
+        requestOptions: options,
+        reason: 'refused',
+      );
+    }
     return ResponseBody.fromString(
       body,
       status,
@@ -73,6 +80,22 @@ void main() {
     server.status = 404;
 
     await expectLater(store.getRecoveryWords(), throwsA(isA<DioException>()));
+  });
+
+  test('a key that could not be saved is never reported as saved', () async {
+    server.down = true;
+    await expectLater(
+      store.saveRecoveryWords('the key'),
+      throwsA(isA<DioException>()),
+    );
+
+    server
+      ..down = false
+      ..status = 500;
+    await expectLater(
+      store.saveRecoveryWords('the key'),
+      throwsA(isA<DioException>()),
+    );
   });
 
   test('signed out, nothing is sent', () async {

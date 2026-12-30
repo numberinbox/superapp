@@ -55,11 +55,12 @@ jobs:
             test/pages/settings_dashboard \
             test/presentation/mixins/send_files_mixin_test.dart \
             test/utils/android_call_screen_test.dart \
+            test/utils/background_push_*_test.dart \
             test/utils/client_manager_login_types_test.dart \
             test/utils/ios_push_test.dart \
             test/utils/ios_thread_notification_tap_test.dart \
             test/utils/matrix_sdk_extensions/matrix_file_extension_download_desktop_test.dart \
-            test/utils/push_helper_clearing_test.dart \
+            test/utils/push_helper_*_test.dart \
             test/widgets/contacts/people_search_sliver_test.dart
 
   android:

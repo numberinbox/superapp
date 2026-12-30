@@ -1,0 +1,87 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart'
+    show ReminderKeeper;
+import 'package:superapp/main.dart';
+import 'package:superapp/one_sign_in.dart';
+
+import 'fake_calendar.dart';
+
+final login =
+    'Basic ${base64Encode(utf8.encode('+12125550123@numberinbox.test:app-password'))}';
+
+class FakeChat implements ChatAccount {
+  @override
+  String? userId;
+  bool fails = false;
+  Completer<void>? hold;
+  late void Function() endSession;
+
+  @override
+  void onSignedOut(void Function() listener) => endSession = () {
+    userId = null;
+    listener();
+  };
+
+  @override
+  Future<void> signIn(String mailLogin) async {
+    await hold?.future;
+    if (fails) throw StateError('offline');
+    userId = '@${phoneNumberOf(mailLogin)}:numberinbox.test';
+  }
+
+  @override
+  Future<void> signOut() async => userId = null;
+}
+
+/// Stands for a feature: an app with its own navigator and inherited scope.
+Widget feature(String name) => MaterialApp(
+  home: Builder(
+    builder: (context) => TextButton(
+      onPressed: () => Navigator.of(
+        context,
+        rootNavigator: true,
+      ).push(MaterialPageRoute<void>(builder: (_) => Text('$name details'))),
+      child: Text('$name home'),
+    ),
+  ),
+);
+
+late ValueNotifier<String?> mail;
+late FakeChat chat;
+late FakeCalendar calendar;
+
+/// The app as `main` shows it, with its own theme and navigation, on a phone set
+/// to a 24-hour clock and the largest text.
+Future<void> pump(
+  WidgetTester tester, {
+  Future<Widget> Function()? startMail,
+  Future<Widget> Function()? startChat,
+  ValueNotifier<int?>? openTab,
+  ValueNotifier<String?>? openEvent,
+  ReminderKeeper? reminders,
+  double textScale = 3.1,
+}) async {
+  tester.platformDispatcher
+    ..alwaysUse24HourFormatTestValue = true
+    ..textScaleFactorTestValue = textScale;
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  mail = ValueNotifier(null);
+  chat = FakeChat();
+  calendar = FakeCalendar();
+  await tester.pumpWidget(
+    SuperApp(
+      oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
+      startMail: startMail ?? () async => feature('mail'),
+      startChat: startChat ?? () async => feature('chat'),
+      calendar: calendar,
+      openTab: openTab,
+      openEvent: openEvent,
+      reminders: reminders,
+    ),
+  );
+  await tester.pumpAndSettle();
+}
