@@ -1,7 +1,16 @@
 #!/bin/bash
 # Builds the generated code of the mail and chat submodules.
+# With GENERATED_CACHE set to a file, the code is kept there, and taken from it
+# when it exists: CI names the file after everything the code is built from.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+cache=${GENERATED_CACHE:-}
+
+if [ -f "$cache" ]; then
+  tar -xf "$cache" -C "$root"
+  for dir in mail chat .; do (cd "$root/$dir" && flutter pub get >/dev/null); done
+  exit
+fi
 
 # Mail's own l10n generator does not compile against the analyzer the combined
 # app resolves, so it runs from tool/l10n with the analyzer it supports.
@@ -25,3 +34,10 @@ for arb in lib/l10n/intl_messages.arb scribe/lib/scribe/ai/l10n/intl_messages.ar
 done
 (cd "$root/chat" && flutter pub get >/dev/null && dart run build_runner build)
 (cd "$root" && flutter pub get >/dev/null)
+
+if [ -n "$cache" ]; then
+  # All the generated code is ignored by git.
+  for dir in mail chat; do
+    git -C "$root/$dir" ls-files --others --ignored --exclude-standard -- '*.dart' | sed "s#^#$dir/#"
+  done | grep -vE '(^|/)(build|\.dart_tool)/' | tar -cf "$cache" -C "$root" -T -
+fi

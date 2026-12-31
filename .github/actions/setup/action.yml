@@ -1,6 +1,11 @@
 name: Set up the superapp
 description: Installs Flutter and builds the generated code of the mail and chat submodules.
 
+inputs:
+  cache-generated:
+    description: Keep the generated code for later runs. Release builds leave it off.
+    default: "false"
+
 runs:
   using: composite
   steps:
@@ -27,6 +32,25 @@ runs:
         tar -xf /tmp/flutter.tar.xz -C "$RUNNER_TOOL_CACHE"
         echo "$RUNNER_TOOL_CACHE/flutter/bin" >> "$GITHUB_PATH"
 
+    # Only an exact match is used, so code generated from older sources is never built or tested.
+    - name: Name the generated code after what it is built from
+      id: generated
+      if: inputs.cache-generated == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        inputs=$(git rev-parse HEAD:mail HEAD:chat HEAD:tool HEAD:pubspec.lock HEAD:.github/actions/setup)
+        echo "key=generated-3.47.9-$(sha256sum <<< "$inputs" | cut -c1-40)" >> "$GITHUB_OUTPUT"
+
+    - name: Restore the generated code
+      if: inputs.cache-generated == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/generated.tar
+        key: ${{ steps.generated.outputs.key }}
+
     - name: Generate code
       shell: bash
+      env:
+        GENERATED_CACHE: ${{ inputs.cache-generated == 'true' && format('{0}/generated.tar', runner.temp) || '' }}
       run: tool/generate.sh
