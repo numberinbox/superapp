@@ -1,0 +1,66 @@
+{
+  "_about": "What the NumberInbox mobile app (mobile-app repo) sends to the platform API and which response fields it reads. Copied from the app source; when the app changes a request or starts reading a field, change this file and the test that exercises it. Types: string, isoDate (ISO offset date-time), object.",
+  "calls": {
+    "otpStart": {
+      "source": "lib/features/numberinbox/auth/numberinbox_auth_client.dart:27",
+      "method": "POST", "path": "/v1/otp/start", "auth": "none",
+      "request": {"e164": "{e164}"},
+      "status": 200, "response": {}
+    },
+    "otpVerify": {
+      "source": "lib/features/numberinbox/auth/numberinbox_auth_client.dart:33-46",
+      "method": "POST", "path": "/v1/otp/verify", "auth": "none",
+      "request": {"e164": "{e164}", "code": "{code}", "deviceId": "{deviceId}"},
+      "status": 200,
+      "response": {"accessToken": "string", "jmap.username": "string", "jmap.sessionUrl": "string", "jmap.credential": "string"}
+    },
+    "accountDeletionCreate": {
+      "source": "lib/features/numberinbox/account_deletion_client.dart:32-44",
+      "method": "POST", "path": "/v1/account-deletions", "auth": "basic", "headers": ["Idempotency-Key"],
+      "request": {"confirmE164": "{e164}"},
+      "status": 202, "response": {"requestId": "string", "statusToken": "string"}
+    },
+    "accountDeletionStatus": {
+      "source": "lib/features/numberinbox/account_deletion_client.dart:52-56",
+      "method": "GET", "path": "/v1/account-deletions/{id}", "auth": "bearer-status-token",
+      "request": null,
+      "status": 200, "response": {"status": "string"}
+    },
+    "chatPass": {
+      "source": "lib/features/numberinbox/chat_pass_client.dart",
+      "method": "POST", "path": "/v1/chat/pass", "auth": "basic",
+      "request": null,
+      "status": 200, "response": {"homeserverUrl": "string", "token": "string"}
+    },
+    "chatRecoveryKeyPut": {
+      "source": "lib/features/recovery_key_store.dart",
+      "method": "PUT", "path": "/v1/chat/recovery-key", "auth": "basic",
+      "request": {"recoveryKey": "{recoveryKey}"},
+      "status": 204, "response": {}
+    },
+    "chatRecoveryKeyGet": {
+      "source": "lib/features/recovery_key_store.dart",
+      "method": "GET", "path": "/v1/chat/recovery-key", "auth": "basic",
+      "request": null,
+      "status": 200, "response": {"recoveryKey": "string"}
+    },
+    "fcmRegister": {
+      "source": "lib/features/push_notification/data/network/fcm_registration_api.dart:47-69",
+      "method": "POST", "path": "/v1/fcm-registrations", "auth": "basic",
+      "request": {"token": "{token}", "deviceClientId": "{deviceClientId}", "type": "email", "platform": "{platform}"},
+      "status": 202, "response": {"registrationId": "string", "expiresAt": "isoDate"}
+    },
+    "fcmRevoke": {
+      "source": "lib/features/push_notification/data/network/fcm_registration_api.dart:71-88",
+      "method": "DELETE", "path": "/v1/fcm-registrations/{id}", "auth": "basic",
+      "request": null,
+      "status": 204, "response": {}
+    }
+  },
+  "errors": {
+    "_about": "Error codes the app maps from the `error` field (numberinbox_auth_client.dart:52-64).",
+    "invalid_e164": 400,
+    "otp_invalid": 401,
+    "rate_limited": 429
+  }
+}

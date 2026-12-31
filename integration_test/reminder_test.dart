@@ -1,4 +1,5 @@
-// Adds an event on a device, and opens it from the reminder that rings.
+// Adds and ticks a task, then adds an event on a device and opens it from the
+// reminder that rings.
 // Run by dev/superapp.sh in numberinbox/mobile-ci.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +30,50 @@ Future<void> choose(
   await $('OK').tap();
 }
 
+/// The switch between Calendar and Tasks, apart from the one between apps.
+Finder section(String name) => find.descendant(
+  of: find.byWidgetPredicate((widget) => widget is SegmentedButton),
+  matching: find.text(name),
+);
+
+/// A task added on the phone and ticked is kept as done by the server.
+Future<void> addAndTickTask(PatrolIntegrationTester $) async {
+  final task = 'task ${DateTime.now().microsecondsSinceEpoch}';
+  await $(section('Tasks')).waitUntilVisible(timeout: slow);
+  await $(section('Tasks')).tap();
+  await $(find.byTooltip('New task')).tap();
+  await $(find.widgetWithText(TextField, 'Title')).enterText(task);
+  await $('Save').tap(settlePolicy: SettlePolicy.trySettle);
+  await $(task).waitUntilVisible(timeout: slow);
+
+  await $(
+    find.descendant(
+      of: find.widgetWithText(ListTile, task),
+      matching: find.byType(Checkbox),
+    ),
+  ).tap(settlePolicy: SettlePolicy.trySettle);
+
+  // Away and back, so the list is the server's.
+  await $(section('Calendar')).tap(settlePolicy: SettlePolicy.trySettle);
+  await $(section('Tasks')).tap();
+  await $(find.textContaining('Done (')).waitUntilVisible(timeout: slow);
+  await $(find.textContaining('Done ('))
+      .tap(settlePolicy: SettlePolicy.trySettle);
+  await $(task).scrollTo();
+  expect(
+    $.tester
+        .widget<Checkbox>(
+          find.descendant(
+            of: find.widgetWithText(ListTile, task),
+            matching: find.byType(Checkbox),
+          ),
+        )
+        .value,
+    isTrue,
+  );
+  await $(section('Calendar')).tap(settlePolicy: SettlePolicy.trySettle);
+}
+
 void main() {
   // The phone is asked to wait for the reminder, longer than Patrol allows.
   final patient = PlatformAutomatorConfig.fromOptions(
@@ -40,6 +85,7 @@ void main() {
     ($) async {
       await startSignedIn($);
       await openTab($, 'Calendar');
+      await addAndTickTask($);
 
       final title = 'reminder ${DateTime.now().microsecondsSinceEpoch}';
       await $(find.byTooltip('New event')).waitUntilVisible(timeout: slow);
