@@ -9,7 +9,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
-    show CalendarStore, PluginReminderDevice, ReminderKeeper, reminderEventId;
+    show
+        CalendarFailure,
+        CalendarStore,
+        PluginReminderDevice,
+        ReminderKeeper,
+        TaskDraft,
+        reminderEventId;
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/suite_brand.dart';
@@ -23,6 +29,8 @@ import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart
 import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_login.dart';
 import 'package:tmail_ui_user/features/numberinbox/mail_sign_out.dart';
+import 'package:tmail_ui_user/features/numberinbox/task_link.dart'
+    as mail_tasks;
 import 'package:tmail_ui_user/features/push_notification/presentation/config/fcm_configuration.dart';
 import 'package:tmail_ui_user/main.dart' as mail;
 import 'package:tmail_ui_user/main/main_entry.dart' as mail_entry;
@@ -31,6 +39,7 @@ import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
 import 'package:twake_chat/config/app_config.dart' as chat_config;
 import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
+import 'package:twake_chat/embedding/host_tasks.dart' as chat_tasks;
 import 'package:twake_chat/embedding/host_theme.dart';
 import 'package:twake_chat/main.dart' as chat;
 import 'package:twake_chat/utils/android_call_screen.dart';
@@ -47,6 +56,8 @@ Future<void> startSuperApp() async {
   final openTab = ValueNotifier<int?>(null);
   followTaps(openTab);
   final openEvent = ValueNotifier<String?>(null);
+  final newTask = ValueNotifier<TaskDraft?>(null);
+  makeTasksWith(newTask);
   // Chat asks Firebase for its token, maybe before mail has signed in.
   if (Platform.isIOS) await FcmConfiguration.initialize();
   if (Platform.isAndroid) {
@@ -69,11 +80,12 @@ Future<void> startSuperApp() async {
   hostKeychainGroup = AppConfig.iOSKeychainSharingGroupId;
   hostChatPass = () => freshChatPass(ChatPassClient(_api()), mailLogin.value);
   final chatAccount = Completer<ChatAccount>();
+  final messages = Completer<chat_tasks.HostTasks>();
   final calendarClient = CalendarClient(Dio());
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
   await openApps(
     startMail: startMail,
-    startChat: () => startChat(chatAccount),
+    startChat: () => startChat(chatAccount, messages),
     show: (mail, chat) {
       runApp(
         SuperApp(
@@ -83,6 +95,9 @@ Future<void> startSuperApp() async {
           calendar: (login) => mailCalendarStore(calendarClient, login),
           openTab: openTab,
           openEvent: openEvent,
+          newTask: newTask,
+          openEmail: mail_tasks.openLinkedEmail,
+          openMessage: (link) async => (await messages.future).open(link),
           reminders: ReminderKeeper(
             PluginReminderDevice(icon: 'notification_icon'),
           ),
@@ -102,6 +117,14 @@ Future<void> startSuperApp() async {
 void followTaps(ValueNotifier<int?> openTab) {
   hostMailOpened = () => openTab.value = 0;
   hostChatOpened = () => openTab.value = 1;
+}
+
+/// "Make a task" in mail and in chat fills in the calendar's task form.
+void makeTasksWith(ValueNotifier<TaskDraft?> newTask) {
+  void make(String title, String link) =>
+      newTask.value = (title: title, link: link);
+  mail_tasks.hostMakeTask = make;
+  chat_tasks.hostMakeTask = make;
 }
 
 /// A notification that opened the app is not reported as a tap.
@@ -197,13 +220,17 @@ Future<Widget> startMail() async {
   );
 }
 
-Future<Widget> startChat(Completer<ChatAccount> account) async {
+Future<Widget> startChat(
+  Completer<ChatAccount> account,
+  Completer<chat_tasks.HostTasks> messages,
+) async {
   final mounted = Completer<Widget>();
   await chat.initializeApp(
     mount: (app, container) {
       if (mounted.isCompleted) return;
       mounted.complete(app);
       account.complete(TwakeChatAccount(HostSignIn(container)));
+      messages.complete(chat_tasks.HostTasks(container));
     },
   );
   return mounted.future;
@@ -242,7 +269,17 @@ class SuperApp extends StatefulWidget {
     this.openTab,
     this.openEvent,
     this.reminders,
+    this.newTask,
+    this.openEmail,
+    this.openMessage,
   });
+
+  /// A task asked for in mail or chat, filled in on Calendar.
+  final ValueNotifier<TaskDraft?>? newTask;
+
+  /// Show what a task came from; false when it is gone.
+  final Future<bool> Function(String link)? openEmail;
+  final Future<bool> Function(String link)? openMessage;
 
   final OneSignIn oneSignIn;
   final Future<Widget> Function() startMail;
@@ -264,6 +301,9 @@ class SuperApp extends StatefulWidget {
 
 class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   int _tab = 0;
+
+  /// The tab a task was asked for on, to go back to.
+  int? _taskFrom;
   final _mailKey = GlobalKey();
   final _chatKey = GlobalKey();
   final _calendarKey = GlobalKey();
@@ -281,6 +321,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     _openRequestedTab();
     widget.openEvent?.addListener(_openReminder);
     _openReminder();
+    widget.newTask?.addListener(_openNewTask);
     widget.oneSignIn.mailLogin.addListener(_loginChanged);
     _loginChanged();
     hostCallRinging.addListener(_openCall);
@@ -321,6 +362,39 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     if (widget.openEvent?.value != null) setState(() => _tab = 2);
   }
 
+  void _openNewTask() {
+    if (widget.newTask?.value == null) return;
+    if (_tab != 2) _taskFrom = _tab;
+    setState(() => _tab = 2);
+  }
+
+  /// Back to the email or the chat, unless the person has moved on.
+  void _leaveNewTask() {
+    final from = _taskFrom;
+    _taskFrom = null;
+    if (from != null && _tab == 2) setState(() => _tab = from);
+  }
+
+  Future<bool> _openLink(String link) async {
+    final (open, tab) = link.startsWith('matrix:')
+        ? (widget.openMessage, 1)
+        : (widget.openEmail, 0);
+    // Chat that is still signing in knows of no message yet.
+    if (open == null ||
+        (tab == 1 && widget.oneSignIn.status != ChatStatus.ready)) {
+      throw const CalendarFailure('notReady');
+    }
+    final bool found;
+    try {
+      found = await open(link);
+    } catch (error) {
+      // Only the type: the error can name a room or an address.
+      throw CalendarFailure('${error.runtimeType}');
+    }
+    if (found && mounted) setState(() => _tab = tab);
+    return found;
+  }
+
   /// Schedules reminders for whoever is signed in, and removes them after.
   void _loginChanged() {
     final before = _login;
@@ -357,6 +431,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     widget.oneSignIn.removeListener(_startInMailNextTime);
     widget.openTab?.removeListener(_openRequestedTab);
     widget.openEvent?.removeListener(_openReminder);
+    widget.newTask?.removeListener(_openNewTask);
     widget.oneSignIn.mailLogin.removeListener(_loginChanged);
     hostCallRinging.removeListener(_openCall);
     AndroidCallScreen.isOverLock.removeListener(_openCall);
@@ -442,6 +517,9 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
                   visible: tab == 2,
                   reminders: widget.reminders,
                   openEvent: widget.openEvent,
+                  newTask: widget.newTask,
+                  onDraftClosed: _leaveNewTask,
+                  openLink: _openLink,
                 ),
               ],
             ),

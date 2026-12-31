@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
-    show ReminderKeeper;
+    show ReminderKeeper, TaskDraft;
 import 'package:superapp/main.dart';
 import 'package:superapp/one_sign_in.dart';
 
@@ -63,6 +63,9 @@ Future<void> pump(
   ValueNotifier<int?>? openTab,
   ValueNotifier<String?>? openEvent,
   ReminderKeeper? reminders,
+  ValueNotifier<TaskDraft?>? newTask,
+  Future<bool> Function(String link)? openEmail,
+  Future<bool> Function(String link)? openMessage,
 }) async {
   tester.platformDispatcher
     ..alwaysUse24HourFormatTestValue = true
@@ -80,6 +83,9 @@ Future<void> pump(
       openTab: openTab,
       openEvent: openEvent,
       reminders: reminders,
+      newTask: newTask,
+      openEmail: openEmail,
+      openMessage: openMessage,
     ),
   );
   await tester.pumpAndSettle();

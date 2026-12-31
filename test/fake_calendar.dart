@@ -22,6 +22,7 @@ class FakeReminders implements ReminderDevice {
 class FakeCalendar implements CalendarStore {
   final entries = <CalendarEntry>[];
   final logins = <String>[];
+  final taskList = <CalendarTask>[];
   bool fails = false;
   String _login = '';
 
@@ -41,7 +42,7 @@ class FakeCalendar implements CalendarStore {
   }
 
   @override
-  Future<List<CalendarTask>> tasks() async => const [];
+  Future<List<CalendarTask>> tasks() async => [...taskList];
 
   @override
   Future<void> addTask({
@@ -49,7 +50,17 @@ class FakeCalendar implements CalendarStore {
     required String notes,
     required TaskDue? due,
     required Duration? reminder,
-  }) => throw UnimplementedError();
+    String? link,
+  }) async => taskList.add(
+    CalendarTask(
+      id: title,
+      title: title,
+      notes: notes,
+      due: due,
+      done: false,
+      link: link,
+    ),
+  );
 
   @override
   Future<void> updateTask(

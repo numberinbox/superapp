@@ -14,7 +14,17 @@ class CalendarTab extends StatelessWidget {
     required this.visible,
     this.reminders,
     this.openEvent,
+    this.newTask,
+    this.onDraftClosed,
+    this.openLink,
   });
+
+  /// A task to fill in, from an email or a chat message.
+  final ValueNotifier<app.TaskDraft?>? newTask;
+  final VoidCallback? onDraftClosed;
+
+  /// Opens what a task came from; false when it is gone.
+  final Future<bool> Function(String link)? openLink;
 
   /// The calendar of a login.
   final app.CalendarStore Function(String login) store;
@@ -37,6 +47,9 @@ class CalendarTab extends StatelessWidget {
             visible: visible,
             reminders: reminders,
             openEvent: openEvent,
+            newTask: newTask,
+            onDraftClosed: onDraftClosed,
+            openLink: openLink,
           ),
   );
 }
