@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
 import 'package:tmail_ui_user/features/base/model/ui_keys.dart';
 import 'package:tmail_ui_user/features/composer/presentation/composer_view.dart';
-import 'package:tmail_ui_user/features/thread/presentation/widgets/email_tile_builder.dart';
 
 import 'steps.dart';
 
@@ -14,9 +13,7 @@ void main() {
   patrolTest('a mail that is waiting can be read and answered', ($) async {
     await startSignedIn($);
 
-    final mail = $(EmailTileBuilder).which<EmailTileBuilder>(
-      (tile) => tile.presentationEmail.subject == greeting,
-    );
+    final mail = mailWithSubject($, greeting);
     await mail.waitUntilVisible(timeout: slow);
     await mail.tap(settlePolicy: SettlePolicy.trySettle);
 

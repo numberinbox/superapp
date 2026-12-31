@@ -6,6 +6,7 @@ import 'package:patrol/patrol.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/main.dart' as app;
 import 'package:superapp/mode_bar.dart';
+import 'package:tmail_ui_user/features/thread/presentation/widgets/email_tile_builder.dart';
 
 /// Ten digits of a +1 number the local server signs in with a fixed code.
 const nationalNumber = String.fromEnvironment('TEST_NATIONAL_NUMBER');
@@ -78,6 +79,10 @@ Future<void> startSignedIn(PatrolIntegrationTester $) async {
   await app.startSuperApp();
   await signIn($);
 }
+
+PatrolFinder mailWithSubject(PatrolIntegrationTester $, String subject) => $(
+  EmailTileBuilder,
+).which<EmailTileBuilder>((tile) => tile.presentationEmail.subject == subject);
 
 /// What [probe] returns once it is not null.
 Future<T> waitFor<T>(
