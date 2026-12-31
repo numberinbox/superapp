@@ -76,7 +76,7 @@ Future<void> pump(
       oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
       startMail: startMail ?? () async => feature('mail'),
       startChat: startChat ?? () async => feature('chat'),
-      calendar: calendar,
+      calendar: calendar.call,
       openTab: openTab,
       openEvent: openEvent,
       reminders: reminders,

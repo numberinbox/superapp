@@ -1,6 +1,4 @@
-import 'package:numberinbox_calendar/numberinbox_calendar.dart'
-    show PlannedReminder, ReminderDevice;
-import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
+import 'package:numberinbox_calendar/numberinbox_calendar.dart';
 
 /// Scheduled notifications in memory.
 class FakeReminders implements ReminderDevice {
@@ -20,97 +18,53 @@ class FakeReminders implements ReminderDevice {
   Future<void> askForExactTiming() async {}
 }
 
-/// A calendar server in memory.
-class FakeCalendar implements CalendarClient {
+/// A calendar in memory, for whichever login opens it.
+class FakeCalendar implements CalendarStore {
   final entries = <CalendarEntry>[];
   final logins = <String>[];
-  final ranges = <(DateTime, DateTime)>[];
   bool fails = false;
+  String _login = '';
+
+  CalendarStore call(String login) {
+    _login = login;
+    return this;
+  }
 
   @override
-  Future<List<CalendarEntry>> events(
-    String authorization, {
+  Future<List<CalendarEntry>> events({
     required DateTime from,
     required DateTime to,
   }) async {
-    logins.add(authorization);
-    ranges.add((from, to));
-    if (fails) throw const CalendarException('http 500');
+    logins.add(_login);
+    if (fails) throw const CalendarFailure('http 500');
     return [...entries];
   }
 
   @override
-  Future<void> add(
-    String authorization, {
+  Future<void> add({
     required String title,
     required DateTime start,
     required DateTime end,
-    bool allDay = false,
-    String notes = '',
-    Duration? reminder,
-  }) async {
-    if (fails) throw const CalendarException('overQuota');
-    entries.add(
-      entry(title, start, end, allDay: allDay, notes: notes, reminder: reminder),
-    );
-  }
-
-  /// The reminder of each change that asked for one.
-  final reminders = <(String, Duration?)>[];
-
-  final updates =
-      <
-        (
-          String,
-          String,
-          String?,
-          String?,
-          ({DateTime start, DateTime end, bool allDay})?,
-        )
-      >[];
-  final deleted = <(String, String)>[];
-  final responses = <(String, String, String)>[];
+    required bool allDay,
+    required String notes,
+    required Duration? reminder,
+  }) => throw UnimplementedError();
 
   @override
   Future<void> update(
-    String authorization,
     String seriesId, {
     String? title,
     String? notes,
     ({DateTime start, DateTime end, bool allDay})? times,
     ({Duration? offset})? reminder,
-  }) async {
-    if (fails) throw const CalendarException('forbidden');
-    if (reminder != null) reminders.add((seriesId, reminder.offset));
-    updates.add((authorization, seriesId, title, notes, times));
-  }
+  }) => throw UnimplementedError();
 
   @override
-  Future<void> delete(String authorization, String seriesId) async {
-    if (fails) throw const CalendarException('forbidden');
-    deleted.add((authorization, seriesId));
-  }
+  Future<void> delete(String seriesId) => throw UnimplementedError();
 
   @override
-  Future<void> respond(
-    String authorization,
-    String seriesId,
-    String status,
-  ) async {
-    if (fails) throw const CalendarException('forbidden');
-    responses.add((authorization, seriesId, status));
-  }
-
-  @override
-  Future<List<CalendarInvite>> parse(String authorization, String blobId) =>
+  Future<void> answer(String seriesId, String status) =>
       throw UnimplementedError();
-
-  @override
-  Future<void> answer(
-    String authorization,
-    CalendarInvite invite,
-    String status,
-  ) => throw UnimplementedError();
 }
 
 CalendarEntry entry(

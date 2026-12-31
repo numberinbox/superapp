@@ -6,11 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/utils/android_call_screen.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
-    show ReminderKeeper;
+    show CalendarEntry, ReminderKeeper;
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
-import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
@@ -67,7 +66,7 @@ void main() {
         oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
         startMail: () async => feature('mail'),
         startChat: () => chatApp.future,
-        calendar: FakeCalendar(),
+        calendar: FakeCalendar().call,
       ),
     );
     await tester.pump();

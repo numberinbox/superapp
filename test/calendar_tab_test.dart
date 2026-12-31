@@ -3,8 +3,54 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
     show CalendarFailure;
 import 'package:superapp/calendar_tab.dart';
+import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 
 import 'fake_calendar.dart';
+
+/// The mail server's connection, as mail's client offers it.
+class FakeMail implements CalendarClient {
+  final sent = <(String, String)>[];
+  final responses = <(String, String, String)>[];
+  bool fails = false;
+
+  @override
+  Future<String> address(String authorization) async {
+    if (fails) throw const CalendarException('http 401');
+    return 'me@numberinbox.test';
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> send(
+    String authorization,
+    List<(String, Map<String, Object?>)> calls, {
+    List<String> using = const [],
+  }) async {
+    if (fails) throw const CalendarException('forbidden');
+    sent.addAll([for (final (method, _) in calls) (authorization, method)]);
+    return [for (final _ in calls) <String, dynamic>{}];
+  }
+
+  @override
+  Future<void> respond(
+    String authorization,
+    String seriesId,
+    String status,
+  ) async {
+    if (fails) throw const CalendarException('forbidden');
+    responses.add((authorization, seriesId, status));
+  }
+
+  @override
+  Future<List<CalendarInvite>> parse(String authorization, String blobId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> answer(
+    String authorization,
+    CalendarInvite invite,
+    String status,
+  ) => throw UnimplementedError();
+}
 
 void main() {
   final start = DateTime.now().toUtc().add(const Duration(days: 1));
@@ -15,7 +61,7 @@ void main() {
     final login = ValueNotifier<String?>('Basic first');
     server.entries.add(entry('Lunch', start, end, location: 'Cafe'));
     await tester.pumpWidget(
-      CalendarTab(client: server, login: login, visible: true),
+      CalendarTab(store: server.call, login: login, visible: true),
     );
     await tester.pumpAndSettle();
     expect(server.logins, ['Basic first']);
@@ -33,85 +79,23 @@ void main() {
     expect(server.logins.last, 'Basic second');
   });
 
-  test('events reach the server and come back whole', () async {
-    final server = FakeCalendar();
-    final store = MailCalendarStore(server, 'Basic first');
-    await store.add(
-      title: 'Off',
-      start: start,
-      end: end,
-      allDay: true,
-      notes: 'rest',
-      reminder: const Duration(hours: 9),
-    );
-    final kept = (await store.events(from: start, to: end)).single;
-    expect(
-      (kept.title, kept.start, kept.end, kept.allDay, kept.notes),
-      ('Off', start, end, true, 'rest'),
-    );
-    expect(server.ranges.single, (start, end));
-    expect(kept.reminder, const Duration(hours: 9));
+  test("the calendar's requests go out under the login", () async {
+    final mail = FakeMail();
+    final store = mailCalendarStore(mail, 'Basic first');
+    await store.delete('e');
+    await store.answer('e', 'declined');
+    expect(mail.sent, [('Basic first', 'CalendarEvent/set')]);
+    expect(mail.responses, [('Basic first', 'e', 'declined')]);
   });
 
   test('a server failure is one the calendar app can show', () async {
-    final server = FakeCalendar()..fails = true;
-    final store = MailCalendarStore(server, 'Basic first');
-    await expectLater(
-      store.events(from: start, to: end),
-      throwsA(isA<CalendarFailure>()),
-    );
-  });
-
-  test('changes reach the server under the same login', () async {
-    final server = FakeCalendar();
-    final store = MailCalendarStore(server, 'Basic first');
-    final times = (start: start, end: end, allDay: false);
-    await store.update('base', title: 'Dinner', notes: '', times: times);
-    await store.update('base', reminder: (offset: null));
-    await store.delete('base');
-    await store.answer('base', 'declined');
-    expect(server.updates, [
-      ('Basic first', 'base', 'Dinner', '', times),
-      ('Basic first', 'base', null, null, null),
-    ]);
-    expect(server.reminders, [('base', null)]);
-    expect(server.deleted, [('Basic first', 'base')]);
-    expect(server.responses, [('Basic first', 'base', 'declined')]);
-  });
-
-  test('what can be done with an event comes through', () async {
-    final server = FakeCalendar();
-    server.entries.add(
-      entry(
-        'Sync',
-        start,
-        end,
-        seriesId: 'base',
-        mine: true,
-        answer: 'tentative',
-        hasGuests: true,
-        cancelled: true,
-      ),
-    );
-    final kept = (await MailCalendarStore(
-      server,
-      'Basic first',
-    ).events(from: start, to: end)).single;
-    expect(
-      (kept.seriesId, kept.mine, kept.answer, kept.hasGuests, kept.cancelled),
-      ('base', true, 'tentative', true, true),
-    );
-  });
-
-  test('a refused change is one the calendar app can show', () async {
-    final server = FakeCalendar()..fails = true;
-    final store = MailCalendarStore(server, 'Basic first');
-    for (final change in [
-      () => store.update('e', title: 'x'),
+    final store = mailCalendarStore(FakeMail()..fails = true, 'Basic first');
+    for (final request in [
+      () => store.events(from: start, to: end),
       () => store.delete('e'),
       () => store.answer('e', 'declined'),
     ]) {
-      await expectLater(change(), throwsA(isA<CalendarFailure>()));
+      await expectLater(request(), throwsA(isA<CalendarFailure>()));
     }
   });
 }

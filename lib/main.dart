@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_platform_interface/flutter_local_notifications_platform_interface.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
-    show PluginReminderDevice, ReminderKeeper, reminderEventId;
+    show CalendarStore, PluginReminderDevice, ReminderKeeper, reminderEventId;
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/suite_brand.dart';
@@ -69,6 +69,7 @@ Future<void> startSuperApp() async {
   hostKeychainGroup = AppConfig.iOSKeychainSharingGroupId;
   hostChatPass = () => freshChatPass(ChatPassClient(_api()), mailLogin.value);
   final chatAccount = Completer<ChatAccount>();
+  final calendarClient = CalendarClient(Dio());
   final oneSignIn = OneSignIn(mailLogin: mailLogin, chat: chatAccount.future);
   await openApps(
     startMail: startMail,
@@ -79,7 +80,7 @@ Future<void> startSuperApp() async {
           oneSignIn: oneSignIn,
           startMail: mail,
           startChat: chat,
-          calendar: CalendarClient(Dio()),
+          calendar: (login) => mailCalendarStore(calendarClient, login),
           openTab: openTab,
           openEvent: openEvent,
           reminders: ReminderKeeper(
@@ -246,7 +247,9 @@ class SuperApp extends StatefulWidget {
   final OneSignIn oneSignIn;
   final Future<Widget> Function() startMail;
   final Future<Widget> Function() startChat;
-  final CalendarClient calendar;
+
+  /// The calendar of a login.
+  final CalendarStore Function(String login) calendar;
 
   /// The tab a tapped notification asks for.
   final ValueNotifier<int?>? openTab;
@@ -332,7 +335,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   void _remind() {
     final login = _login;
     if (login == null) return;
-    widget.reminders?.refresh(MailCalendarStore(widget.calendar, login));
+    widget.reminders?.refresh(widget.calendar(login));
   }
 
   /// On the way out, for what was answered in Mail, and on the way back, for
@@ -434,7 +437,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
                 ),
                 CalendarTab(
                   key: _calendarKey,
-                  client: widget.calendar,
+                  store: widget.calendar,
                   login: widget.oneSignIn.mailLogin,
                   visible: tab == 2,
                   reminders: widget.reminders,
