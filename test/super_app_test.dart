@@ -443,8 +443,7 @@ void main() {
   testWidgets('a calendar that cannot load leaves mail and chat usable', (
     tester,
   ) async {
-    // At 3.1 the calendar's message does not fit a small screen yet.
-    await pump(tester, textScale: 2);
+    await pump(tester);
     calendar.fails = true;
     mail.value = login;
     await tester.pumpAndSettle();

@@ -63,11 +63,10 @@ Future<void> pump(
   ValueNotifier<int?>? openTab,
   ValueNotifier<String?>? openEvent,
   ReminderKeeper? reminders,
-  double textScale = 3.1,
 }) async {
   tester.platformDispatcher
     ..alwaysUse24HourFormatTestValue = true
-    ..textScaleFactorTestValue = textScale;
+    ..textScaleFactorTestValue = 3.1;
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   mail = ValueNotifier(null);
   chat = FakeChat();
