@@ -41,6 +41,27 @@ class FakeCalendar implements CalendarStore {
   }
 
   @override
+  Future<List<CalendarTask>> tasks() async => const [];
+
+  @override
+  Future<void> addTask({
+    required String title,
+    required String notes,
+    required TaskDue? due,
+    required Duration? reminder,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<void> updateTask(
+    String id, {
+    String? title,
+    String? notes,
+    ({TaskDue? value})? due,
+    ({Duration? offset})? reminder,
+    bool? done,
+  }) => throw UnimplementedError();
+
+  @override
   Future<void> add({
     required String title,
     required DateTime start,
