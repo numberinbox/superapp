@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:superapp/mode_bar.dart';
@@ -106,18 +105,19 @@ void main() {
     (Brightness.dark, 1, Color(0xFFFF9FDA), Color(0xFF522240)),
     (Brightness.light, 2, Color(0xFFA4570A), Color(0xFFFFF3DA)),
     (Brightness.dark, 2, Color(0xFFFFC369), Color(0xFF4C2F09)),
+    (Brightness.light, 3, Color(0xFF3B5BDB), Color(0xFFE7ECFF)),
+    (Brightness.dark, 3, Color(0xFFA9BCFF), Color(0xFF26335F)),
   ]) {
     testWidgets('the selected accent belongs to tab $index in $brightness', (
       tester,
     ) async {
       await pump(tester, brightness: brightness, index: index);
-      final selectedLabel = ['Mail', 'Chat', 'Calendar'][index];
-      final inactiveLabel = index == 0 ? 'Chat' : 'Mail';
-      final selectedIcon = [
+      const icons = [
         Icons.mail_outline,
         Icons.chat_bubble_outline,
         Icons.calendar_today_outlined,
-      ][index];
+        Icons.description_outlined,
+      ];
       final highlight = inBar(find.byType(DecoratedBox));
       expect(highlight, findsOneWidget);
       final decoration = tester.widget<DecoratedBox>(highlight).decoration;
@@ -126,25 +126,17 @@ void main() {
         isA<BoxDecoration>().having((box) => box.color, 'fill', tint),
       );
       expect(
-        find.descendant(of: highlight, matching: find.text(selectedLabel)),
+        find.descendant(of: highlight, matching: find.byIcon(icons[index])),
         findsOneWidget,
       );
-      expect(
-        tester.widget<Icon>(inBar(find.byIcon(selectedIcon))).color,
-        accent,
-      );
-      final selectedStyle = tester
-          .widget<Text>(inBar(find.text(selectedLabel)))
-          .style!;
-      final inactiveStyle = tester
-          .widget<Text>(inBar(find.text(inactiveLabel)))
-          .style!;
-      expect(selectedStyle.color, accent);
-      expect(selectedStyle.fontWeight, FontWeight.w700);
-      expect(
-        inactiveStyle.color,
-        theme(brightness).colorScheme.onSurfaceVariant,
-      );
+      for (final (tab, icon) in icons.indexed) {
+        expect(
+          tester.widget<Icon>(inBar(find.byIcon(icon))).color,
+          tab == index
+              ? accent
+              : theme(brightness).colorScheme.onSurfaceVariant,
+        );
+      }
     });
   }
 
@@ -156,40 +148,67 @@ void main() {
     await expectLater(bar, matchesGoldenFile('goldens/mode_bar_chat.png'));
     await pump(tester, index: 2);
     await expectLater(bar, matchesGoldenFile('goldens/mode_bar_calendar.png'));
+    await pump(tester, index: 3);
+    await expectLater(bar, matchesGoldenFile('goldens/mode_bar_docs.png'));
     // Drawn on a Mac: Linux smooths text differently.
   }, skip: !Platform.isMacOS);
 
-  testWidgets('the icon sits beside the label', (tester) async {
+  testWidgets('shows icons only', (tester) async {
     await pump(tester);
-    final icon = tester.getCenter(find.byIcon(Icons.mail_outline));
-    final label = tester.getCenter(find.text('Mail'));
-    expect(icon.dy, moreOrLessEquals(label.dy, epsilon: 2));
-    expect(icon.dx, lessThan(label.dx));
+    expect(inBar(find.byType(Icon)), findsNWidgets(4));
+    expect(inBar(find.byType(Text)), findsNothing);
   });
 
-  testWidgets('a tap anywhere in a third selects it', (tester) async {
+  testWidgets('a long press shows the name above the bar', (tester) async {
+    // Like the app, which has no overlay above the bar.
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (_, _) => Align(
+          alignment: Alignment.bottomCenter,
+          child: ModeBar(
+            theme: ThemeData(),
+            selectedIndex: 0,
+            onSelected: (tab) => selected.add(tab),
+          ),
+        ),
+      ),
+    );
+    await tester.longPress(find.byIcon(Icons.description_outlined));
+    await tester.pump(const Duration(milliseconds: 300));
+    final name = tester.getRect(find.text('Docs'));
+    expect(name.bottom, lessThanOrEqualTo(tester.getRect(bar).top));
+    expect(name.right, lessThanOrEqualTo(800));
+    expect(selected, isEmpty);
+  });
+
+  testWidgets('a tap anywhere in a quarter selects it', (tester) async {
     await pump(tester);
     final area = tester.getRect(bar);
     await tester.tapAt(area.topRight + const Offset(-2, 2));
     await tester.tapAt(area.bottomLeft + const Offset(2, -2));
-    expect(selected, [2, 0]);
+    await tester.tapAt(area.topLeft + const Offset(102, 2));
+    expect(selected, [3, 0, 1]);
   });
 
-  testWidgets('screen readers hear three tabs, one selected', (tester) async {
+  testWidgets('screen readers hear four tabs, one selected', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(tester);
-    final mail = tester.getSemantics(find.bySemanticsLabel('Mail\nTab 1 of 3'));
+    final mail = tester.getSemantics(find.bySemanticsLabel('Mail\nTab 1 of 4'));
     expect(
       mail,
       isSemantics(isButton: true, isSelected: true, hasTapAction: true),
     );
     expect(mail.rect.height, 48);
     expect(
-      tester.getSemantics(find.bySemanticsLabel('Chat\nTab 2 of 3')),
+      tester.getSemantics(find.bySemanticsLabel('Chat\nTab 2 of 4')),
       isSemantics(isButton: true, isSelected: false, hasTapAction: true),
     );
     expect(
-      tester.getSemantics(find.bySemanticsLabel('Calendar\nTab 3 of 3')),
+      tester.getSemantics(find.bySemanticsLabel('Calendar\nTab 3 of 4')),
+      isSemantics(isButton: true, isSelected: false, hasTapAction: true),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Docs\nTab 4 of 4')),
       isSemantics(isButton: true, isSelected: false, hasTapAction: true),
     );
     handle.dispose();
@@ -201,31 +220,11 @@ void main() {
     expect(tester.getSize(bar).height, 48);
   });
 
-  for (final width in [320.0, 360.0]) {
-    testWidgets('no label is cut off, ${width.toInt()} wide', (tester) async {
-      for (var index = 0; index < 3; index++) {
-        await pump(tester, textScale: 3.5, width: width, index: index);
-        for (final (tab, label) in ['Mail', 'Chat', 'Calendar'].indexed) {
-          final text = inBar(find.text(label));
-          expect(
-            tester.renderObject<RenderParagraph>(text).didExceedMaxLines,
-            isFalse,
-            reason: '$label with tab $index selected',
-          );
-          final drawn = tester.getRect(text);
-          expect(drawn.left, greaterThanOrEqualTo(width / 3 * tab));
-          expect(drawn.right, lessThanOrEqualTo(width / 3 * (tab + 1)));
-        }
-        expect(tester.getSize(bar).height, 48);
-      }
-    });
-  }
-
   testWidgets('right-to-left puts Mail on the right', (tester) async {
     await pump(tester, direction: TextDirection.rtl);
     expect(
-      tester.getCenter(find.text('Mail')).dx,
-      greaterThan(tester.getCenter(find.text('Chat')).dx),
+      tester.getCenter(find.byIcon(Icons.mail_outline)).dx,
+      greaterThan(tester.getCenter(find.byIcon(Icons.chat_bubble_outline)).dx),
     );
   });
 

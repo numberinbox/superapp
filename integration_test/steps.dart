@@ -56,7 +56,7 @@ Future<void> signIn(PatrolIntegrationTester $) async {
 }
 
 Future<void> openTab(PatrolIntegrationTester $, String name) async {
-  await $(ModeBar).$(name).tap(settlePolicy: SettlePolicy.trySettle);
+  await $(Key('tab_$name')).tap(settlePolicy: SettlePolicy.trySettle);
   await allowPermissions($);
 }
 

@@ -9,6 +9,7 @@ import 'package:superapp/main.dart';
 import 'package:superapp/one_sign_in.dart';
 
 import 'fake_calendar.dart';
+import 'fake_docs.dart';
 
 final login =
     'Basic ${base64Encode(utf8.encode('+12125550123@numberinbox.test:app-password'))}';
@@ -53,6 +54,14 @@ Widget feature(String name) => MaterialApp(
 late ValueNotifier<String?> mail;
 late FakeChat chat;
 late FakeCalendar calendar;
+late FakeDocs docs;
+
+/// A tab of the bar, which shows icons only.
+Finder tabOf(String name) => find.byKey(Key('tab_$name'));
+
+Color? tabColor(WidgetTester tester, String name) => tester
+    .widget<Icon>(find.descendant(of: tabOf(name), matching: find.byType(Icon)))
+    .color;
 
 /// The app as `main` shows it, with its own theme and navigation, on a phone set
 /// to a 24-hour clock and the largest text.
@@ -74,12 +83,14 @@ Future<void> pump(
   mail = ValueNotifier(null);
   chat = FakeChat();
   calendar = FakeCalendar();
+  docs = FakeDocs();
   await tester.pumpWidget(
     SuperApp(
       oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
       startMail: startMail ?? () async => feature('mail'),
       startChat: startChat ?? () async => feature('chat'),
       calendar: calendar.call,
+      docs: docs.call,
       openTab: openTab,
       openEvent: openEvent,
       reminders: reminders,

@@ -7,6 +7,7 @@ import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/utils/android_call_screen.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
     show CalendarEntry, ReminderKeeper;
+import 'package:numberinbox_docs/numberinbox_docs.dart' show DocFile;
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
@@ -15,6 +16,7 @@ import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
 
 import 'fake_calendar.dart';
+import 'fake_docs.dart';
 import 'real_app.dart';
 
 void main() {
@@ -67,6 +69,7 @@ void main() {
         startMail: () async => feature('mail'),
         startChat: () => chatApp.future,
         calendar: FakeCalendar().call,
+        docs: FakeDocs().call,
       ),
     );
     await tester.pump();
@@ -113,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final (tab, home) in [(0, 'mail home'), (1, 'chat home')]) {
-      await tester.tap(find.text('Calendar').last);
+      await tester.tap(tabOf('Calendar'));
       await tester.pumpAndSettle();
       expect(find.text('Upcoming').hitTestable(), findsOneWidget);
 
@@ -145,7 +148,7 @@ void main() {
     expect(find.text('chat home').hitTestable(), findsOneWidget);
 
     // Again after the person moved away: the same tab is a new request.
-    await tester.tap(find.text('Mail'));
+    await tester.tap(tabOf('Mail'));
     await tester.pumpAndSettle();
     openTab.value = 1;
     await tester.pumpAndSettle();
@@ -241,7 +244,7 @@ void main() {
     );
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Calendar').last);
+    await tester.tap(tabOf('Calendar'));
     await tester.pumpAndSettle();
 
     final time = find.textContaining('14:00 – 15:00');
@@ -261,7 +264,7 @@ void main() {
     await pump(tester);
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('chat home').hitTestable(), findsOneWidget);
 
@@ -279,7 +282,7 @@ void main() {
     chat.fails = true;
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('chat home').hitTestable(), findsNothing);
     expect(find.semantics.byLabel('chat home'), findsNothing);
@@ -296,7 +299,7 @@ void main() {
     await pump(tester);
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
 
     chat.fails = true;
@@ -310,7 +313,7 @@ void main() {
     await pump(tester);
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('chat home'));
     await tester.pumpAndSettle();
@@ -326,7 +329,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('mail home'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('chat home'));
     await tester.pumpAndSettle();
@@ -334,7 +337,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('chat home').hitTestable(), findsOneWidget);
-    await tester.tap(find.text('Mail'));
+    await tester.tap(tabOf('Mail'));
     await tester.pumpAndSettle();
     expect(find.text('mail details').hitTestable(), findsOneWidget);
   });
@@ -353,7 +356,7 @@ void main() {
     await pump(tester);
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
 
     await tester.binding.handlePopRoute();
@@ -369,7 +372,7 @@ void main() {
     expect(find.textContaining('Mail failed to start'), findsOneWidget);
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('chat home').hitTestable(), findsOneWidget);
   });
@@ -379,7 +382,7 @@ void main() {
     mail.value = login;
     await tester.pumpAndSettle();
     expect(find.text('mail home').hitTestable(), findsOneWidget);
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Chat failed to start'), findsOneWidget);
   });
@@ -406,14 +409,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('mail home'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('chat home'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mail'));
+    await tester.tap(tabOf('Mail'));
     await tester.pumpAndSettle();
     expect(find.text('mail details').hitTestable(), findsOneWidget);
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('chat details').hitTestable(), findsOneWidget);
   });
@@ -425,7 +428,7 @@ void main() {
     mail.value = login;
     await tester.pumpAndSettle();
     expect(calendar.logins, isEmpty);
-    await tester.tap(find.text('Calendar').hitTestable().last);
+    await tester.tap(tabOf('Calendar'));
     await tester.pumpAndSettle();
     expect(calendar.logins, [login]);
     await tester.tap(find.byTooltip('New event'));
@@ -439,6 +442,33 @@ void main() {
     expect(find.text('mail home').hitTestable(), findsOneWidget);
   });
 
+  testWidgets('back in Docs leaves the folder, then goes to Mail', (
+    tester,
+  ) async {
+    await pump(tester);
+    docs.folders
+      ..[''] = [
+        const DocFile(id: 't', accountId: 'b', name: 'Trips', isFolder: true),
+      ]
+      ..['Trips'] = [const DocFile(id: 'p', accountId: 'b', name: 'Plan.docx')];
+    mail.value = login;
+    await tester.pumpAndSettle();
+    expect(docs.logins, isEmpty);
+    await tester.tap(tabOf('Docs'));
+    await tester.pumpAndSettle();
+    expect(docs.logins, [login]);
+    await tester.tap(find.text('Trips'));
+    await tester.pumpAndSettle();
+    expect(find.text('Plan.docx').hitTestable(), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Plan.docx'), findsNothing);
+    expect(find.text('Trips').hitTestable(), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('mail home').hitTestable(), findsOneWidget);
+  });
+
   testWidgets('a calendar that cannot load leaves mail and chat usable', (
     tester,
   ) async {
@@ -446,13 +476,13 @@ void main() {
     calendar.fails = true;
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Calendar'));
+    await tester.tap(tabOf('Calendar'));
     await tester.pumpAndSettle();
     expect(find.text("Couldn't load your calendar."), findsOneWidget);
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('chat home').hitTestable(), findsOneWidget);
-    await tester.tap(find.text('Mail'));
+    await tester.tap(tabOf('Mail'));
     await tester.pumpAndSettle();
     expect(find.text('mail home').hitTestable(), findsOneWidget);
   });
@@ -461,7 +491,7 @@ void main() {
     await pump(tester);
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chat'));
+    await tester.tap(tabOf('Chat'));
     await tester.pumpAndSettle();
     mail.value = null;
     await tester.pumpAndSettle();
@@ -486,7 +516,7 @@ void main() {
         tester.widget<ModeBar>(find.byType(ModeBar)).theme;
 
     Future<void> open(WidgetTester tester, String tab) async {
-      await tester.tap(find.text(tab).last);
+      await tester.tap(tabOf(tab));
       await tester.pumpAndSettle();
     }
 
@@ -526,6 +556,19 @@ void main() {
       expect(barTheme(tester), chatDark);
     });
 
+    testWidgets('Docs is light like Mail while chat is dark', (tester) async {
+      await pump(tester);
+      hostTheme.value = chatDark;
+      mail.value = login;
+      await tester.pumpAndSettle();
+      await open(tester, 'Docs');
+      expect(barTheme(tester).scaffoldBackgroundColor, white);
+      expect(
+        Theme.of(tester.element(find.text('No documents yet'))).brightness,
+        Brightness.light,
+      );
+    });
+
     testWidgets('it follows chat changing to dark at once', (tester) async {
       await pump(tester);
       mail.value = login;
@@ -545,12 +588,9 @@ void main() {
       await tester.pumpAndSettle();
       await open(tester, 'Chat');
       expect(barTheme(tester).scaffoldBackgroundColor, white);
-      expect(
-        tester.widget<Text>(find.text('Chat')).style!.color,
-        const Color(0xFF932878),
-      );
+      expect(tabColor(tester, 'Chat'), const Color(0xFF932878));
       await open(tester, 'Mail');
-      expect(tester.widget<Text>(find.text('Mail')).style!.color, teal);
+      expect(tabColor(tester, 'Mail'), teal);
     });
 
     testWidgets('the cover over chat has the same page colour', (tester) async {

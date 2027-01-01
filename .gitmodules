@@ -13,3 +13,8 @@
 	url = https://github.com/numberinbox/calendar.git
 	branch = main
 	shallow = true
+[submodule "docs-app"]
+	path = docs-app
+	url = https://github.com/numberinbox/docs-app.git
+	branch = main
+	shallow = true

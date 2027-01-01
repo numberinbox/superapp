@@ -1,8 +1,8 @@
 # superapp
 
-NumberInbox host app: the mail and chat forks and the calendar in one app, with one sign-in.
+NumberInbox host app: the mail and chat forks, the calendar and Docs in one app, with one sign-in.
 
-`mail/`, `chat/` and `calendar/` are git submodules pinned to exact commits:
+`mail/`, `chat/`, `calendar/` and `docs-app/` are git submodules pinned to exact commits:
 
 ```bash
 git submodule update --init

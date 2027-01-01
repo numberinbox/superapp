@@ -16,8 +16,10 @@ import 'package:numberinbox_calendar/numberinbox_calendar.dart'
         ReminderKeeper,
         TaskDraft,
         reminderEventId;
+import 'package:numberinbox_docs/numberinbox_docs.dart' show DocsStore;
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/crash_reports.dart';
+import 'package:superapp/docs_tab.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/suite_brand.dart';
 import 'package:tmail_ui_user/features/numberinbox/entry_branding.dart';
@@ -95,6 +97,7 @@ Future<void> startSuperApp() async {
           startMail: mail,
           startChat: chat,
           calendar: (login) => mailCalendarStore(calendarClient, login),
+          docs: docsStore,
           openTab: openTab,
           openEvent: openEvent,
           newTask: newTask,
@@ -270,6 +273,7 @@ class SuperApp extends StatefulWidget {
     required this.startMail,
     required this.startChat,
     required this.calendar,
+    required this.docs,
     this.openTab,
     this.openEvent,
     this.reminders,
@@ -292,6 +296,9 @@ class SuperApp extends StatefulWidget {
   /// The calendar of a login.
   final CalendarStore Function(String login) calendar;
 
+  /// The documents of a login.
+  final DocsStore Function(String login) docs;
+
   /// The tab a tapped notification asks for.
   final ValueNotifier<int?>? openTab;
 
@@ -311,6 +318,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   final _mailKey = GlobalKey();
   final _chatKey = GlobalKey();
   final _calendarKey = GlobalKey();
+  final _docsKey = GlobalKey();
   late final Future<Widget> _mail = widget.startMail();
   late final Future<Widget> _chat = widget.startChat();
   String? _login;
@@ -451,7 +459,12 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
       return true;
     }
     final tab = widget.oneSignIn.signedIn ? _tab : 0;
-    final app = [_mailKey, _chatKey, _calendarKey][tab].currentContext;
+    final app = [
+      _mailKey,
+      _chatKey,
+      _calendarKey,
+      _docsKey,
+    ][tab].currentContext;
     if (app != null && await goBackIn(app)) return true;
     if (tab != 0) {
       if (mounted) setState(() => _tab = 0);
@@ -524,6 +537,12 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
                   newTask: widget.newTask,
                   onDraftClosed: _leaveNewTask,
                   openLink: _openLink,
+                ),
+                DocsTab(
+                  key: _docsKey,
+                  store: widget.docs,
+                  login: widget.oneSignIn.mailLogin,
+                  visible: tab == 3,
                 ),
               ],
             ),

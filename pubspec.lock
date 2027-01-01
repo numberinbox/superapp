@@ -2545,6 +2545,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  numberinbox_docs:
+    dependency: "direct main"
+    description:
+      path: docs-app
+      relative: true
+    source: path
+    version: "0.1.0"
   numberinbox_phone:
     dependency: transitive
     description:

@@ -228,11 +228,11 @@ void main() {
   });
 
   // `git submodule update --remote` follows these.
-  test('follows the main branch of each fork', () {
+  test('follows the main branch of each part', () {
     final branches = RegExp(r'branch = (\S+)')
         .allMatches(File('.gitmodules').readAsStringSync())
         .map((match) => match[1]);
 
-    expect(branches, ['main', 'main', 'main']);
+    expect(branches, ['main', 'main', 'main', 'main']);
   });
 }

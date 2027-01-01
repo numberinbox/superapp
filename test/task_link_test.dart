@@ -18,7 +18,7 @@ void main() {
       await pump(tester, newTask: newTask);
       mail.value = login;
       await tester.pumpAndSettle();
-      await tester.tap(find.text(tab));
+      await tester.tap(tabOf(tab));
       await tester.pumpAndSettle();
 
       newTask.value = (title: 'Bring cake', link: link);
@@ -50,7 +50,7 @@ void main() {
     );
     mail.value = login;
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Calendar').last);
+    await tester.tap(tabOf('Calendar'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tasks'));
     await tester.pumpAndSettle();
