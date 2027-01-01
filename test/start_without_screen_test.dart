@@ -58,6 +58,30 @@ void main() {
     });
   }
 
+  for (final broken in ['mail', 'chat']) {
+    test('$broken failing to start is reported once', () async {
+      final reported = <Object>[];
+      var opened = 0;
+      Future<Widget> start(String app) async {
+        if (app == broken) throw '$app broke';
+        opened++;
+        return const SizedBox();
+      }
+
+      openApps(
+        startMail: () => start('mail'),
+        startChat: () => start('chat'),
+        show: (_, _) {},
+        waitForScreen: false,
+        report: (error, _) => reported.add(error),
+      );
+      await pumpEventQueue();
+
+      expect(reported, ['$broken broke']);
+      expect(opened, 1);
+    });
+  }
+
   testWidgets('a person opening the app sees it at once', (tester) async {
     await open(tester, AppLifecycleState.resumed);
 

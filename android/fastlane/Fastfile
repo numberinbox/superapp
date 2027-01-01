@@ -46,6 +46,9 @@ platform :android do
       "--dart-define=#{name}=#{value}"
     end
     version = File.read(File.join(root, "pubspec.yaml"))[/^version:\s+([^+\s]+)/, 1]
+    crash_reports = File.read(File.join(root, "mail/env.file"))[/^SENTRY_DSN=(\S+)/, 1]
+    UI.user_error!("mail/env.file has no SENTRY_DSN") if crash_reports.nil?
+    defines << "--dart-define=CRASH_REPORTS_DSN=#{crash_reports}"
 
     # Left to the build, two plugins install the same target at once and fail.
     sh("rustup", "target", "add", "--toolchain", "stable", "aarch64-linux-android", "armv7-linux-androideabi", "x86_64-linux-android")

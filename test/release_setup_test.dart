@@ -46,6 +46,23 @@ void main() {
     });
   }
 
+  test(
+    'both store builds send crash reports, and chat starts none of its own',
+    () {
+      for (final platform in ['android', 'ios']) {
+        final lane = _read('$platform/fastlane/Fastfile');
+
+        expect(lane, contains('mail/env.file'), reason: platform);
+        expect(lane, contains('--dart-define=CRASH_REPORTS_DSN='));
+        expect(lane, isNot(contains('--dart-define=SENTRY_DSN')));
+      }
+      expect(
+        _read('mail/env.file'),
+        matches(RegExp(r'^SENTRY_DSN=https://', multiLine: true)),
+      );
+    },
+  );
+
   test('the signing and store logins can be tried without a build', () {
     for (final (platform, needed) in [
       ('android', ['sign(jar)', 'google_play_track_version_codes']),

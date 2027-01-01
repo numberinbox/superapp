@@ -17,6 +17,7 @@ import 'package:numberinbox_calendar/numberinbox_calendar.dart'
         TaskDraft,
         reminderEventId;
 import 'package:superapp/calendar_tab.dart';
+import 'package:superapp/crash_reports.dart';
 import 'package:superapp/feature_assets.dart';
 import 'package:superapp/suite_brand.dart';
 import 'package:tmail_ui_user/features/numberinbox/entry_branding.dart';
@@ -47,6 +48,7 @@ import 'package:twake_chat/utils/android_call_screen.dart';
 /// Opens the mail fork and the chat fork in one process, with one sign-in.
 Future<void> main() async {
   SuperAppBinding();
+  await startCrashReports();
   await startSuperApp();
 }
 
@@ -159,10 +161,12 @@ Future<void> openApps({
   )
   show,
   required bool waitForScreen,
+  void Function(Object error, StackTrace stack) report = reportCrash,
 }) async {
   final mail = startMail()..ignore();
-  final chat = mail.then<void>((_) {}, onError: (_) {}).then((_) => startChat())
-    ..ignore();
+  final mailDone = mail.then<void>((_) {}, onError: report);
+  final chat = mailDone.then((_) => startChat())..ignore();
+  chat.then<void>((_) {}, onError: report).ignore();
   if (waitForScreen) await _untilShown();
   show(() => mail, () => chat);
 }
