@@ -26,7 +26,7 @@ void main() {
 
     // The last mail app build was 1.0.2 (17).
     expect(int.parse(version[2]!), greaterThan(17));
-    expect(version[1], '1.2.0');
+    expect(version[1], '1.3.0');
   });
 
   test('release builds are signed with the release key', () {
