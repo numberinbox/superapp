@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- The glass mark as one colour: Android tints notification icons, keeping only their shape. -->
+  <mask id="symbols" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+    <rect width="96" height="96" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- mail -->
+      <path d="M17 19h23v17H17zM17 21l11.5 8L40 21"/>
+      <!-- chat -->
+      <path d="M57 18h22v15h-9l-7 6v-6h-6z"/>
+      <!-- call -->
+      <path d="M43 39c-3 2-4 4-2 8 3 6 8 11 14 13 3 1 5-1 6-4l-7-4-3 3c-3-1-6-4-7-7l3-3z"/>
+      <!-- document -->
+      <path d="M18 56h12l7 7v18H18zM23 69h9M23 75h9"/>
+      <!-- calendar -->
+      <path d="M58 61h22v19H58zM58 68h22M63 57v6M75 57v6"/>
+    </g>
+  </mask>
+  <g transform="rotate(9 48 48)">
+    <rect x="6" y="6" width="84" height="84" rx="22" fill="#fff" mask="url(#symbols)"/>
+  </g>
+</svg>
