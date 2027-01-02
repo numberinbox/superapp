@@ -864,7 +864,7 @@ packages:
     source: hosted
     version: "7.0.1"
   file_picker:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: file_picker
       sha256: "98c0b156b6380ba55bc767a14e2e6b3feb246e713ad40092424596fa79005bea"
@@ -1216,7 +1216,7 @@ packages:
     source: hosted
     version: "1.1.0"
   flutter_contacts:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: flutter_contacts
       sha256: a423111f02cc368661d408895dc676eac7b928df0cc1ec63553f31c1cc195ebf
@@ -2553,7 +2553,7 @@ packages:
     source: path
     version: "0.1.0"
   numberinbox_phone:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "."
       ref: "64fd57f98bc6b0126dec061f853d64fb7f14e7fc"
@@ -2851,7 +2851,7 @@ packages:
     source: hosted
     version: "4.2.2"
   permission_handler:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: permission_handler
       sha256: fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6
@@ -3395,7 +3395,7 @@ packages:
     source: path
     version: "0.0.1"
   share_plus:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: share_plus
       sha256: "34f00f9becd2743c1fb05363d624f9f70d37f7ccdcdda47450bc0b8c9d327b8c"
@@ -3411,7 +3411,7 @@ packages:
     source: hosted
     version: "7.2.0"
   shared_preferences:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: shared_preferences
       sha256: c3025c5534b01739267eb7d76959bbc25a6d10f6988e1c2a3036940133dd10bf

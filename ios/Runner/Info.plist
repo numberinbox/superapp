@@ -108,7 +108,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Take pictures to share, and show yourself in calls.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Suggest your contacts when you write an email or start a chat.</string>
+	<string>Suggest your contacts when you write an email, start a chat or share documents.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Lock the app for extra security.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:numberinbox_docs/numberinbox_docs.dart';
+import 'package:superapp/docs_host.dart';
 import 'package:tmail_ui_user/main/utils/app_config.dart';
 
 /// The docs app on the signed-in mailbox's files. Another login starts it
@@ -30,6 +31,7 @@ class DocsTab extends StatelessWidget {
             store: store(authorization),
             theme: ThemeUtils.buildAppTheme(context),
             visible: visible,
+            host: const PhoneDocsHost(),
           ),
   );
 }
@@ -50,4 +52,5 @@ DocsStore docsStore(String login) => HttpDocsStore(
     ),
   ),
   login: login,
+  numbers: KeptNumbers(login),
 );

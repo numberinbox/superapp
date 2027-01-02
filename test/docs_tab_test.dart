@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:numberinbox_docs/numberinbox_docs.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:superapp/docs_host.dart';
 import 'package:superapp/docs_tab.dart';
 
 import 'fake_docs.dart';
@@ -32,6 +36,27 @@ void main() {
     expect(find.text('Trips'), findsNothing);
     expect(find.text('No documents yet'), findsOneWidget);
     expect(server.logins.last, 'Basic second');
+  });
+
+  test('numbers are kept for each login, without its password', () async {
+    SharedPreferences.setMockInitialValues({});
+    String login(String user) =>
+        'Basic ${base64.encode(utf8.encode('$user:secret'))}';
+    await KeptNumbers(login('+1a@x')).save('c', '+12125550101');
+    await KeptNumbers(login('+1a@x')).save('d', '+12125550102');
+    expect(await KeptNumbers(login('+1a@x')).read(), {
+      'c': '+12125550101',
+      'd': '+12125550102',
+    });
+    expect(await KeptNumbers(login('+1b@x')).read(), isEmpty);
+    final keys = (await SharedPreferences.getInstance()).getKeys();
+    expect(keys.single, isNot(contains('secret')));
+  });
+
+  test('numbers with a country are understood, others ask', () {
+    const host = PhoneDocsHost();
+    expect(host.international('+1 (212) 555-0101'), '+12125550101');
+    expect(host.international('2125550101'), isNull);
   });
 
   test('uses the production servers unless told otherwise', () {

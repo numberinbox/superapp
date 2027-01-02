@@ -20,7 +20,7 @@ class FakeDocs implements DocsStore {
   @override
   Future<OpenedDocument> open(DocFile file) => throw UnimplementedError();
 
+  /// The tab is what is tested here, not what Docs does with files.
   @override
-  Future<OpenedDocument> create(DocType type, String name, [DocFile? folder]) =>
-      throw UnimplementedError();
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
 }

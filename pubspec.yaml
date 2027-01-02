@@ -18,6 +18,15 @@ dependencies:
   numberinbox_docs:
     path: docs-app
   dio: any
+  file_picker: any
+  flutter_contacts: any
+  permission_handler: any
+  share_plus: any
+  shared_preferences: any
+  numberinbox_phone:
+    git:
+      url: https://github.com/numberinbox/numberinbox_phone.git
+      ref: 64fd57f98bc6b0126dec061f853d64fb7f14e7fc
   sentry_flutter: any
   flutter_local_notifications: 17.2.2
   flutter_local_notifications_platform_interface: any
