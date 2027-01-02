@@ -80,6 +80,7 @@ class FakeCalendar implements CalendarStore {
     required bool allDay,
     required String notes,
     required Duration? reminder,
+    List<String> guests = const [],
   }) => throw UnimplementedError();
 
   @override
@@ -89,6 +90,7 @@ class FakeCalendar implements CalendarStore {
     String? notes,
     ({DateTime start, DateTime end, bool allDay})? times,
     ({Duration? offset})? reminder,
+    ({List<String> added, List<String> removed})? guests,
   }) => throw UnimplementedError();
 
   @override

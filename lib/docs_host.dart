@@ -9,6 +9,7 @@ import 'package:numberinbox_phone/numberinbox_phone.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:superapp/people_names.dart';
 
 /// The phone, for Docs: its files, share sheet and contacts.
 class PhoneDocsHost implements DocsHost {
@@ -31,39 +32,30 @@ class PhoneDocsHost implements DocsHost {
 
   /// Read for the share screens only; nothing of them leaves the phone.
   @override
-  Future<List<Person>> contacts() async {
-    try {
-      final status = await Permission.contacts.request();
-      if (!status.isGranted && !status.isLimited) return const [];
-      final saved = await device.FlutterContacts.getAll(
-        properties: device.ContactProperties.all,
-      );
-      return [
-        for (final contact in saved)
-          for (final phone in contact.phones)
-            Person(
-              name: contact.displayName ?? phone.number,
-              number: phone.number,
-            ),
-      ];
-    } catch (error) {
-      // The type only: a failure can quote the contacts.
-      debugPrint('Contacts not read: ${error.runtimeType}');
-      return const [];
-    }
-  }
+  Future<List<Person>> contacts() => _contacts(Permission.contacts.request);
+
+  @override
+  Future<Map<String, String>> names() => peopleNames.names();
 
   @override
   String? international(String typed) =>
       PhoneNumberParser().parseRecipientToE164(typed);
 
   @override
-  Future<String?> withCountry(BuildContext context, String local) =>
-      resolvePhoneNumber(
-        context,
-        local,
-        errorText: "This number isn't valid for that country",
-      );
+  Future<String?> withCountry(
+    BuildContext context,
+    String local, {
+    String? name,
+  }) async {
+    final number = await resolvePhoneNumber(
+      context,
+      local,
+      name: name,
+      errorText: "This number isn't valid for that country",
+    );
+    if (number != null) await peopleNames.choose(local, number);
+    return number;
+  }
 }
 
 /// The numbers a login shared with, by the mail server's name for each person.
@@ -95,5 +87,33 @@ class KeptNumbers implements SharedNumbers {
       _key,
       jsonEncode({...await read(), id: number}),
     );
+  }
+}
+
+/// The phone's contacts if they may be read already: nobody is asked.
+Future<List<Person>> allowedContacts() =>
+    _contacts(() => Permission.contacts.status);
+
+Future<List<Person>> _contacts(
+  Future<PermissionStatus> Function() permission,
+) async {
+  try {
+    final status = await permission();
+    if (!status.isGranted && !status.isLimited) return const [];
+    final saved = await device.FlutterContacts.getAll(
+      properties: device.ContactProperties.all,
+    );
+    return [
+      for (final contact in saved)
+        for (final phone in contact.phones)
+          Person(
+            name: contact.displayName ?? phone.number,
+            number: phone.number,
+          ),
+    ];
+  } catch (error) {
+    // The type only: a failure can quote the contacts.
+    debugPrint('Contacts not read: ${error.runtimeType}');
+    return const [];
   }
 }

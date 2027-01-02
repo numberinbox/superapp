@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
     show CalendarFailure;
+import 'package:numberinbox_docs/numberinbox_docs.dart';
+import 'package:superapp/calendar_phone_book.dart';
 import 'package:superapp/calendar_tab.dart';
 import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 
@@ -52,6 +54,30 @@ class FakeMail implements CalendarClient {
   ) => throw UnimplementedError();
 }
 
+/// The phone, as Docs asks of it.
+class FakePhone implements DocsHost {
+  @override
+  Future<List<Person>> contacts() async => const [
+    Person(name: 'Dana', number: '+1 212 555 0133'),
+  ];
+
+  @override
+  Future<Map<String, String>> names() async => {'+12125550133': 'Dana'};
+
+  @override
+  String? international(String typed) => 'international $typed';
+
+  @override
+  Future<String?> withCountry(
+    BuildContext context,
+    String local, {
+    String? name,
+  }) async => 'asked $local of $name';
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
 void main() {
   final start = DateTime.now().toUtc().add(const Duration(days: 1));
   final end = start.add(const Duration(minutes: 5));
@@ -77,6 +103,40 @@ void main() {
     expect(find.text('Lunch'), findsNothing);
     expect(find.text('Cafe'), findsNothing);
     expect(server.logins.last, 'Basic second');
+  });
+
+  testWidgets('a new event can have guests', (tester) async {
+    await tester.pumpWidget(
+      CalendarTab(
+        store: FakeCalendar().call,
+        login: ValueNotifier('Basic me'),
+        visible: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Add guests'), findsOneWidget);
+  });
+
+  testWidgets("guests are chosen with the phone's contacts and numbers", (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SizedBox());
+    final book = CalendarPhoneBook(FakePhone());
+    final contact = (await book.contacts()).single;
+    expect(contact.name, 'Dana');
+    expect(contact.number, '+1 212 555 0133');
+    expect(book.international('5'), 'international 5');
+    expect(
+      await book.withCountry(
+        tester.element(find.byType(SizedBox)),
+        '5',
+        name: 'Dana',
+      ),
+      'asked 5 of Dana',
+    );
+    expect(await book.names(), {'+12125550133': 'Dana'});
   });
 
   test("the calendar's requests go out under the login", () async {

@@ -1,5 +1,13 @@
 # superapp — instructions for coding agents
 
+## Showing people
+
+A person is their phone number. Wherever the app shows one, show their contact name when the phone has one, and the
+number otherwise. Never show the email address behind a number.
+
+Never guess a country for a number saved without one. Ask with `resolvePhoneNumber` from `numberinbox_phone`, as mail's
+"To" field does, and keep the contact's name with the number chosen.
+
 ## Upstream code (`mail/`, `chat/`)
 
 Both are forks that keep pulling from upstream: Twake Mail and Twake Chat. Every changed upstream line can conflict

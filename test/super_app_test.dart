@@ -7,10 +7,14 @@ import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/utils/android_call_screen.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart'
     show CalendarEntry, ReminderKeeper;
-import 'package:numberinbox_docs/numberinbox_docs.dart' show DocFile;
+import 'package:numberinbox_docs/numberinbox_docs.dart' show DocFile, Person;
 import 'package:superapp/main.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/one_sign_in.dart';
+import 'package:superapp/people_names.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:model/numberinbox/person_name.dart' as mail_names;
+import 'package:twake_chat/embedding/person_name.dart' as chat_names;
 import 'package:tmail_ui_user/main/utils/ios_notification_manager.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_theme.dart';
@@ -20,6 +24,69 @@ import 'fake_docs.dart';
 import 'real_app.dart';
 
 void main() {
+  const alex = Person(name: 'Alex', number: '212 555 0134');
+  const number = '+12125550134';
+
+  PeopleNames namesOf(List<Person> Function() contacts) {
+    SharedPreferences.setMockInitialValues({});
+    final names = PeopleNames(saved: () async => contacts());
+    addTearDown(() {
+      mail_names.hostPersonName = null;
+      mail_names.hostCountryChosen = null;
+      chat_names.hostPersonName = null;
+      chat_names.hostCountryChosen = null;
+      names.dispose();
+    });
+    return names;
+  }
+
+  testWidgets('a country chosen in one app gives the name in every app', (
+    tester,
+  ) async {
+    final names = namesOf(() => const [alex]);
+    giveNames(names);
+    await tester.pump();
+    expect(mail_names.hostPersonName?.call(number), isNull);
+
+    chat_names.hostCountryChosen?.call('212 555 0134', number);
+    await tester.pump();
+
+    expect(mail_names.hostPersonName?.call(number), 'Alex');
+    expect(chat_names.hostPersonName?.call(number), 'Alex');
+    expect(await names.names(), {number: 'Alex'});
+  });
+
+  testWidgets('names that arrive later show without a restart', (tester) async {
+    var contacts = const <Person>[];
+    final names = namesOf(() => contacts);
+    giveNames(names);
+    mail = ValueNotifier('Basic me');
+    chat = FakeChat();
+    await tester.pumpWidget(
+      SuperApp(
+        oneSignIn: OneSignIn(mailLogin: mail, chat: Future.value(chat)),
+        startMail: () async => MaterialApp(
+          home: Builder(
+            builder: (_) =>
+                Text(mail_names.hostPersonName?.call(number) ?? 'no name'),
+          ),
+        ),
+        startChat: () async => feature('chat'),
+        calendar: FakeCalendar().call,
+        docs: FakeDocs().call,
+        names: names,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('no name'), findsOneWidget);
+
+    contacts = const [Person(name: 'Dana', number: '+1 212 555 0134')];
+    await names.load();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dana'), findsOneWidget);
+  });
+
   testWidgets('a call that rings while mail is open brings up chat', (
     tester,
   ) async {

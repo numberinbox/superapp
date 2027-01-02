@@ -16,6 +16,7 @@ import 'package:numberinbox_calendar/numberinbox_calendar.dart'
         ReminderKeeper,
         TaskDraft,
         reminderEventId;
+import 'package:model/numberinbox/person_name.dart' as mail_names;
 import 'package:numberinbox_docs/numberinbox_docs.dart' show DocsStore;
 import 'package:superapp/calendar_tab.dart';
 import 'package:superapp/crash_reports.dart';
@@ -27,6 +28,7 @@ import 'package:superapp/features/recovery_key_store.dart';
 import 'package:superapp/mode_bar.dart';
 import 'package:superapp/notification_taps.dart';
 import 'package:superapp/one_sign_in.dart';
+import 'package:superapp/people_names.dart';
 import 'package:superapp/visible_back.dart';
 import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 import 'package:tmail_ui_user/features/numberinbox/chat_pass_client.dart';
@@ -44,6 +46,7 @@ import 'package:twake_chat/embedding/host_call.dart';
 import 'package:twake_chat/embedding/host_sign_in.dart';
 import 'package:twake_chat/embedding/host_tasks.dart' as chat_tasks;
 import 'package:twake_chat/embedding/host_theme.dart';
+import 'package:twake_chat/embedding/person_name.dart' as chat_names;
 import 'package:twake_chat/main.dart' as chat;
 import 'package:twake_chat/utils/android_call_screen.dart';
 
@@ -62,6 +65,7 @@ Future<void> startSuperApp() async {
   final openEvent = ValueNotifier<String?>(null);
   final newTask = ValueNotifier<TaskDraft?>(null);
   makeTasksWith(newTask);
+  giveNames(peopleNames);
   // Chat asks Firebase for its token, maybe before mail has signed in.
   if (Platform.isIOS) await FcmConfiguration.initialize();
   if (Platform.isAndroid) {
@@ -100,6 +104,7 @@ Future<void> startSuperApp() async {
           docs: docsStore,
           openTab: openTab,
           openEvent: openEvent,
+          names: peopleNames,
           newTask: newTask,
           openEmail: mail_tasks.openLinkedEmail,
           openMessage: (link) async => (await messages.future).open(link),
@@ -122,6 +127,14 @@ Future<void> startSuperApp() async {
 void followTaps(ValueNotifier<int?> openTab) {
   hostMailOpened = () => openTab.value = 0;
   hostChatOpened = () => openTab.value = 1;
+}
+
+/// Mail and chat show people as the phone knows them.
+void giveNames(PeopleNames names) {
+  mail_names.hostPersonName = chat_names.hostPersonName = names.nameOf;
+  mail_names.hostCountryChosen = chat_names.hostCountryChosen = names.choose;
+  names.follow();
+  unawaited(names.load());
 }
 
 /// "Make a task" in mail and in chat fills in the calendar's task form.
@@ -280,7 +293,11 @@ class SuperApp extends StatefulWidget {
     this.newTask,
     this.openEmail,
     this.openMessage,
+    this.names,
   });
+
+  /// Says when a number has a new name.
+  final Listenable? names;
 
   /// A task asked for in mail or chat, filled in on Calendar.
   final ValueNotifier<TaskDraft?>? newTask;
@@ -329,6 +346,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     // Before the observers of both apps, which are further down the tree.
     WidgetsBinding.instance.addObserver(this);
     widget.oneSignIn.addListener(_startInMailNextTime);
+    widget.names?.addListener(_redraw);
     widget.openTab?.addListener(_openRequestedTab);
     _openRequestedTab();
     widget.openEvent?.addListener(_openReminder);
@@ -434,6 +452,16 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
     }
   }
 
+  /// Mail and chat ask for a name as they draw: draw everything again.
+  void _redraw() {
+    void redraw(Element element) {
+      element.markNeedsBuild();
+      element.visitChildren(redraw);
+    }
+
+    if (mounted) (context as Element).visitChildren(redraw);
+  }
+
   void _startInMailNextTime() {
     if (!widget.oneSignIn.signedIn) _tab = 0;
   }
@@ -441,6 +469,7 @@ class _SuperAppState extends State<SuperApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     widget.oneSignIn.removeListener(_startInMailNextTime);
+    widget.names?.removeListener(_redraw);
     widget.openTab?.removeListener(_openRequestedTab);
     widget.openEvent?.removeListener(_openReminder);
     widget.newTask?.removeListener(_openNewTask);

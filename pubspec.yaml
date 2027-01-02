@@ -13,6 +13,8 @@ dependencies:
     path: chat
   core:
     path: mail/core
+  model:
+    path: mail/model
   numberinbox_calendar:
     path: calendar
   numberinbox_docs:

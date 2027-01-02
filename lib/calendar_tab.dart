@@ -2,6 +2,7 @@ import 'package:core/presentation/utils/theme_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:numberinbox_calendar/numberinbox_calendar.dart' as app;
+import 'package:superapp/calendar_phone_book.dart';
 import 'package:tmail_ui_user/features/numberinbox/calendar/calendar_client.dart';
 
 /// The calendar app on the signed-in mailbox's calendar. Another login starts
@@ -50,6 +51,7 @@ class CalendarTab extends StatelessWidget {
             newTask: newTask,
             onDraftClosed: onDraftClosed,
             openLink: openLink,
+            phoneBook: const CalendarPhoneBook(),
           ),
   );
 }
