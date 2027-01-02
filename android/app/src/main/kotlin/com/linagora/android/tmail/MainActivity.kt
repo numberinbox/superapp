@@ -1,6 +1,5 @@
 package com.linagora.android.tmail
 
-import android.content.Context
 import android.os.Build
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -19,6 +18,9 @@ class MainActivity: FlutterFragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         removeSplashWithoutFade()
+        // Before super, which may restore a screen that asks for the engine.
+        AppEngine.get(this)
+        newest = this
         super.onCreate(savedInstanceState)
         // Only the ringing call shows over the lock screen, never mail or chats.
         CallScreen.showWhenLocked(this, false)
@@ -42,10 +44,15 @@ class MainActivity: FlutterFragmentActivity() {
         }
     }
 
-    override fun provideFlutterEngine(context: Context): FlutterEngine = AppEngine.get(context)
+    override fun getCachedEngineId(): String = AppEngine.ID
+
+    // The engine is the app's: Flutter must not destroy it with a screen.
+    override fun shouldDestroyEngineWithHost(): Boolean = false
 
     override fun onDestroy() {
         super.onDestroy()
+        if (newest !== this) return
+        newest = null
         if (isFinishing) AppEngine.end()
     }
 
@@ -55,9 +62,16 @@ class MainActivity: FlutterFragmentActivity() {
         NotificationGroup().register(flutterEngine, applicationContext)
         AndroidSelectionHandles(this).register(flutterEngine)
         CallScreen.register(flutterEngine, this)
+        // Flutter does not start a borrowed engine's Dart code.
+        AppEngine.start(this)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         CallScreen.unregister(flutterEngine)
+    }
+
+    private companion object {
+        // The screen opened last: one still closing must not end the engine under it.
+        var newest: MainActivity? = null
     }
 }
