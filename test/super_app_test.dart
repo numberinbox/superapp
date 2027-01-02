@@ -433,9 +433,10 @@ void main() {
     expect(calendar.logins, [login]);
     await tester.tap(find.byTooltip('New event'));
     await tester.pumpAndSettle();
+    expect(find.text('Save'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('New event'), findsNothing);
+    expect(find.text('Save'), findsNothing);
     expect(find.byTooltip('New event').hitTestable(), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
